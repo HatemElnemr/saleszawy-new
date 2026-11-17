@@ -10,7 +10,8 @@ import {
 import { Button } from "@/components/ui/button";
 import { Logo } from "./Logo";
 import { Reveal } from "./primitives";
-import { LOGIN_URL, REGISTER_URL, WHATSAPP_URL } from "./site";
+import { WHATSAPP_URL } from "./site";
+import Link from "next/link";
 
 export function FinalCta() {
   return (
@@ -28,10 +29,10 @@ export function FinalCta() {
       
       <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
         <Button asChild size="lg" variant="inverse" className="w-full sm:w-auto">
-          <a href={REGISTER_URL}><LuRocket /> ابدأ شركتك مجاناً الآن</a>
+          <Link href="/register"><LuRocket /> ابدأ شركتك مجاناً الآن</Link>
         </Button>
         <Button asChild size="lg" variant="ghost" className="w-full rounded-full border border-primary-foreground/30 font-bold text-primary-foreground hover:bg-primary-foreground/10 hover:text-primary-foreground sm:w-auto">
-          <a href={WHATSAPP_URL} target="_blank" rel="noreferrer"><LuMessageCircle /> تحدث مع مستشار المبيعات</a>
+          <Link href={WHATSAPP_URL} target="_blank" rel="noreferrer"><LuMessageCircle /> تحدث مع مستشار المبيعات</Link>
         </Button>
       </div>
     </div>
@@ -59,8 +60,8 @@ export function Footer() {
         <div>
           <h4 className="text-sm font-black">حسابات وبوابات</h4>
           <ul className="mt-4 flex flex-col gap-2.5 text-sm text-muted-foreground">
-            <li><a href={LOGIN_URL} className="hover:text-primary">تسجيل دخول المشتركين</a></li>
-            <li><a href={REGISTER_URL} className="hover:text-primary">تسجيل شركة جديدة</a></li>
+            <li><a href="/login" className="hover:text-primary">تسجيل دخول المشتركين</a></li>
+            <li><a href="/register" className="hover:text-primary">تسجيل شركة جديدة</a></li>
             <li><a href="#faq" className="hover:text-primary">الأسئلة الشائعة</a></li>
           </ul>
         </div>

@@ -10,7 +10,6 @@ import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { Reveal, SectionHeading } from "./primitives";
-import { REGISTER_URL } from "./site";
 
 type Plan = {
   name: string;
@@ -27,9 +26,9 @@ type Plan = {
 };
 
 const PLANS: Plan[] = [
-  { name: "تجربة مجانية (3 أيام)", icon: LuRocket, desc: "باقة متكاملة لتشغيل وأتمتة المبيعات وتوسيع العمليات وزيادة التحويلات.", monthly: 0, annual: 0, seats: "حتى 1 موظف مبيعات", leads: "حتى 1,000 عميل محتمل", cta: "🚀 ابدأ التجربة المجانية", href: `${REGISTER_URL}?plan=1`, note: "🔥" },
-  { name: "الماسية", icon: LuGem, desc: "باقة متكاملة لتشغيل وأتمتة المبيعات وتوسيع العمليات وزيادة التحويلات.", monthly: 6500, annual: 49999, seats: "حتى 5 موظفي مبيعات", leads: "حتى 40,000 عميل محتمل", cta: "اشترك الآن في الباقة", href: `${REGISTER_URL}?plan=2`, featured: true },
-  { name: "فول اوبشن", icon: LuCrown, desc: "باقة لا محدودة لتشغيل المؤسسات والشركات الكبرى.", monthly: 8000, annual: 79999, seats: "حتى 50 موظفي مبيعات", leads: "حتى 999,999 عميل محتمل", cta: "اشترك الآن في الباقة", href: `${REGISTER_URL}?plan=3` },
+  { name: "تجربة مجانية (3 أيام)", icon: LuRocket, desc: "باقة متكاملة لتشغيل وأتمتة المبيعات وتوسيع العمليات وزيادة التحويلات.", monthly: 0, annual: 0, seats: "حتى 1 موظف مبيعات", leads: "حتى 1,000 عميل محتمل", cta: "🚀 ابدأ التجربة المجانية", href: `/register?plan=1`, note: "🔥" },
+  { name: "الماسية", icon: LuGem, desc: "باقة متكاملة لتشغيل وأتمتة المبيعات وتوسيع العمليات وزيادة التحويلات.", monthly: 6500, annual: 49999, seats: "حتى 5 موظفي مبيعات", leads: "حتى 40,000 عميل محتمل", cta: "اشترك الآن في الباقة", href: `/register?plan=2`, featured: true },
+  { name: "فول اوبشن", icon: LuCrown, desc: "باقة لا محدودة لتشغيل المؤسسات والشركات الكبرى.", monthly: 8000, annual: 79999, seats: "حتى 50 موظفي مبيعات", leads: "حتى 999,999 عميل محتمل", cta: "اشترك الآن في الباقة", href: `/register?plan=3` },
 ];
 
 const COMMON = ["مساعد Soli AI مدمج", "صندوق وارد موحد للواتساب", "غرف الصفقات الذكية", "تقارير وعمولات لحظية"];

@@ -25,7 +25,7 @@ import type { IconType } from "react-icons"; // Equivalent for type LucideIcon
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { cn } from "@/lib/utils";
 import { Reveal, SectionHeading, ease } from "./primitives";
-import { REGISTER_URL } from "./site";
+
 
 type Cat = "sales" | "comms" | "ai" | "ops";
 type Capability = { id: string; cat: Cat; icon: IconType; title: string; tagline: string; desc: string; points: string[]; flow: string[] };
@@ -244,7 +244,7 @@ function Preview({ cap, index }: { cap: Capability; index: number }) {
         </div>
       </div>
 
-      <a href={REGISTER_URL} className="group relative mt-6 flex items-center justify-center gap-2 text-sm font-extrabold text-primary">
+      <a href="/register" className="group relative mt-6 flex items-center justify-center gap-2 text-sm font-extrabold text-primary">
         جرّبها مجاناً الآن <LuArrowLeft className="size-4 transition-transform group-hover:-translate-x-1" />
       </a>
     </motion.div>

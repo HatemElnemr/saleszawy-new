@@ -13,7 +13,6 @@ import { Button } from "@/components/ui/button";
 import { CountUp, ease } from "./primitives";
 import { DashboardMockup } from "./DashboardMockup";
 import { SoliOrbit } from "./SoliOrbit";
-import { REGISTER_URL } from "./site";
 
 const LINE1 = "نظام المبيعات الأذكى لشركتك..".split(" ");
 const LINE2 = "من أول تواصل حتى إغلاق الصفقة";
@@ -67,7 +66,7 @@ export function Hero() {
 
         <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9, delay: 1.05, ease }} className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row">
           <Button asChild variant="hero" size="xl" className="w-full sm:w-auto">
-            <a href={REGISTER_URL}>
+            <a href="/register">
               <span className="shine absolute inset-0" />
               <LuRocket className="relative" />
               <span className="relative">ابدأ شركتك مجاناً الآن</span>

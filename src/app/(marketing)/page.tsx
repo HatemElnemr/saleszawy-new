@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { Nav } from "@/components/landing/Nav";
 import { Hero } from "@/components/landing/Hero";
 import { Logos } from "@/components/landing/Logos";
 import { BeforeAfter } from "@/components/landing/BeforeAfter";
@@ -13,7 +12,6 @@ import { Pricing } from "@/components/landing/Pricing";
 import { Integrations } from "@/components/landing/Integrations";
 import { Faq, Blog } from "@/components/landing/FaqBlog";
 import { About, Contact } from "@/components/landing/AboutContact";
-import { FinalCta, Footer, WhatsAppFab } from "@/components/landing/Footer";
 
 const TITLE = "سيلزواي Saleszawy - نظام تشغيل المبيعات الأذكى للشركات";
 const DESC =
@@ -37,7 +35,6 @@ export const metadata: Metadata = {
 export default function Page() {
   return (
     <div className="relative">
-      <Nav />
       <main>
         <Hero />
         <Logos />
@@ -54,10 +51,7 @@ export default function Page() {
         <Blog />
         <About />
         <Contact />
-        <FinalCta />
       </main>
-      <Footer />
-      <WhatsAppFab />
     </div>
   );
 }

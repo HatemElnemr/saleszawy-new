@@ -17,7 +17,8 @@ import {
 } from "@/components/ui/sheet";
 import { cn } from "@/lib/utils";
 import { Logo } from "./Logo";
-import { LOGIN_URL, NAV_LINKS, REGISTER_URL } from "./site";
+import { NAV_LINKS } from "./site";
+import Link from "next/link";
 
 export function Nav() {
   const { scrollY, scrollYProgress } = useScroll();
@@ -54,12 +55,12 @@ export function Nav() {
           <ul className="hidden items-center gap-1 xl:flex">
             {NAV_LINKS.map((l) => (
               <li key={l.href}>
-                <a
+                <Link
                   href={l.href}
                   className="relative whitespace-nowrap rounded-full px-3 py-2 text-sm font-semibold text-muted-foreground transition-colors hover:bg-primary-tint hover:text-primary"
                 >
                   {l.label}
-                </a>
+                </Link>
               </li>
             ))}
           </ul>
@@ -71,14 +72,14 @@ export function Nav() {
               size="pill"
               className="hidden sm:inline-flex"
             >
-              <a href={LOGIN_URL}>
+              <Link href="/login">
                 <LuLogIn /> تسجيل الدخول
-              </a>
+              </Link>
             </Button>
             <Button asChild variant="hero" size="pill">
-              <a href={REGISTER_URL}>
+              <Link href='/register'>
                 <LuRocket /> ابدأ مجاناً
-              </a>
+              </Link>
             </Button>
 
             <Sheet open={open} onOpenChange={setOpen}>
@@ -102,33 +103,33 @@ export function Nav() {
                 <ul className="mt-10 flex flex-col gap-1">
                   {NAV_LINKS.map((l) => (
                     <li key={l.href}>
-                      <a
+                      <Link
                         href={l.href}
                         onClick={() => setOpen(false)}
                         className="block rounded-2xl px-4 py-3 text-lg font-bold text-heading transition-colors hover:bg-primary-tint hover:text-primary"
                       >
                         {l.label}
-                      </a>
+                      </Link>
                     </li>
                   ))}
                   <li>
-                    <a
+                    <Link
                       href="#faq"
                       onClick={() => setOpen(false)}
                       className="block rounded-2xl px-4 py-3 text-lg font-bold text-heading hover:bg-primary-tint hover:text-primary"
                     >
                       الأسئلة الشائعة
-                    </a>
+                    </Link>
                   </li>
                 </ul>
                 <div className="mt-8 flex flex-col gap-3">
                   <Button asChild variant="hero" size="xl">
-                    <a href={REGISTER_URL}>
+                    <Link href="/register">
                       🚀 إنشاء شركة جديدة (تجربة مجانية)
-                    </a>
+                    </Link>
                   </Button>
                   <Button asChild variant="glass" size="xl">
-                    <a href={LOGIN_URL}>تسجيل الدخول</a>
+                    <Link href="/login">تسجيل الدخول</Link>
                   </Button>
                 </div>
               </SheetContent>

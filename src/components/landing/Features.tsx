@@ -494,91 +494,120 @@ export function Features() {
           />
         </Reveal>
         <div className="row-span-2 max-w-xl">
-  <div className="w-[260px] transform-gpu">
-    <MockFrame
-      device="iPhone 17"
-      color="black"
-      width={400}
-      height={920}
-      hideNotch
-    >
-      <div className="relative flex h-full flex-col justify-between overflow-hidden bg-gradient-to-b from-card via-card/95 to-background p-5 text-right font-sans" dir="rtl">
-        {/* Top Status Bar */}
-        <div className="flex items-center justify-between border-b border-border/60 pb-3">
-          <div className="flex items-center gap-1.5">
-            <span className="relative flex size-2">
-              <span className="absolute size-full animate-ping-soft rounded-full bg-success" />
-              <span className="relative size-2 rounded-full bg-success" />
-            </span>
-            <span className="text-[11px] font-extrabold text-success">مكالمة واردة · واتساب</span>
-          </div>
-          <span className="font-en text-[10px] text-muted-foreground">امتداد 204</span>
-        </div>
+          <div className="w-[260px] transform-gpu">
+            <MockFrame
+              device="iPhone 17"
+              color="black"
+              width={400}
+              height={920}
+              hideNotch
+            >
+              <div
+                className="relative flex h-full flex-col justify-between overflow-hidden bg-gradient-to-b from-card via-card/95 to-background p-5 text-right font-sans"
+                dir="rtl"
+              >
+                {/* Top Status Bar */}
+                <div className="flex items-center justify-between border-b border-border/60 pb-3">
+                  <div className="flex items-center gap-1.5">
+                    <span className="relative flex size-2">
+                      <span className="absolute size-full animate-ping-soft rounded-full bg-success" />
+                      <span className="relative size-2 rounded-full bg-success" />
+                    </span>
+                    <span className="text-[11px] font-extrabold text-success">
+                      مكالمة واردة · واتساب
+                    </span>
+                  </div>
+                  <span className="font-en text-[10px] text-muted-foreground">
+                    امتداد 204
+                  </span>
+                </div>
 
-        {/* Caller Avatar & Info */}
-        <div className="flex flex-col items-center py-3">
-          <div className="relative">
-            <span className="absolute inset-0 -m-2.5 animate-ping-soft rounded-full bg-primary/25" />
-            <span className="relative grid size-16 place-items-center rounded-2xl bg-gradient-brand text-2xl font-black text-primary-foreground shadow-glow-primary">
-              س
-            </span>
-          </div>
-          <p className="mt-3 text-base font-black text-heading">سارة أحمد</p>
-          <p className="text-[11px] font-bold text-muted-foreground">شركة الأفق للتجارة والتقنية</p>
+                {/* Caller Avatar & Info */}
+                <div className="flex flex-col items-center py-3">
+                  <div className="relative">
+                    <span className="absolute inset-0 -m-2.5 animate-ping-soft rounded-full bg-primary/25" />
+                    <span className="relative grid size-16 place-items-center rounded-2xl bg-gradient-brand text-2xl font-black text-primary-foreground shadow-glow-primary">
+                      س
+                    </span>
+                  </div>
+                  <p className="mt-3 text-base font-black text-heading">
+                    سارة أحمد
+                  </p>
+                  <p className="text-[11px] font-bold text-muted-foreground">
+                    شركة الأفق للتجارة والتقنية
+                  </p>
 
-          {/* Audio Wave Simulation */}
-          <div className="mt-3 flex items-center justify-center gap-1">
-            {[4, 14, 8, 18, 22, 12, 6, 16, 10].map((h, i) => (
-              <span 
-                key={i} 
-                className="w-1 rounded-full bg-success animate-pulse" 
-                style={{ height: `${h}px`, animationDelay: `${i * 0.12}s` }} 
-              />
-            ))}
+                  {/* Audio Wave Simulation */}
+                  <div className="mt-3 flex items-center justify-center gap-1">
+                    {[4, 14, 8, 18, 22, 12, 6, 16, 10].map((h, i) => (
+                      <span
+                        key={i}
+                        className="w-1 rounded-full bg-success animate-pulse"
+                        style={{
+                          height: `${h}px`,
+                          animationDelay: `${i * 0.12}s`,
+                        }}
+                      />
+                    ))}
+                  </div>
+                </div>
+
+                {/* CRM Context Preview Card */}
+                <div className="rounded-2xl border border-primary-soft bg-primary-tint/60 p-3.5 backdrop-blur shadow-sm">
+                  <div className="mb-2 flex items-center justify-between text-[11px] font-extrabold text-primary">
+                    <span>سياق العميل الفوري</span>
+                    <span className="rounded-full bg-primary/15 px-2 py-0.5 text-[9px] font-bold">
+                      عميل مميز
+                    </span>
+                  </div>
+                  <div className="grid grid-cols-2 gap-2 text-center">
+                    <div className="rounded-xl bg-card p-2 border">
+                      <p className="text-[10px] text-muted-foreground">
+                        الصفقة المفتوحة
+                      </p>
+                      <p className="text-xs font-black text-heading">
+                        18,500 ر.س
+                      </p>
+                    </div>
+                    <div className="rounded-xl bg-card p-2 border">
+                      <p className="text-[10px] text-muted-foreground">
+                        آخر تواصل
+                      </p>
+                      <p className="text-xs font-black text-heading">
+                        منذ ساعتين
+                      </p>
+                    </div>
+                  </div>
+                  <div className="mt-2.5 rounded-lg bg-card p-2 text-[10px] leading-relaxed text-heading border">
+                    <b className="text-primary">آخر ملاحظة:</b> طلبت عرض سعر
+                    مخصص للباقة السنوية.
+                  </div>
+                </div>
+
+                {/* Call Action Buttons */}
+                <div className="mt-3 flex items-center justify-around pb-2">
+                  <div className="flex flex-col items-center gap-1">
+                    <span className="grid size-11 place-items-center rounded-full bg-destructive text-destructive-foreground shadow-md transition-transform hover:scale-105">
+                      <LuPhoneOff className="size-4.5" />
+                    </span>
+                    <span className="text-[10px] font-bold text-muted-foreground">
+                      رفض
+                    </span>
+                  </div>
+
+                  <div className="flex flex-col items-center gap-1">
+                    <span className="grid size-12 place-items-center rounded-full bg-success text-primary-foreground shadow-glow-primary transition-transform hover:scale-105 animate-ring">
+                      <LuPhone className="size-5" />
+                    </span>
+                    <span className="text-[10px] font-bold text-success">
+                      قبول وفتح الملف
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </MockFrame>
           </div>
         </div>
-
-        {/* CRM Context Preview Card */}
-        <div className="rounded-2xl border border-primary-soft bg-primary-tint/60 p-3.5 backdrop-blur shadow-sm">
-          <div className="mb-2 flex items-center justify-between text-[11px] font-extrabold text-primary">
-            <span>سياق العميل الفوري</span>
-            <span className="rounded-full bg-primary/15 px-2 py-0.5 text-[9px] font-bold">عميل مميز</span>
-          </div>
-          <div className="grid grid-cols-2 gap-2 text-center">
-            <div className="rounded-xl bg-card p-2 border">
-              <p className="text-[10px] text-muted-foreground">الصفقة المفتوحة</p>
-              <p className="text-xs font-black text-heading">18,500 ر.س</p>
-            </div>
-            <div className="rounded-xl bg-card p-2 border">
-              <p className="text-[10px] text-muted-foreground">آخر تواصل</p>
-              <p className="text-xs font-black text-heading">منذ ساعتين</p>
-            </div>
-          </div>
-          <div className="mt-2.5 rounded-lg bg-card p-2 text-[10px] leading-relaxed text-heading border">
-            <b className="text-primary">آخر ملاحظة:</b> طلبت عرض سعر مخصص للباقة السنوية.
-          </div>
-        </div>
-
-        {/* Call Action Buttons */}
-        <div className="mt-3 flex items-center justify-around pb-2">
-          <div className="flex flex-col items-center gap-1">
-            <span className="grid size-11 place-items-center rounded-full bg-destructive text-destructive-foreground shadow-md transition-transform hover:scale-105">
-              <LuPhoneOff className="size-4.5" />
-            </span>
-            <span className="text-[10px] font-bold text-muted-foreground">رفض</span>
-          </div>
-          
-          <div className="flex flex-col items-center gap-1">
-            <span className="grid size-12 place-items-center rounded-full bg-success text-primary-foreground shadow-glow-primary transition-transform hover:scale-105 animate-ring">
-              <LuPhone className="size-5" />
-            </span>
-            <span className="text-[10px] font-bold text-success">قبول وفتح الملف</span>
-          </div>
-        </div>
-      </div>
-    </MockFrame>
-  </div>
-</div>
         <Reveal delay={0.1}>
           <Feature
             className="h-full"

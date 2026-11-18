@@ -119,7 +119,7 @@ export function Capabilities() {
         <div>
           {list.length === 0 ? (
             <div className="rounded-3xl border border-dashed bg-card/60 p-12 text-center text-muted-foreground">
-              لا توجد نتائج لـ "<span className="font-bold text-heading">{q}</span>" — جرّب كلمة أخرى.
+              لا توجد نتائج لـ &quot;<span className="font-bold text-heading">{q}</span>&quot; — جرّب كلمة أخرى.
             </div>
           ) : (
             <Accordion type="single" collapsible value={active?.id ?? ""} onValueChange={(v) => v && setOpen(v)} className="flex flex-col gap-3">

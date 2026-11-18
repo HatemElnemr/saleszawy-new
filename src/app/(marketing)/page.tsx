@@ -1,17 +1,19 @@
 import type { Metadata } from "next";
-import { Hero } from "@/components/landing/Hero";
-import { Logos } from "@/components/landing/Logos";
-import { BeforeAfter } from "@/components/landing/BeforeAfter";
-import { Features } from "@/components/landing/Features";
-import { Capabilities } from "@/components/landing/Capabilities";
-import { Pbx } from "@/components/landing/Pbx";
-import { Steps } from "@/components/landing/Steps";
-import { StatsBand } from "@/components/landing/StatsBand";
-import { Comparison } from "@/components/landing/Comparison";
-import { Pricing } from "@/components/landing/Pricing";
-import { Integrations } from "@/components/landing/Integrations";
-import { Faq, Blog } from "@/components/landing/FaqBlog";
-import { About, Contact } from "@/components/landing/AboutContact";
+import { Hero } from "@/features/landing/components/Hero.client";
+import { Logos } from "@/features/landing/components/LogosSection";
+import { BeforeAfter } from "@/features/landing/components/BeforeAfter.client";
+import { Features } from "@/features/landing/components/Features.client";
+import { Capabilities } from "@/features/landing/components/Capabilities.client";
+import { Pbx } from "@/features/landing/components/PbxSection";
+import { Steps } from "@/features/landing/components/Steps.client";
+import { StatsBand } from "@/features/landing/components/StatsBandSection";
+import { Comparison } from "@/features/landing/components/ComparisonSection";
+import { Pricing } from "@/features/landing/components/PricingSection";
+import { Integrations } from "@/features/landing/components/IntegrationsSection";
+import { FaqSection } from "@/features/landing/components/FaqSection";
+import { BlogPreviewSection } from "@/features/landing/components/BlogPreviewSection";
+import { AboutSection } from "@/features/landing/components/AboutSection";
+import { ContactSection } from "@/features/landing/components/ContactSection";
 
 const TITLE = "سيلزواي Saleszawy - نظام تشغيل المبيعات الأذكى للشركات";
 const DESC =
@@ -47,10 +49,10 @@ export default function Page() {
         <Comparison />
         <Pricing />
         <Integrations />
-        <Faq />
-        <Blog />
-        <About />
-        <Contact />
+        <FaqSection />
+        <BlogPreviewSection />
+        <AboutSection />
+        <ContactSection />
       </main>
     </div>
   );

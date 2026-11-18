@@ -1,5 +1,7 @@
-import { Nav } from "@/components/landing/Nav";
-import { FinalCta, Footer, WhatsAppFab } from "@/components/landing/Footer";
+import { Nav } from "@/features/landing/components/Nav.client";
+import { FinalCta } from "@/features/landing/components/FinalCta.client";
+import { LandingFooter } from "@/features/landing/components/LandingFooter";
+import { WhatsAppFab } from "@/features/landing/components/WhatsAppFab.client";
 
 export default function MarketingLayout({
   children,
@@ -11,7 +13,7 @@ export default function MarketingLayout({
       <Nav />
       {children}
       <FinalCta />
-      <Footer />
+      <LandingFooter />
       <WhatsAppFab />
     </>
   );

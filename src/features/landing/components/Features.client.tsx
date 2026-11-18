@@ -376,7 +376,7 @@ export function Features() {
         subtitle="اربط المحادثة بما يليها من متابعة أو حجز أو طلب دعم، مع أدوات تتكامل حول ملف العميل."
       />
 
-      <div className="mx-auto mt-12 grid max-w-7xl grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3 [&>*]:min-w-0">
+      <div className="mx-auto mt-12 grid max-w-7xl grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3 [&>*]:min-w-0">
         <Reveal className="md:col-span-2">
           <Feature
             className="h-full"
@@ -455,12 +455,12 @@ export function Features() {
             ]}
           />
         </Reveal>
-        <div className="row-span-2 max-w-xl">
-          <div className="w-65 transform-gpu">
+        <div className="hidden min-w-0 max-w-xl xl:row-span-2 xl:block">
+          <div className=" w-full max-w-65 transform-gpu">
             <MockFrame
               device="iPhone 17"
               color="black"
-              width={400}
+              width={385}
               height={920}
               hideNotch
             >

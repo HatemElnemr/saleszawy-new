@@ -90,7 +90,7 @@ export function RegisterForm({ initialPlan = "1" }: RegisterFormProps) {
       <div className="absolute top-0 right-0 left-0 h-1 bg-gradient-brand" />
 
       <div className="mb-6">
-        <div className="flex items-center justify-between gap-2 mb-2">
+        <div className="mb-2 flex flex-col items-start gap-2 sm:flex-row sm:items-center sm:justify-between">
           <span className="px-3 py-1 rounded-full text-[11px] font-black uppercase tracking-wider bg-primary/10 text-primary border border-primary/20">
             الخطوة 1 من 3: بيانات الشركة
           </span>
@@ -113,7 +113,7 @@ export function RegisterForm({ initialPlan = "1" }: RegisterFormProps) {
             <LuGlobe className="text-primary" /> اسم النطاق المخصص للشركة (رابط مساحة العمل) *
           </label>
           <div className="relative flex items-stretch rounded-xl overflow-hidden border border-border bg-background" dir="ltr">
-            <span className="inline-flex items-center px-3.5 bg-muted text-muted-foreground text-xs border-r border-border select-none">
+            <span className="inline-flex shrink-0 items-center px-2.5 text-[10px] bg-muted text-muted-foreground border-r border-border select-none sm:px-3.5 sm:text-xs">
               https://
             </span>
             <Input
@@ -123,9 +123,9 @@ export function RegisterForm({ initialPlan = "1" }: RegisterFormProps) {
               onChange={(e) => setTenant(e.target.value)}
               placeholder="companyname"
               required
-              className="flex-1 bg-transparent border-none text-heading px-3 py-2 text-sm focus-visible:ring-0"
+              className="min-w-0 flex-1 bg-transparent border-none text-heading px-2 py-2 text-sm focus-visible:ring-0 sm:px-3"
             />
-            <span className="inline-flex items-center px-3.5 bg-primary/10 text-primary font-bold text-xs border-l border-border select-none">
+            <span className="inline-flex shrink-0 items-center px-2.5 text-[10px] bg-primary/10 text-primary font-bold border-l border-border select-none sm:px-3.5 sm:text-xs">
               .saleszawy.com
             </span>
           </div>
@@ -156,7 +156,7 @@ export function RegisterForm({ initialPlan = "1" }: RegisterFormProps) {
             <select
               value={countryCode}
               onChange={(e) => setCountryCode(e.target.value)}
-              className="w-36 bg-background border border-border rounded-xl px-3 py-2 text-xs font-semibold text-heading cursor-pointer"
+              className="w-30 shrink-0 bg-background border border-border rounded-xl px-2 py-2 text-[11px] font-semibold text-heading cursor-pointer sm:w-36 sm:px-3 sm:text-xs"
             >
               <option value="+20">🇪🇬 +20 (مصر)</option>
               <option value="+966">🇸🇦 +966 (السعودية)</option>
@@ -295,7 +295,7 @@ export function RegisterForm({ initialPlan = "1" }: RegisterFormProps) {
               onChange={(e) => setCustomInterest(e.target.value)}
               onKeyDown={handleCustomInterestKeyDown}
               placeholder="اكتب مجالاً مخصصاً واضغط Enter..."
-              className="border-none bg-transparent text-heading outline-none text-xs placeholder-muted-foreground flex-1 min-w-37.5"
+              className="min-w-0 flex-1 border-none bg-transparent text-heading outline-none text-xs placeholder-muted-foreground"
             />
           </div>
         </div>

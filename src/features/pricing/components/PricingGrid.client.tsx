@@ -41,7 +41,7 @@ export function PricingGrid({
       {/* Cards Grid */}
       <div
         className={cn(
-          "mx-auto mt-14 grid max-w-6xl items-stretch gap-6 lg:grid-cols-3",
+          "mx-auto mt-14 grid max-w-6xl grid-cols-1 gap-6 lg:grid-cols-3 [&>*]:min-w-0",
           !isLanding && "px-4 sm:px-6 lg:px-8",
         )}
       >
@@ -52,14 +52,14 @@ export function PricingGrid({
           const cardContent = (
             <div
               className={cn(
-                "relative flex h-full flex-col rounded-[2rem] p-8 transition-all",
+                "relative flex h-full w-full flex-col rounded-[2rem] p-8 transition-all",
                 p.featured
                   ? "beam-border shadow-glow-primary lg:-my-4 bg-card"
                   : "border bg-card shadow-card",
               )}
             >
               {p.featured && (
-                <span className="absolute -top-4 right-1/2 translate-x-1/2 whitespace-nowrap rounded-full bg-gradient-brand px-4 py-1.5 text-xs font-extrabold text-primary-foreground shadow-glow-primary">
+                <span className="absolute -top-4 right-1/2 max-w-[calc(100%-1rem)] -translate-x-1/2 rounded-full bg-gradient-brand px-4 py-1.5 text-center text-xs leading-5 font-extrabold text-primary-foreground shadow-glow-primary">
                   ⭐ الخيار الأكثر طلباً
                 </span>
               )}

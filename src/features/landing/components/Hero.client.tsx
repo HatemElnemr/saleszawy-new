@@ -41,14 +41,14 @@ export function Hero() {
       <Aurora />
       <div className="mx-auto max-w-7xl px-4 text-center sm:px-6 lg:px-8">
         <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, ease }} className="flex justify-center">
-          <a href="#features" className="group inline-flex items-center gap-2 rounded-full border border-card bg-card/70 py-1.5 ps-1.5 pe-4 text-xs font-bold shadow-card backdrop-blur-md transition hover:shadow-float sm:text-sm">
+          <a href="#features" className="group inline-flex max-w-full flex-wrap items-center justify-center gap-2 rounded-full border border-card bg-card/70 py-1.5 ps-1.5 pe-4 text-xs font-bold shadow-card backdrop-blur-md transition hover:shadow-float sm:flex-nowrap sm:text-sm">
             <span className="rounded-full bg-gradient-brand px-2.5 py-1 text-[11px] text-primary-foreground">الجيل الجديد</span>
             <span className="text-heading">منظومة مبيعات مدعومة بـ <span className="font-en">DeepSeek · Groq · OpenAI</span></span>
             <LuArrowLeft className="size-3.5 text-primary transition-transform group-hover:-translate-x-1" />
           </a>
         </motion.div>
 
-        <h1 className="mx-auto mt-8 max-w-6xl text-balance text-[2.4rem] font-black leading-[1.3] sm:text-6xl md:text-[4rem] lg:text-[4.6rem] lg:leading-[1.25]">
+        <h1 className="mx-auto mt-8 max-w-6xl text-balance text-[clamp(2rem,7vw,2.4rem)] font-black leading-[1.3] sm:text-6xl md:text-[4rem] lg:text-[4.6rem] lg:leading-[1.25]">
           <span className="block">
             {LINE1.map((w, i) => (
               <motion.span key={i} initial={{ opacity: 0, y: 40, filter: "blur(12px)" }} animate={{ opacity: 1, y: 0, filter: "blur(0px)" }} transition={{ duration: 0.9, delay: 0.15 + i * 0.08, ease }} className="inline-block whitespace-pre">

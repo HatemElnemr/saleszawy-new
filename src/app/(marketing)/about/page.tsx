@@ -103,7 +103,7 @@ export default function AboutPage() {
         <Reveal className="relative mx-auto max-w-6xl overflow-hidden rounded-[2.5rem] border bg-card shadow-float">
           <div className="absolute -right-32 -top-32 size-96 rounded-full bg-primary-soft blur-3xl" />
           <div className="absolute -bottom-32 -left-32 size-96 rounded-full bg-teal-soft blur-3xl" />
-          <div className="relative grid gap-10 p-8 sm:p-12 lg:grid-cols-2 lg:p-14">
+          <div className="relative grid grid-cols-1 gap-10 p-8 sm:p-12 lg:grid-cols-2 lg:p-14 [&>*]:min-w-0">
             <div className="flex flex-col justify-center">
               <Eyebrow tone="teal">فريق الدعم في خدمتك</Eyebrow>
               <h2 className="mt-6 text-3xl font-black leading-[1.3] sm:text-4xl">

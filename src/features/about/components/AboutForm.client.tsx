@@ -83,7 +83,7 @@ export function AboutForm({
         type="submit"
         variant="hero"
         size="xl"
-        className="mt-2 w-full"
+        className="mt-2 h-auto min-h-14 w-full whitespace-normal px-3 py-3 text-sm leading-5 xl:h-14 xl:whitespace-nowrap xl:px-8 xl:py-0 xl:text-base"
         disabled={isPending}
       >
         <LuSend /> إرسال الاستفسار والتواصل عبر الواتساب

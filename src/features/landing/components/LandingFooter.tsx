@@ -4,7 +4,7 @@ import { Logo } from "@/components/shared/Logo";
 export function LandingFooter() {
   return (
     <footer className="border-t bg-card/60 px-4 pt-16 pb-8 backdrop-blur sm:px-6 lg:px-8">
-      <div className="mx-auto grid max-w-7xl gap-10 md:grid-cols-4">
+      <div className="mx-auto grid max-w-7xl gap-10 md:grid-cols-2 lg:grid-cols-4">
         <div className="md:col-span-1">
           <Logo />
           <p className="mt-4 text-sm leading-7 text-muted-foreground">

@@ -11,7 +11,7 @@ export default function DocsPageShell({ children }: DocsPageShellProps) {
       <div className="relative container mx-auto flex max-w-360 flex-col pt-25 lg:flex-row" dir="rtl">
         <DocsSidebar />
         <main className="min-w-0 flex-1">
-          <div className="px-4 py-6 sm:px-6 lg:px-8">{children}</div>
+          <div className="py-6 lg:px-4">{children}</div>
         </main>
       </div>
     </div>

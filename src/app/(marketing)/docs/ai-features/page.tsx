@@ -42,14 +42,14 @@ export default function AiFeaturesDocsPage() {
           <h1 className="mb-4 text-[36px] leading-tight font-extrabold text-heading md:text-[48px]">
             مميزات الذكاء الاصطناعي
           </h1>
-          <p className="max-w-[650px] text-[17px] leading-[1.8] text-muted-foreground">
+          <p className="max-w-162.5 text-[17px] leading-[1.8] text-muted-foreground">
             قلب سيلزاوي النابض — نظام ذكاء اصطناعي متقدم يتولى عملية البيع بالكامل، من أول رسالة حتى إتمام الصفقة.
           </p>
         </div>
 
         {/* Main Feature Highlight */}
         <section className="mb-12">
-          <div className="relative overflow-hidden rounded-3xl border border-primary/20 bg-gradient-to-br from-primary/10 via-card to-background p-8 shadow-card">
+          <div className="relative overflow-hidden rounded-3xl border border-primary/20 bg-linear-to-br from-primary/10 via-card to-background p-8 shadow-card">
             <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(192,132,252,0.15),transparent_60%)] pointer-events-none"></div>
             <div className="relative z-10">
               <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-primary/25 bg-primary/10 px-4 py-1.5 text-[12px] font-bold text-primary">
@@ -59,7 +59,7 @@ export default function AiFeaturesDocsPage() {
               <h2 className="mb-3 text-[28px] font-extrabold text-heading">
                 البائع الذكي AI Agent
               </h2>
-              <p className="mb-6 max-w-[600px] text-[15px] leading-relaxed text-muted-foreground">
+              <p className="mb-6 max-w-150 text-[15px] leading-relaxed text-muted-foreground">
                 وكيل ذكاء اصطناعي يعمل باستمرار، يفهم احتياجات عملائك، يجيب على استفساراتهم، ويوجههم نحو الشراء — بأسلوب بشري وطبيعي تماماً.
               </p>
               

@@ -41,7 +41,7 @@ export default function AnalyticsDocsPage() {
           <h1 className="mb-4 text-[36px] leading-tight font-extrabold text-heading md:text-[48px]">
             التقارير والتحليلات
           </h1>
-          <p className="max-w-[650px] text-[17px] leading-[1.8] text-muted-foreground">
+          <p className="max-w-162.5 text-[17px] leading-[1.8] text-muted-foreground">
             حول بياناتك إلى قرارات ذكية. تتبع أداء فريق مبيعاتك، ونمو أرباحك، وكفاءة الذكاء الاصطناعي بدقة متناهية.
           </p>
         </div>
@@ -70,7 +70,7 @@ export default function AnalyticsDocsPage() {
                   </li>
                 </ul>
               </div>
-              <div className="relative flex h-full min-h-[200px] items-center justify-center rounded-2xl border border-border bg-muted/40 p-10">
+              <div className="relative flex h-full min-h-50 items-center justify-center rounded-2xl border border-border bg-muted/40 p-10">
                 <LuChartPie className="h-20 w-20 text-muted-foreground/20" />
                 <span className="absolute text-[13px] text-muted-foreground/50 font-medium">معاينة الرسم البياني</span>
               </div>

@@ -42,7 +42,7 @@ export default function AnalysisDocsPage() {
           <h1 className="mb-4 text-[36px] leading-tight font-extrabold text-heading md:text-[48px]">
             تحليل المحادثات المتقدم
           </h1>
-          <p className="max-w-[600px] text-[17px] leading-[1.8] text-muted-foreground">
+          <p className="max-w-150 text-[17px] leading-[1.8] text-muted-foreground">
             تقييم نفسي وتحليلي لكل عميل لاكتشاف إشارات الشراء وتقديم تقارير تدقيق شاملة.
           </p>
         </div>

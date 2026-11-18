@@ -40,7 +40,7 @@ export default function CrmDocsPage() {
           <h1 className="mb-4 text-[36px] leading-tight font-extrabold text-heading md:text-[48px]">
             إدارة العملاء CRM
           </h1>
-          <p className="max-w-[650px] text-[17px] leading-[1.8] text-muted-foreground">
+          <p className="max-w-162.5 text-[17px] leading-[1.8] text-muted-foreground">
             نظام متكامل لتتبع كل عميل من أول تواصل حتى إغلاق الصفقة وما بعدها.
           </p>
         </div>
@@ -53,7 +53,7 @@ export default function CrmDocsPage() {
             {/* Header info */}
             <div className="flex items-center justify-between border-b border-border bg-muted/30 px-6 py-4">
               <div className="flex items-center gap-3">
-                <div className="flex h-10 w-10 items-center justify-center rounded-full bg-gradient-to-br from-blue-500/30 to-purple-500/30 text-[15px] font-bold text-heading">
+                <div className="flex h-10 w-10 items-center justify-center rounded-full bg-linear-to-br from-blue-500/30 to-purple-500/30 text-[15px] font-bold text-heading">
                   أ
                 </div>
                 <div>
@@ -101,23 +101,23 @@ export default function CrmDocsPage() {
         <section className="space-y-5">
           <h2 className="text-[22px] font-bold text-heading">قمع المبيعات Pipeline</h2>
           <div className="flex gap-3 overflow-x-auto pb-3">
-            <div className="min-w-[130px] rounded-2xl border border-gray-500/20 bg-gray-500/5 p-4 text-center text-gray-400">
+            <div className="min-w-32.5 rounded-2xl border border-gray-500/20 bg-gray-500/5 p-4 text-center text-gray-400">
               <div className="mb-1 text-[28px] font-extrabold">12</div>
               <div className="text-[12px] font-medium opacity-70">جديد</div>
             </div>
-            <div className="min-w-[130px] rounded-2xl border border-blue-500/20 bg-blue-500/5 p-4 text-center text-blue-400">
+            <div className="min-w-32.5 rounded-2xl border border-blue-500/20 bg-blue-500/5 p-4 text-center text-blue-400">
               <div className="mb-1 text-[28px] font-extrabold">8</div>
               <div className="text-[12px] font-medium opacity-70">تواصل</div>
             </div>
-            <div className="min-w-[130px] rounded-2xl border border-yellow-500/20 bg-yellow-500/5 p-4 text-center text-yellow-400">
+            <div className="min-w-32.5 rounded-2xl border border-yellow-500/20 bg-yellow-500/5 p-4 text-center text-yellow-400">
               <div className="mb-1 text-[28px] font-extrabold">5</div>
               <div className="text-[12px] font-medium opacity-70">مهتم</div>
             </div>
-            <div className="min-w-[130px] rounded-2xl border border-orange-500/20 bg-orange-500/5 p-4 text-center text-orange-400">
+            <div className="min-w-32.5 rounded-2xl border border-orange-500/20 bg-orange-500/5 p-4 text-center text-orange-400">
               <div className="mb-1 text-[28px] font-extrabold">3</div>
               <div className="text-[12px] font-medium opacity-70">عرض سعر</div>
             </div>
-            <div className="min-w-[130px] rounded-2xl border border-green-500/20 bg-green-500/5 p-4 text-center text-green-400">
+            <div className="min-w-32.5 rounded-2xl border border-green-500/20 bg-green-500/5 p-4 text-center text-green-400">
               <div className="mb-1 text-[28px] font-extrabold">7</div>
               <div className="text-[12px] font-medium opacity-70">مغلق</div>
             </div>

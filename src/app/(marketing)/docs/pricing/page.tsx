@@ -89,7 +89,7 @@ export default function PricingDocsPage() {
           <h1 className="mb-4 text-[36px] leading-tight  font-extrabold text-heading md:text-[48px]">
             اختر خطتك
           </h1>
-          <p className="max-w-[650px] text-[17px] leading-[1.8] text-muted-foreground">
+          <p className="max-w-162.5 text-[17px] leading-[1.8] text-muted-foreground">
             يمكنك اختيار خطتك الآن بمميزات تناسب فئتك.
           </p>
         </div>
@@ -139,7 +139,7 @@ export default function PricingDocsPage() {
                 key={plan.name}
                 className={`relative flex flex-col rounded-3xl border p-8 shadow-card transition-all duration-300 ${
                   plan.isRecommended
-                    ? "border-primary/40 bg-gradient-to-b from-primary/10 via-card to-background ring-1 ring-primary/20"
+                    ? "border-primary/40 bg-linear-to-b from-primary/10 via-card to-background ring-1 ring-primary/20"
                     : "border-border bg-card hover:border-primary/30"
                 }`}
               >

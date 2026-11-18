@@ -108,10 +108,10 @@ export default function DocsLayout({ children }: DocsLayoutProps) {
 
   return (
     <div className="min-h-screen bg-background text-foreground font-sans">
-      <div className="relative container mx-auto flex max-w-[1440px] flex-col pt-[100px] lg:flex-row" dir="rtl">
+      <div className="relative container mx-auto flex max-w-360 flex-col pt-25 lg:flex-row" dir="rtl">
         
         {/* Desktop Sidebar */}
-        <aside className="sticky top-25 z-30 hidden h-[calc(100vh-100px)] w-[280px] shrink-0 overflow-hidden border-l border-border bg-background/50 backdrop-blur-xl lg:block">
+        <aside className="sticky top-25 z-30 hidden h-[calc(100vh-100px)] w-70 shrink-0 overflow-hidden border-l border-border bg-background/50 backdrop-blur-xl lg:block">
           <div className="h-full overflow-y-auto pb-10 px-3">
             <div className="flex h-full flex-col">
               

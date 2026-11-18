@@ -42,7 +42,7 @@ export default function SettingsDocsPage() {
           <h1 className="mb-4 text-[36px] leading-tight font-extrabold text-heading md:text-[48px]">
             الإعدادات
           </h1>
-          <p className="max-w-[650px] text-[17px] leading-[1.8] text-muted-foreground">
+          <p className="max-w-162.5 text-[17px] leading-[1.8] text-muted-foreground">
             تحكم في كل تفصيلة. خصص المنصة لتناسب هوية شركتك وطريقة عمل فريقك.
           </p>
         </div>

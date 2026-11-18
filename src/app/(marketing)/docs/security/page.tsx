@@ -41,7 +41,7 @@ export default function SecurityDocsPage() {
           <h1 className="mb-4 text-[36px] leading-tight font-extrabold text-heading md:text-[48px]">
             الأمان والخصوصية
           </h1>
-          <p className="max-w-[650px] text-[17px] leading-[1.8] text-muted-foreground">
+          <p className="max-w-162.5 text-[17px] leading-[1.8] text-muted-foreground">
             أمن بياناتك هو أولويتنا القصوى. صُممت منصة سيلزاوي بأعلى معايير الأمان العالمية لحمايتك وحماية عملائك.
           </p>
         </div>

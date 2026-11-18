@@ -40,7 +40,7 @@ export default function TemplatesDocsPage() {
           <h1 className="mb-4 text-[36px] leading-tight font-extrabold text-heading md:text-[48px]">
             القوالب الجاهزة وبنك المعرفة
           </h1>
-          <p className="max-w-[600px] text-[17px] leading-[1.8] text-muted-foreground">
+          <p className="max-w-150 text-[17px] leading-[1.8] text-muted-foreground">
             تسريع عملية الرد على العملاء باستخدام قوالب محفوظة وبنك المعرفة المدمج.
           </p>
         </div>

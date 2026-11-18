@@ -28,7 +28,7 @@ export default function DocsHubPage() {
             مرحباً بك في<br />
             <span className="text-gradient-brand">توثيق سيلزاوي</span>
           </h1>
-          <p className="max-w-[600px] text-[16px] leading-relaxed text-muted-foreground md:text-[18px]">
+          <p className="max-w-150 text-[16px] leading-relaxed text-muted-foreground md:text-[18px]">
             دليلك الشامل لفهم وإتقان منصة سيلزاوي — مساعد الذكاء الاصطناعي الأول للمبيعات في العالم العربي.
           </p>
           <div className="mt-6 flex flex-wrap items-center gap-3">
@@ -103,7 +103,7 @@ export default function DocsHubPage() {
       </div>
 
       {/* Help Banner Section */}
-      <div className="relative overflow-hidden rounded-3xl border border-white/5 bg-gradient-to-br from-card to-background p-8">
+      <div className="relative overflow-hidden rounded-3xl border border-white/5 bg-linear-to-br from-card to-background p-8">
         <div className="relative z-10 flex flex-col items-start justify-between gap-6 md:flex-row md:items-center">
           <div>
             <h3 className="mb-2 text-[20px] font-bold text-foreground">لم تجد ما تبحث عنه؟</h3>

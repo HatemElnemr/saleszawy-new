@@ -42,7 +42,7 @@ export default function FirstChatDocsPage() {
           <h1 className="mb-4 text-[36px] leading-tight font-extrabold text-heading md:text-[48px]">
             أول محادثة مع AI
           </h1>
-          <p className="max-w-[600px] text-[17px] leading-[1.8] text-muted-foreground">
+          <p className="max-w-150 text-[17px] leading-[1.8] text-muted-foreground">
             اكتشف كيف يساعدك المساعد الذكي &quot;سليمان&quot; في غلق الصفقات وكيف يعمل كموظف مبيعات متكامل.
           </p>
         </div>
@@ -74,7 +74,7 @@ export default function FirstChatDocsPage() {
               
               {/* User Message */}
               <div className="flex items-start gap-3 mb-4">
-                <div className="w-6 h-6 rounded-full bg-muted flex items-center justify-center flex-shrink-0 text-[10px] text-foreground font-sans">
+                <div className="w-6 h-6 rounded-full bg-muted flex items-center justify-center shrink-0 text-[10px] text-foreground font-sans">
                   أنت
                 </div>
                 <div className="bg-secondary text-secondary-foreground rounded-2xl rounded-tr-none p-3.5 max-w-[80%] shadow-sm">
@@ -84,7 +84,7 @@ export default function FirstChatDocsPage() {
 
               {/* AI Response */}
               <div className="flex items-start gap-3 flex-row-reverse">
-                <div className="w-6 h-6 rounded-full bg-primary/20 text-primary flex items-center justify-center flex-shrink-0">
+                <div className="w-6 h-6 rounded-full bg-primary/20 text-primary flex items-center justify-center shrink-0">
                   <LuBot className="w-4 h-4" />
                 </div>
                 <div className="bg-primary/5 border border-primary/10 rounded-2xl rounded-tl-none p-3.5 max-w-[80%] text-foreground/90">

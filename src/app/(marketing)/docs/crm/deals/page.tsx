@@ -41,7 +41,7 @@ export default function DealsDocsPage() {
           <h1 className="mb-4 text-[36px] leading-tight font-extrabold text-heading md:text-[48px]">
             متابعة الصفقات
           </h1>
-          <p className="max-w-[600px] text-[17px] leading-[1.8] text-muted-foreground">
+          <p className="max-w-150 text-[17px] leading-[1.8] text-muted-foreground">
             إدارة مسار المبيعات وتتبع أداء الموظفين والزيارات الميدانية بدقة.
           </p>
         </div>

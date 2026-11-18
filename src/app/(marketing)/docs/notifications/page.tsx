@@ -41,7 +41,7 @@ export default function NotificationsDocsPage() {
           <h1 className="mb-4 text-[36px] leading-tight font-extrabold text-heading md:text-[48px]">
             الإشعارات
           </h1>
-          <p className="max-w-[650px] text-[17px] leading-[1.8] text-muted-foreground">
+          <p className="max-w-162.5 text-[17px] leading-[1.8] text-muted-foreground">
             ابقَ على اطلاع دائم بكل حركة مهمة. نظام إشعارات ذكي يخبرك بما يحدث في اللحظة التي يحدث فيها.
           </p>
         </div>

@@ -42,7 +42,7 @@ export default function RecommendationsDocsPage() {
           <h1 className="mb-4 text-[36px] leading-tight font-extrabold text-heading md:text-[48px]">
             التوصيات التلقائية
           </h1>
-          <p className="max-w-[600px] text-[17px] leading-[1.8] text-muted-foreground">
+          <p className="max-w-150 text-[17px] leading-[1.8] text-muted-foreground">
             دع المساعد &quot;سليمان&quot; يقدم لك النصوص والنصائح الاحترافية المدعومة بالبحث الحي لتعزيز المبيعات.
           </p>
         </div>

@@ -40,7 +40,7 @@ export default function ApiDocsPage() {
           <h1 className="mb-4 text-[36px] leading-tight font-extrabold text-heading md:text-[48px]">
             واجهة البرمجة API
           </h1>
-          <p className="max-w-[650px] text-[17px] leading-[1.8] text-muted-foreground">
+          <p className="max-w-162.5 text-[17px] leading-[1.8] text-muted-foreground">
             ادمج سيلزاوي مع أي نظام أو تطبيق خاص بك باستخدام واجهة برمجية RESTful سهلة الاستخدام.
           </p>
         </div>

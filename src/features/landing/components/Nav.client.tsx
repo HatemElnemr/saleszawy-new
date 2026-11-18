@@ -19,6 +19,7 @@ import { cn } from "@/lib/utils";
 import { Logo } from "@/components/shared/Logo";
 import { NAV_LINKS } from "@/config/site";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 
 export function Nav() {
   const { scrollY, scrollYProgress } = useScroll();
@@ -29,6 +30,8 @@ export function Nav() {
   useMotionValueEvent(scrollY, "change", (v) => {
     setScrolled(v > 24);
   });
+
+  const pathname = usePathname()
 
   return (
     <>
@@ -57,7 +60,7 @@ export function Nav() {
               <li key={l.href}>
                 <Link
                   href={l.href}
-                  className="relative whitespace-nowrap rounded-full px-3 py-2 text-sm font-semibold text-muted-foreground transition-colors hover:bg-primary-tint hover:text-primary"
+                  className={`relative whitespace-nowrap rounded-full px-3 py-2 text-sm font-semibold transition-colors hover:bg-primary-tint hover:text-primary ${pathname === l.href ? "bg-primary/15 text-primary" : "text-muted-foreground"}`}
                 >
                   {l.label}
                 </Link>
@@ -76,9 +79,15 @@ export function Nav() {
                 <LuLogIn /> تسجيل الدخول
               </Link>
             </Button>
-            <Button asChild variant="hero" size="pill">
+            <Button
+              asChild
+              variant="hero"
+              size="pill"
+              className="max-[380px]:w-11 max-[380px]:px-0"
+            >
               <Link href='/register'>
-                <LuRocket /> ابدأ مجاناً
+                <LuRocket />
+                <span className="max-[380px]:sr-only">ابدأ مجاناً</span>
               </Link>
             </Button>
 
@@ -94,7 +103,7 @@ export function Nav() {
                 </Button>
               </SheetTrigger>
               <SheetContent
-                side="right"
+                side="left"
                 className="w-[85vw] max-w-sm border-s bg-background p-6"
                 dir="rtl"
               >
@@ -112,15 +121,6 @@ export function Nav() {
                       </Link>
                     </li>
                   ))}
-                  <li>
-                    <Link
-                      href="#faq"
-                      onClick={() => setOpen(false)}
-                      className="block rounded-2xl px-4 py-3 text-lg font-bold text-heading hover:bg-primary-tint hover:text-primary"
-                    >
-                      الأسئلة الشائعة
-                    </Link>
-                  </li>
                 </ul>
                 <div className="mt-8 flex flex-col gap-3">
                   <Button asChild variant="hero" size="xl">

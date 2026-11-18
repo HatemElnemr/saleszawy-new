@@ -71,7 +71,46 @@ export function SoliOrbit({ className }: { className?: string }) {
   const current = SATS[active] ?? SATS[0]!;
 
   return (
-    <div ref={wrap} className={cn("relative mx-auto w-full max-w-[1040px]", className)} style={{ height: H * scale }}>
+    <div
+      ref={wrap}
+      className={cn("relative mx-auto w-full max-w-[1040px]", className)}
+      style={{ height: scale < 0.75 ? "auto" : H * scale }}
+    >
+      {scale < 0.75 ? (
+        <div className="rounded-3xl border bg-card p-4 shadow-card sm:p-5">
+          <div className="flex items-center gap-3 rounded-2xl bg-teal-tint p-3">
+            <span className="grid size-11 shrink-0 place-items-center rounded-full bg-teal text-teal-foreground shadow-glow-teal">
+              <LuSparkles className="size-5" />
+            </span>
+            <span className="min-w-0">
+              <span className="block font-en text-sm font-black text-heading">Soli AI</span>
+              <span className="block text-xs leading-5 text-muted-foreground">{current.action}</span>
+            </span>
+          </div>
+          <div className="mt-3 grid grid-cols-2 gap-2 min-[400px]:grid-cols-3">
+            {SATS.map((sat, index) => {
+              const Icon = sat.icon;
+              const isActive = index === active;
+              return (
+                <button
+                  key={sat.id}
+                  type="button"
+                  onClick={() => setActive(index)}
+                  className={cn(
+                    "flex min-w-0 items-center gap-2 rounded-xl border p-2 text-start text-xs font-bold transition-colors",
+                    isActive
+                      ? "border-teal/40 bg-teal-tint text-teal"
+                      : "bg-background text-muted-foreground hover:bg-muted",
+                  )}
+                >
+                  <Icon className="size-4 shrink-0" />
+                  <span className="truncate">{sat.label}</span>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      ) : (
       <div
         className="absolute top-0 left-1/2"
         style={{ width: W, height: H, transform: `translateX(-50%) scale(${scale})`, transformOrigin: "top center" }}
@@ -223,6 +262,7 @@ export function SoliOrbit({ className }: { className?: string }) {
             );
           })}
       </div>
+      )}
     </div>
   );
 }

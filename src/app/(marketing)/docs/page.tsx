@@ -88,7 +88,7 @@ export default function DocsHubPage() {
           ].map((card) => {
             const Icon = card.icon;
             return (
-              <Link className="group block h-full" href={`${card.href}`} key="{card.title}">
+              <Link className="group block h-full" href={`${card.href}`} key={card.title}>
                 <div className="relative h-full overflow-hidden rounded-2xl border border-white/5 bg-card p-5 transition-all duration-300 hover:-translate-y-1">
                   <div className={`mb-4 flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-white/5 ${card.color}`}>
                     <Icon className="h-5 w-5"/>
@@ -109,11 +109,11 @@ export default function DocsHubPage() {
             <h3 className="mb-2 text-[20px] font-bold text-foreground">لم تجد ما تبحث عنه؟</h3>
             <p className="text-[14px] text-muted-foreground">فريق الدعم الفني متاح على مدار الساعة لمساعدتك</p>
           </div>
-          <div className="flex gap-3">
-            <Button asChild variant="soft">
+          <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
+            <Button asChild variant="soft" className="w-full sm:w-auto">
               <Link href="/contact">تواصل معنا</Link>
             </Button>
-            <Button asChild variant="brand">
+            <Button asChild variant="brand" className="w-full sm:w-auto">
               <Link className="flex items-center gap-2" href="/docs/faq">
                 <LuCircleHelp/> الأسئلة الشائعة
               </Link>

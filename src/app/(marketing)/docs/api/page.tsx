@@ -48,15 +48,15 @@ export default function ApiDocsPage() {
         {/* Base URL Section */}
         <section className="space-y-4">
           <h2 className="text-[22px] font-bold text-heading">عنوان القاعدة Base URL</h2>
-          <div className="flex items-center gap-3 overflow-hidden rounded-3xl border border-border bg-[#0a0a0a] shadow-card">
-            <div className="flex items-center gap-2 border-l border-border bg-muted/20 px-6 py-4 text-muted-foreground">
+          <div className="flex min-w-0 items-center gap-2 overflow-hidden rounded-3xl border border-border bg-[#0a0a0a] shadow-card sm:gap-3">
+            <div className="flex shrink-0 items-center gap-2 border-l border-border bg-muted/20 px-3 py-4 text-muted-foreground sm:px-6">
               <LuGlobe className="h-4 w-4" />
             </div>
-            <code className="flex-1 py-4 font-mono text-[14px] text-green-400" dir="ltr">
+            <code className="min-w-0 flex-1 overflow-x-auto py-4 font-mono text-[12px] text-green-400 sm:text-[14px]" dir="ltr">
               https://api.salesawy.com/v1
             </code>
             <button 
-              className="px-6 py-4 text-muted-foreground transition-colors hover:text-foreground"
+              className="shrink-0 px-3 py-4 text-muted-foreground transition-colors hover:text-foreground sm:px-6"
               aria-label="نسخ الرابط"
             >
               <LuCopy className="h-4 w-4" />

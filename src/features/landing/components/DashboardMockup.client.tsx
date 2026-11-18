@@ -120,7 +120,7 @@ const BARS = [38, 52, 44, 68, 58, 80, 72, 94, 86, 100, 90, 112];
 function CrmView() {
   return (
     <div className="flex flex-col gap-4">
-      <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+      <div className="grid grid-cols-1 gap-3 min-[400px]:grid-cols-2 lg:grid-cols-4">
         <Kpi icon={LuTrophy} label="إجمالي الصفقات المغلقة" value={342} unit="صفقة" note="↑ 34% هذا الشهر" tone="amber" />
         <Kpi icon={LuBot} label="استجابات Soli AI التلقائية" value={8920} unit="رد" note="متوسط السرعة: 1.2 ثانية" tone="primary" />
         <Kpi icon={LuUsers} label="العملاء المحتملون (Leads)" value={1482} unit="عميل" note="تم التوزيع الآلي 100%" tone="teal" />
@@ -148,7 +148,7 @@ function CrmView() {
                 <p className="font-en text-sm font-extrabold text-heading">{d.v} <span className="font-sans text-[10px] text-muted-foreground">ر.س</span></p>
                 <p className="text-[10px] font-bold text-primary">{d.s}</p>
               </div>
-              <div className="w-20">
+              <div className="w-16 shrink-0 sm:w-20">
                 <div className="mb-1 flex justify-between text-[10px] font-bold">
                   <span className="text-muted-foreground">نية الشراء</span>
                   <span className="font-en text-teal">{d.p}%</span>

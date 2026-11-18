@@ -259,7 +259,12 @@ export default function BlogPage({ searchParams }: BlogPageProps) {
             المستهدفين، إسنادهم لمساعد Soli AI الذكي، وإغلاق الصفقات بأعلى معدل تحويل.
           </p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-            <Button asChild variant="brand" size="xl" className="w-full sm:w-auto">
+            <Button
+              asChild
+              variant="brand"
+              size="xl"
+              className="h-auto min-h-14 w-full whitespace-normal px-3 py-3 text-sm leading-5 sm:h-14 sm:w-auto sm:whitespace-nowrap sm:px-8 sm:py-0 sm:text-base"
+            >
               <Link href="/register">
                 <LuRocket /> ابدأ تجربتك المجانية الآن (3 أيام مجاناً)
               </Link>

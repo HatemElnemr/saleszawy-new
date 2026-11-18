@@ -63,7 +63,7 @@ export function Pbx() {
                   <p className="text-xs text-muted-foreground">شركة الأفق للتقنية</p>
                 </div>
               </div>
-              <div className="mt-4 grid grid-cols-3 gap-2 text-center">
+              <div className="mt-4 grid grid-cols-1 gap-2 text-center min-[360px]:grid-cols-3">
                 {[
                   { i: LuShoppingCart, l: "صفقة مفتوحة", v: "45,000" },
                   { i: LuClock, l: "آخر تواصل", v: "أمس" },

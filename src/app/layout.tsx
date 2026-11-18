@@ -1,6 +1,8 @@
 import { Metadata } from "next";
 import { Cairo, Outfit } from "next/font/google";
+import { MotionConfig } from "framer-motion";
 import { Toaster } from "sonner";
+import { PageTransition } from "@/components/motion/PageTransition.client";
 import "./globals.css";
 
 const cairo = Cairo({
@@ -31,10 +33,13 @@ export default function RootLayout({
       lang="ar"
       dir="rtl"
       className={`${cairo.variable} ${outfit.variable}`}
+      data-scroll-behavior="smooth"
     >
       <body className="bg-background text-foreground font-sans antialiased selection:bg-primary-soft selection:text-primary-deep">
-        {children}
-        <Toaster position="top-center" richColors />
+        <MotionConfig reducedMotion="user">
+          <PageTransition>{children}</PageTransition>
+          <Toaster position="top-center" richColors />
+        </MotionConfig>
       </body>
     </html>
   );

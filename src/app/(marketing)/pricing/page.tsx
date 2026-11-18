@@ -18,7 +18,7 @@ export default function PricingPage() {
       <div className="absolute inset-x-0 top-16 -z-10 h-125 bg-sky" />
 
       {/* Header section */}
-      <div className="max-w-4xl mx-auto px-4 text-center">
+      <div className="mx-auto px-4 text-center">
         <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-primary-soft text-primary text-xs font-extrabold mb-4">
           <span>شفافية كاملة • بدون رسوم مخفية</span>
         </div>

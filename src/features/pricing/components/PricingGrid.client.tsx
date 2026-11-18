@@ -1,0 +1,159 @@
+"use client";
+
+import { useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
+import { LuCheck, LuRocket, LuGem, LuCrown } from "react-icons/lu";
+import { Button } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
+import { Reveal } from "@/components/motion/Reveal.client";
+import { BillingToggle } from "./BillingToggle.client";
+import type { PricingPlan, PlanIconName } from "../types";
+import { COMMON_FEATURES } from "../data/plans";
+
+const PLAN_ICONS: Record<PlanIconName, typeof LuRocket> = {
+  rocket: LuRocket,
+  gem: LuGem,
+  crown: LuCrown,
+};
+
+export interface PricingGridProps {
+  plans: PricingPlan[];
+  common?: string[];
+  isLanding?: boolean;
+  layoutId?: string;
+}
+
+export function PricingGrid({
+  plans,
+  common = COMMON_FEATURES,
+  isLanding = false,
+  layoutId = "bill-pill",
+}: PricingGridProps) {
+  const [annual, setAnnual] = useState(false);
+
+  return (
+    <>
+      {/* Monthly / Annual Toggle */}
+      <div className="mt-10 flex justify-center">
+        <BillingToggle annual={annual} onToggle={setAnnual} layoutId={layoutId} />
+      </div>
+
+      {/* Cards Grid */}
+      <div
+        className={cn(
+          "mx-auto mt-14 grid max-w-6xl items-stretch gap-6 lg:grid-cols-3",
+          !isLanding && "px-4 sm:px-6 lg:px-8",
+        )}
+      >
+        {plans.map((p, i) => {
+          const price = annual ? p.annual : p.monthly;
+          const Icon = PLAN_ICONS[p.iconName] || LuRocket;
+
+          const cardContent = (
+            <div
+              className={cn(
+                "relative flex h-full flex-col rounded-[2rem] p-8 transition-all",
+                p.featured
+                  ? "beam-border shadow-glow-primary lg:-my-4 bg-card"
+                  : "border bg-card shadow-card",
+              )}
+            >
+              {p.featured && (
+                <span className="absolute -top-4 right-1/2 translate-x-1/2 whitespace-nowrap rounded-full bg-gradient-brand px-4 py-1.5 text-xs font-extrabold text-primary-foreground shadow-glow-primary">
+                  ⭐ الخيار الأكثر طلباً
+                </span>
+              )}
+
+              <div className="flex items-center gap-3">
+                <span
+                  className={cn(
+                    "grid size-12 place-items-center rounded-2xl",
+                    p.featured
+                      ? "bg-gradient-brand text-primary-foreground"
+                      : "bg-primary-tint text-primary",
+                  )}
+                >
+                  <Icon className="size-6" />
+                </span>
+                <h3 className="text-xl font-black">
+                  {p.name} {p.note}
+                </h3>
+              </div>
+
+              <p className="mt-4 text-sm leading-7 text-muted-foreground">{p.desc}</p>
+
+              <div className="mt-6 flex items-end gap-2">
+                <AnimatePresence mode="popLayout">
+                  <motion.span
+                    key={price}
+                    initial={{ opacity: 0, y: 20, filter: "blur(6px)" }}
+                    animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+                    exit={{ opacity: 0, y: -20, filter: "blur(6px)" }}
+                    className={cn(
+                      "font-en text-5xl font-black",
+                      p.featured ? "text-gradient-brand" : "text-heading",
+                    )}
+                  >
+                    {!isLanding && price === 0 ? "مجاناً" : price.toLocaleString("en-US")}
+                  </motion.span>
+                </AnimatePresence>
+                {!isLanding && price === 0 ? null : (
+                  <span className="pb-2 text-sm font-bold text-muted-foreground">
+                    ج.م / {annual ? "سنوياً" : "شهرياً"}
+                  </span>
+                )}
+              </div>
+
+              <div className="my-6 h-px bg-border" />
+
+              <ul className="flex flex-1 flex-col gap-3">
+                {[p.seats, p.leads, ...common].map((f, k) => (
+                  <li key={f} className="flex items-center gap-3 text-sm">
+                    <span
+                      className={cn(
+                        "grid size-5 shrink-0 place-items-center rounded-full",
+                        k < 2 ? "bg-primary text-primary-foreground" : "bg-teal-soft text-teal",
+                      )}
+                    >
+                      <LuCheck className="size-3" strokeWidth={3} />
+                    </span>
+                    <span
+                      className={cn(
+                        k < 2 ? "font-extrabold text-heading" : "font-semibold text-foreground",
+                      )}
+                    >
+                      {f}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+
+              <Button
+                asChild
+                variant={p.featured ? "brand" : i === 0 ? "hero" : "soft"}
+                size="xl"
+                className="mt-8 w-full"
+              >
+                <a href={p.href}>{p.cta}</a>
+              </Button>
+            </div>
+          );
+
+          if (isLanding) {
+            return (
+              <Reveal key={p.name} delay={i * 0.1} className={cn(p.featured && "lg:-my-4")}>
+                {cardContent}
+              </Reveal>
+            );
+          }
+
+          return (
+            <div key={p.name} className="h-full">
+              {cardContent}
+            </div>
+          );
+        })}
+      </div>
+    </>
+  );
+}

@@ -1,3 +1,4 @@
+import "server-only";
 import type { FetchOptions } from "@/types/api";
 
 const API_BASE_URL = 
@@ -23,14 +24,19 @@ export async function fetchApi<T>(endpoint: string, options: FetchOptions = {}):
     },
   });
 
+  const json: unknown = await response.json();
+
   if (!response.ok) {
-    const errorBody = await response.json().catch(() => ({} as Record<string, unknown>));
-    const message = typeof errorBody.message === "string" 
-      ? errorBody.message 
-      : `API error: ${response.statusText}`;
+    const message =
+      isRecord(json) && typeof json.message === "string"
+        ? json.message
+        : `API error: ${response.statusText}`;
     throw new Error(message);
   }
 
-  const json = await response.json();
-  return json.data !== undefined ? (json.data as T) : (json as T);
+  return (isRecord(json) && "data" in json ? json.data : json) as T;
+}
+
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === "object" && value !== null && !Array.isArray(value);
 }

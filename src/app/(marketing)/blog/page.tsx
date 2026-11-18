@@ -21,10 +21,8 @@ import {
   ARTICLES,
   POPULAR_TAGS,
 } from "@/features/blog/data/articles";
-import {
-  BlogFilters,
-  BlogSearchWidget,
-} from "@/features/blog/components/BlogFilters.client";
+import { BlogFilters } from "@/features/blog/components/BlogFilters.client";
+import { BlogSearchWidget } from "@/features/blog/components/BlogSearchWidget.client";
 import { FeaturedPostCard } from "@/features/blog/components/FeaturedPostCard";
 import { ArticleCard } from "@/features/blog/components/ArticleCard";
 

@@ -1,0 +1,32 @@
+import { SectionHeading } from "@/components/shared/SectionHeading";
+import { Reveal } from "@/components/motion/Reveal.client";
+import { SpotlightCard } from "@/components/motion/SpotlightCard.client";
+import { LANDING_INTEGRATIONS } from "@/features/landing/data/integrations";
+
+export function Integrations() {
+  return (
+    <section id="products" className="px-4 py-24 sm:px-6 lg:px-8">
+      <SectionHeading eyebrow="منظومة الحلول المترابطة" tone="teal" title="تكاملات وحلول متكاملة" highlight="لاحتياجات أعمالك" />
+      <div className="mx-auto mt-14 grid max-w-7xl gap-5 md:grid-cols-3">
+        {LANDING_INTEGRATIONS.map((integration, index) => (
+          <Reveal key={integration.title} delay={index * 0.1}>
+            <SpotlightCard className="group h-full p-8">
+              <div className="flex items-start justify-between">
+                <span className="grid size-14 place-items-center rounded-2xl bg-gradient-brand-soft text-primary ring-1 ring-primary-soft transition-transform duration-500 group-hover:-rotate-6 group-hover:scale-110">
+                  <integration.icon className="size-7" />
+                </span>
+              </div>
+              <h3 className="mt-6 text-xl font-black leading-snug">{integration.title}</h3>
+              <p className="mt-3 text-sm leading-7 text-muted-foreground">{integration.description}</p>
+              <div className="mt-6 flex flex-wrap gap-2">
+                {integration.tags.map((tag) => (
+                  <span key={tag} className="rounded-full border bg-background px-3 py-1 text-xs font-bold text-muted-foreground">{tag}</span>
+                ))}
+              </div>
+            </SpotlightCard>
+          </Reveal>
+        ))}
+      </div>
+    </section>
+  );
+}

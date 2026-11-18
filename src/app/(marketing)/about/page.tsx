@@ -1,36 +1,25 @@
-'use client'
-
-import { useState, type FormEvent } from "react";
+import type { Metadata } from "next";
 import { 
   LuHeadset,
   LuLock,
   LuMessageCircle,
-  LuSend,
   LuServerCog,
   LuShieldCheck,
-  LuArrowRight,
   LuTarget,
   LuEye,
 } from "react-icons/lu";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
-import { Eyebrow, Reveal } from "@/components/landing/primitives";
-import { WHATSAPP_DISPLAY, WHATSAPP_NUMBER, WHATSAPP_URL } from "@/components/landing/site";
-import Link from "next/link";
+import { Eyebrow } from "@/components/shared/Eyebrow";
+import { Reveal } from "@/components/motion/Reveal.client";
+import { WHATSAPP_DISPLAY, WHATSAPP_URL } from "@/config/site";
+import { AboutForm } from "@/features/about/components/AboutForm.client";
+
+export const metadata: Metadata = {
+  title: "عن سيلزواي | خبرة في الاتصالات وبرمجيات الأعمال",
+  description:
+    "تعرف على سيلزواي ورسالتنا في ربط المبيعات بالمحادثات اليومية عبر نظام CRM آمن ومتكامل.",
+};
 
 export default function AboutPage() {
-  const [name, setName] = useState("");
-  const [phone, setPhone] = useState("");
-
-  const onSubmit = (e: FormEvent) => {
-    e.preventDefault();
-    const text = encodeURIComponent(
-      `مرحباً سيلزواي 👋\nأنا: ${name}\nرقمي: ${phone}\nأود التعرف أكثر على خدماتكم وطلب استشارة.`
-    );
-    window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${text}`, "_blank");
-  };
-
   return (
     <div className="min-h-screen bg-background pt-24 pb-20 relative overflow-hidden">
       {/* Background decoration glow */}
@@ -147,50 +136,7 @@ export default function AboutPage() {
               </p>
             </div>
             
-            <form
-              onSubmit={onSubmit}
-              className="flex flex-col gap-5 rounded-3xl border bg-background/70 p-6 backdrop-blur sm:p-8"
-            >
-              <h3 className="text-xl font-black">
-                أرسل استفسارك وسنعاود الاتصال بك فوراً
-              </h3>
-              <div className="flex flex-col gap-2">
-                <Label htmlFor="cname" className="font-bold">
-                  الاسم الكريم *
-                </Label>
-                <Input
-                  id="cname"
-                  required
-                  value={name}
-                  onChange={(e) => setName(e.target.value)}
-                  placeholder="مثال: أحمد محمد"
-                  className="h-12 rounded-xl bg-card"
-                />
-              </div>
-              <div className="flex flex-col gap-2">
-                <Label htmlFor="cphone" className="font-bold">
-                  رقم الهاتف / الواتساب *
-                </Label>
-                <Input
-                  id="cphone"
-                  required
-                  type="tel"
-                  dir="ltr"
-                  value={phone}
-                  onChange={(e) => setPhone(e.target.value)}
-                  placeholder="+20 1xx xxx xxxx"
-                  className="h-12 rounded-xl bg-card text-end font-en"
-                />
-              </div>
-              <Button
-                type="submit"
-                variant="hero"
-                size="xl"
-                className="mt-2 w-full"
-              >
-                <LuSend /> إرسال الاستفسار والتواصل عبر الواتساب
-              </Button>
-            </form>
+            <AboutForm />
           </div>
         </Reveal>
       </section>

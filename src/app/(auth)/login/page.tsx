@@ -29,7 +29,7 @@ export default function LoginPage() {
   };
 
   return (
-    <main className="flex-grow flex items-center justify-center px-4 sm:px-6 lg:px-8 py-12 relative z-10">
+    <main className="grow flex items-center justify-center px-4 sm:px-6 lg:px-8 py-12 relative z-10">
       <div className="max-w-md w-full">
         {/* Card Container */}
         <div className="bg-card rounded-3xl p-8 sm:p-10 border border-primary/30 shadow-xl relative overflow-hidden backdrop-blur-xl">

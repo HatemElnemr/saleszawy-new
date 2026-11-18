@@ -406,7 +406,7 @@ function RatingVisual() {
 export function Features() {
   return (
     <section id="features" className="relative px-4 py-28 sm:px-6 lg:px-8">
-      <div className="absolute inset-x-0 top-0 -z-10 h-[600px] bg-sky" />
+      <div className="absolute inset-x-0 top-0 -z-10 h-150 bg-sky" />
       <SectionHeading
         eyebrow="إدارة علاقات العملاء عبر قنواتك"
         title="عملاء ومبيعات وخدمة،"
@@ -494,7 +494,7 @@ export function Features() {
           />
         </Reveal>
         <div className="row-span-2 max-w-xl">
-          <div className="w-[260px] transform-gpu">
+          <div className="w-65 transform-gpu">
             <MockFrame
               device="iPhone 17"
               color="black"
@@ -503,7 +503,7 @@ export function Features() {
               hideNotch
             >
               <div
-                className="relative flex h-full flex-col justify-between overflow-hidden bg-gradient-to-b from-card via-card/95 to-background p-5 text-right font-sans"
+                className="relative flex h-full flex-col justify-between overflow-hidden bg-linear-to-b from-card via-card/95 to-background p-5 text-right font-sans"
                 dir="rtl"
               >
                 {/* Top Status Bar */}
@@ -624,7 +624,7 @@ export function Features() {
         <Reveal delay={0.2}>
           <a
             href="#pricing"
-            className="group relative flex h-full min-h-[420px] flex-col justify-between overflow-hidden rounded-3xl bg-gradient-brand p-8 text-primary-foreground shadow-glow-primary"
+            className="group relative flex h-full min-h-105 flex-col justify-between overflow-hidden rounded-3xl bg-gradient-brand p-8 text-primary-foreground shadow-glow-primary"
           >
             <div className="absolute -left-20 -top-20 size-64 rounded-full bg-card/10 blur-2xl" />
             <div className="absolute -bottom-24 -right-10 size-72 rounded-full bg-card/10 blur-2xl" />

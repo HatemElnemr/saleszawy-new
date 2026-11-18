@@ -22,9 +22,9 @@ export default function LoginLayout({
   return (
     <div className="min-h-screen bg-background text-foreground selection:bg-primary selection:text-primary-foreground flex flex-col justify-between relative overflow-hidden">
       {/* Background glow ambient decorations */}
-      <div className="absolute inset-x-0 top-0 -z-10 h-[600px] bg-sky pointer-events-none" />
-      <div className="absolute -top-40 right-1/4 w-[500px] h-[500px] bg-primary/10 rounded-full blur-[140px] pointer-events-none" />
-      <div className="absolute bottom-0 left-1/4 w-[400px] h-[400px] bg-teal/10 rounded-full blur-[140px] pointer-events-none" />
+      <div className="absolute inset-x-0 top-0 -z-10 h-150 bg-sky pointer-events-none" />
+      <div className="absolute -top-40 right-1/4 w-125 h-125 bg-primary/10 rounded-full blur-[140px] pointer-events-none" />
+      <div className="absolute bottom-0 left-1/4 w-100 h-100 bg-teal/10 rounded-full blur-[140px] pointer-events-none" />
 
       {/* Top Header Navigation Minimal */}
       <header className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between relative z-10">

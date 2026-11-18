@@ -79,7 +79,7 @@ export function Capabilities() {
 
   return (
     <section id="capabilities" className="relative px-4 py-28 sm:px-6 lg:px-8">
-      <div aria-hidden className="absolute inset-x-0 top-24 -z-10 mx-auto h-[500px] max-w-5xl rounded-full bg-gradient-brand-soft opacity-70 blur-3xl" />
+      <div aria-hidden className="absolute inset-x-0 top-24 -z-10 mx-auto h-125 max-w-5xl rounded-full bg-gradient-brand-soft opacity-70 blur-3xl" />
       <SectionHeading
         eyebrow="مستكشف القدرات"
         title="استكشف كل ما تستطيع سيلزواي"
@@ -104,7 +104,7 @@ export function Capabilities() {
           </div>
         </LayoutGroup>
         <label className="relative w-full md:w-72">
-          <LuSearch className="pointer-events-none absolute start-4 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
+          <LuSearch className="pointer-events-none absolute inset-s-4 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
           <input
             value={q}
             onChange={(e) => setQ(e.target.value)}

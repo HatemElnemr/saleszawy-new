@@ -79,7 +79,7 @@ export function BeforeAfter() {
         {/* Visual */}
         <div
           className={cn(
-            "relative h-[380px] overflow-hidden rounded-[2rem] border shadow-float transition-colors duration-700",
+            "relative h-95 overflow-hidden rounded-[2rem] border shadow-float transition-colors duration-700",
             after ? "bg-teal-tint" : "bg-destructive-soft",
           )}
         >

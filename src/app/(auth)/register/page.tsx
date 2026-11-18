@@ -78,7 +78,7 @@ export default function RegisterPage() {
           {/* Feature Showcase Cards */}
           <div className="grid grid-cols-1 gap-3.5 pt-2">
             <div className="flex items-start gap-3.5 p-4 rounded-2xl bg-card border border-border hover:border-primary/30 transition-all group">
-              <div className="w-10 h-10 rounded-xl bg-primary/10 border border-primary/20 flex items-center justify-center text-primary group-hover:scale-110 transition-all flex-shrink-0">
+              <div className="w-10 h-10 rounded-xl bg-primary/10 border border-primary/20 flex items-center justify-center text-primary group-hover:scale-110 transition-all shrink-0">
                 <LuRocket className="text-base" />
               </div>
               <div>
@@ -88,7 +88,7 @@ export default function RegisterPage() {
             </div>
 
             <div className="flex items-start gap-3.5 p-4 rounded-2xl bg-card border border-border hover:border-teal-500/30 transition-all group">
-              <div className="w-10 h-10 rounded-xl bg-teal-500/10 border border-teal-500/20 flex items-center justify-center text-teal-400 group-hover:scale-110 transition-all flex-shrink-0">
+              <div className="w-10 h-10 rounded-xl bg-teal-500/10 border border-teal-500/20 flex items-center justify-center text-teal-400 group-hover:scale-110 transition-all shrink-0">
                 <LuSparkles className="text-base" />
               </div>
               <div>
@@ -138,7 +138,7 @@ export default function RegisterPage() {
               
               {/* Subdomain Input */}
               <div>
-                <label className="block text-xs font-bold text-heading mb-1.5 flex items-center gap-1">
+                <label className="text-xs font-bold text-heading mb-1.5 flex items-center gap-1">
                   <LuGlobe className="text-primary" /> اسم النطاق المخصص للشركة (رابط مساحة العمل) *
                 </label>
                 <div className="relative flex items-stretch rounded-xl overflow-hidden border border-border bg-background" dir="ltr">
@@ -161,7 +161,7 @@ export default function RegisterPage() {
 
               {/* Admin Name */}
               <div>
-                <label className="block text-xs font-bold text-heading mb-1.5 flex items-center gap-1">
+                <label className=" text-xs font-bold text-heading mb-1.5 flex items-center gap-1">
                   <LuUser className="text-primary" /> اسم المدير المسؤول *
                 </label>
                 <Input 
@@ -176,7 +176,7 @@ export default function RegisterPage() {
 
               {/* Phone Input with Country Code */}
               <div>
-                <label className="block text-xs font-bold text-heading mb-1.5 flex items-center gap-1">
+                <label className=" text-xs font-bold text-heading mb-1.5 flex items-center gap-1">
                   <LuShield className="text-teal-400" /> رقم هاتف الواتساب للمدير *
                 </label>
                 <div className="flex gap-2 items-stretch" dir="ltr">
@@ -202,7 +202,7 @@ export default function RegisterPage() {
 
               {/* Email + OTP Button */}
               <div>
-                <label className="block text-xs font-bold text-heading mb-1.5 flex items-center gap-1">
+                <label className=" text-xs font-bold text-heading mb-1.5 flex items-center gap-1">
                   <LuMail className="text-primary" /> البريد الإلكتروني للإدارة *
                 </label>
                 <div className="flex flex-col sm:flex-row gap-2">
@@ -214,7 +214,7 @@ export default function RegisterPage() {
                     required 
                     className="flex-1 bg-background border-border text-heading"
                   />
-                  <Button type="button" variant="soft" className="flex items-center gap-1.5 flex-shrink-0">
+                  <Button type="button" variant="soft" className="flex items-center gap-1.5 shrink-0">
                     <LuSparkles className="text-teal-400" /> إرسال كود التحقق
                   </Button>
                 </div>
@@ -222,7 +222,7 @@ export default function RegisterPage() {
 
               {/* OTP Field */}
               <div>
-                <label className="block text-xs font-bold text-heading mb-1.5 flex items-center gap-1">
+                <label className=" text-xs font-bold text-heading mb-1.5 flex items-center gap-1">
                   <LuKey className="text-teal-400" /> كود التحقق (OTP) *
                 </label>
                 <Input 
@@ -251,7 +251,7 @@ export default function RegisterPage() {
 
               {/* Password Field */}
               <div>
-                <label className="block text-xs font-bold text-heading mb-1.5 flex items-center gap-1">
+                <label className=" text-xs font-bold text-heading mb-1.5 flex items-center gap-1">
                   <LuLock className="text-primary" /> كلمة مرور حساب المدير *
                 </label>
                 <div className="relative">
@@ -291,7 +291,7 @@ export default function RegisterPage() {
                   ))}
                 </div>
 
-                <div className="bg-background border border-border rounded-xl p-2.5 min-h-[46px] flex flex-wrap gap-1.5 items-center">
+                <div className="bg-background border border-border rounded-xl p-2.5 min-h-11.5 flex flex-wrap gap-1.5 items-center">
                   {interests.map((tag) => (
                     <span key={tag} className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary/20 text-primary border border-primary/30 text-xs font-semibold">
                       {tag}
@@ -304,7 +304,7 @@ export default function RegisterPage() {
                     onChange={(e) => setCustomInterest(e.target.value)}
                     onKeyDown={handleCustomInterestKeyDown}
                     placeholder="اكتب مجالاً مخصصاً واضغط Enter..." 
-                    className="border-none bg-transparent text-heading outline-none text-xs placeholder-muted-foreground flex-1 min-w-[150px]"
+                    className="border-none bg-transparent text-heading outline-none text-xs placeholder-muted-foreground flex-1 min-w-37.5"
                   />
                 </div>
               </div>

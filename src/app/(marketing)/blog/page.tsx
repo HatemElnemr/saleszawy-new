@@ -111,7 +111,7 @@ export default function BlogPage() {
   return (
     <div className="min-h-screen bg-background text-foreground selection:bg-primary selection:text-primary-foreground pt-24 pb-20 relative overflow-hidden">
       {/* Background glow decoration */}
-      <div className="absolute inset-x-0 top-16 -z-10 h-[500px] bg-sky pointer-events-none" />
+      <div className="absolute inset-x-0 top-16 -z-10 h-125 bg-sky pointer-events-none" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
        
@@ -173,13 +173,13 @@ export default function BlogPage() {
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             {/* Image */}
-            <div className="lg:col-span-7 overflow-hidden rounded-2xl relative aspect-[16/9] bg-muted border border-border">
+            <div className="lg:col-span-7 overflow-hidden rounded-2xl relative aspect-video bg-muted border border-border">
               <img
                 src={featuredPost.image}
                 alt={featuredPost.title}
                 className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-background/80 via-transparent to-transparent"></div>
+              <div className="absolute inset-0 bg-linear-to-t from-background/80 via-transparent to-transparent"></div>
 
               <span className="absolute top-4 right-4 px-3 py-1.5 rounded-xl text-xs font-black bg-amber-500 text-white shadow-lg flex items-center gap-1.5">
                 <LuSparkles className="text-xs" />
@@ -248,20 +248,20 @@ export default function BlogPage() {
                   className="bg-card rounded-2xl overflow-hidden border border-border hover:border-primary/40 transition-all shadow-card flex flex-col justify-between group"
                 >
                   {/* Card Image */}
-                  <div className="relative aspect-[16/10] overflow-hidden bg-muted">
+                  <div className="relative aspect-16/10 overflow-hidden bg-muted">
                     <img
                       src={art.image}
                       alt={art.title}
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-background/70 via-transparent to-transparent"></div>
+                    <div className="absolute inset-0 bg-linear-to-t from-background/70 via-transparent to-transparent"></div>
                     <span className="absolute top-3 right-3 px-2.5 py-1 rounded-lg text-[11px] font-bold bg-background/80 backdrop-blur-md text-primary border border-border">
                       {art.category}
                     </span>
                   </div>
 
                   {/* Card Body */}
-                  <div className="p-5 flex-grow flex flex-col justify-between space-y-3">
+                  <div className="p-5 grow flex flex-col justify-between space-y-3">
                     <div>
                       <div className="flex items-center gap-2.5 text-[11px] text-muted-foreground mb-2">
                         <span className="flex items-center gap-1">

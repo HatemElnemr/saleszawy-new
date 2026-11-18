@@ -69,7 +69,7 @@ export function DashboardMockup() {
         </div>
       </div>
 
-      <div className="relative min-h-[400px] bg-sky p-4 sm:p-6">
+      <div className="relative min-h-100 bg-sky p-4 sm:p-6">
         <AnimatePresence mode="wait">
           <motion.div
             key={tab}

@@ -59,7 +59,7 @@ export function PricingGrid({
               )}
             >
               {p.featured && (
-                <span className="absolute -top-4 right-1/2 max-w-[calc(100%-1rem)] -translate-x-1/2 rounded-full bg-gradient-brand px-4 py-1.5 text-center text-xs leading-5 font-extrabold text-primary-foreground shadow-glow-primary">
+                <span className="absolute -top-4 left-1/2 max-w-[calc(100%-1rem)] -translate-x-1/2 whitespace-nowrap rounded-full bg-gradient-brand px-4 py-1.5 text-center text-xs leading-5 font-extrabold text-primary-foreground shadow-glow-primary">
                   ⭐ الخيار الأكثر طلباً
                 </span>
               )}

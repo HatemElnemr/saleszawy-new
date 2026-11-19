@@ -42,7 +42,7 @@ export function Hero() {
       <div className="mx-auto max-w-7xl px-4 text-center sm:px-6 lg:px-8">
         <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, ease }} className="flex justify-center">
           <a href="#features" className="group inline-flex max-w-full flex-wrap items-center justify-center gap-2 rounded-full border border-card bg-card/70 py-1.5 ps-1.5 pe-4 text-xs font-bold shadow-card backdrop-blur-md transition hover:shadow-float sm:flex-nowrap sm:text-sm">
-            <span className="rounded-full bg-gradient-brand px-2.5 py-1 text-[11px] text-primary-foreground">الجيل الجديد</span>
+            <span className="rounded-full bg-gradient-brand px-2.5 py-1 text-xs text-primary-foreground md:text-[11px]">الجيل الجديد</span>
             <span className="text-heading">منظومة مبيعات مدعومة بـ <span className="font-en">DeepSeek · Groq · OpenAI</span></span>
             <LuArrowLeft className="size-3.5 text-primary transition-transform group-hover:-translate-x-1" />
           </a>
@@ -111,7 +111,7 @@ export function Hero() {
             <div className="glass flex items-center gap-3 rounded-2xl p-3 pe-5 shadow-float">
               <span className="grid size-10 place-items-center rounded-xl bg-teal text-teal-foreground"><LuTrendingUp className="size-5" /></span>
               <div className="text-start">
-                <p className="text-[11px] font-bold text-muted-foreground">صفقة جديدة مغلقة</p>
+                <p className="text-xs font-bold text-muted-foreground md:text-[11px]">صفقة جديدة مغلقة</p>
                 <p className="font-en text-base font-extrabold text-heading">45,000 <span className="font-sans text-xs">ر.س</span></p>
               </div>
             </div>
@@ -120,7 +120,7 @@ export function Hero() {
             <div className="glass flex items-center gap-3 rounded-2xl p-3 pe-5 shadow-float">
               <span className="grid size-10 place-items-center rounded-xl bg-primary text-primary-foreground"><LuBot className="size-5" /></span>
               <div className="text-start">
-                <p className="text-[11px] font-bold text-muted-foreground">Soli AI رد تلقائياً</p>
+                <p className="text-xs font-bold text-muted-foreground md:text-[11px]">Soli AI رد تلقائياً</p>
                 <p className="text-sm font-extrabold text-heading">خلال <span className="font-en">1.2</span> ثانية ⚡</p>
               </div>
             </div>

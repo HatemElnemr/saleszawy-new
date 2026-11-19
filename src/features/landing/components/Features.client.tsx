@@ -109,27 +109,27 @@ function InboxVisual() {
             i === 0 && "bg-primary-tint",
           )}
         >
-          <span className="relative grid size-8 shrink-0 place-items-center rounded-full bg-primary text-[11px] font-bold text-primary-foreground">
+          <span className="relative grid size-8 shrink-0 place-items-center rounded-full bg-primary text-xs font-bold text-primary-foreground">
             {r.n[0]}
             <span className="absolute -bottom-0.5 -left-0.5 size-3 rounded-full border-2 border-card bg-success" />
           </span>
           <div className="min-w-0 flex-1">
             <p className="text-xs font-bold text-heading">{r.n}</p>
-            <p className="truncate text-[11px] text-muted-foreground">{r.m}</p>
+            <p className="truncate text-xs text-muted-foreground md:text-[11px]">{r.m}</p>
           </div>
           <div className="flex flex-col items-end gap-1">
             <span className="font-en text-[10px] text-muted-foreground">
               {r.t}
             </span>
             {r.tag && (
-              <span className="rounded-full bg-teal px-1.5 py-0.5 text-[9px] font-bold text-teal-foreground">
+              <span className="rounded-full bg-teal px-1.5 py-0.5 text-xs font-bold text-teal-foreground md:text-[9px]">
                 {r.tag}
               </span>
             )}
           </div>
         </motion.div>
       ))}
-      <div className="mt-auto flex items-center justify-between rounded-xl border border-dashed bg-background px-3 py-2 text-[11px]">
+      <div className="mt-auto flex items-center justify-between rounded-xl border border-dashed bg-background px-3 py-2 text-xs md:text-[11px]">
         <span className="text-muted-foreground">
           ملاحظة داخلية: العميلة جاهزة للتجربة، تابعها اليوم.
         </span>
@@ -151,7 +151,7 @@ function AiVisual() {
       <motion.div
         {...inView}
         transition={{ delay: 0.2 }}
-        className="flex items-center gap-1.5 text-[11px] font-bold text-muted-foreground"
+        className="flex items-center gap-1.5 text-xs font-bold text-muted-foreground md:text-[11px]"
       >
         <LuSparkles className="size-3.5 animate-pulse text-primary" /> يبحث في
         مصادر مؤسستك…
@@ -168,7 +168,7 @@ function AiVisual() {
         ].map((s) => (
           <span
             key={s.t}
-            className="flex items-center gap-1 rounded-lg border bg-card px-2 py-1 text-[10px] font-bold text-muted-foreground"
+            className="flex items-center gap-1 rounded-lg border bg-card px-2 py-1 text-xs font-bold text-muted-foreground md:text-[10px]"
           >
             <s.i className="size-3" /> {s.t}
           </span>
@@ -196,7 +196,7 @@ function BookingVisual() {
           <span
             key={t}
             className={cn(
-              "rounded-lg border py-2 text-center text-[11px] font-bold",
+              "rounded-lg border py-2 text-center text-xs font-bold md:text-[11px]",
               t === "6:00 م"
                 ? "border-teal bg-teal text-teal-foreground shadow-glow-teal"
                 : "text-muted-foreground",
@@ -223,7 +223,7 @@ function PipelineVisual() {
     <div className="grid h-full grid-cols-3 gap-2">
       {stages.map((s, i) => (
         <div key={s} className="flex flex-col gap-2 rounded-xl bg-card/70 p-2">
-          <span className="text-[10px] font-extrabold text-muted-foreground">
+          <span className="text-xs font-extrabold text-muted-foreground md:text-[10px]">
             {s}
           </span>
           <div className="h-8 rounded-lg border border-dashed" />
@@ -240,9 +240,9 @@ function PipelineVisual() {
               }}
               className="relative z-10 rounded-lg border border-primary-soft bg-card p-2 shadow-float"
             >
-              <p className="text-[10px] font-bold text-heading">اشتراك سنوي</p>
+              <p className="text-xs font-bold text-heading md:text-[10px]">اشتراك سنوي</p>
               <p className="font-en text-xs font-black text-primary">$1,200</p>
-              <p className="mt-1 flex items-center gap-1 text-[9px] text-muted-foreground">
+              <p className="mt-1 flex items-center gap-1 text-xs text-muted-foreground md:text-[9px]">
                 <LuSparkles className="size-2.5 text-primary" /> أنشأه AI · أحمد
               </p>
             </motion.div>
@@ -259,7 +259,7 @@ function TicketVisual() {
     <div className="flex h-full flex-col justify-center rounded-2xl border bg-card p-4 shadow-card">
       <div className="flex items-center justify-between">
         <span className="font-en text-xs font-black text-heading">#1042</span>
-        <span className="rounded-full bg-destructive-soft px-2 py-0.5 text-[10px] font-bold text-destructive">
+        <span className="rounded-full bg-destructive-soft px-2 py-0.5 text-xs font-bold text-destructive md:text-[10px]">
           أولوية عالية
         </span>
       </div>
@@ -267,7 +267,7 @@ function TicketVisual() {
         استفسار عن فاتورة مفتوحة
       </p>
       <div className="mt-4 flex items-center gap-2">
-        <span className="rounded-full bg-amber/10 px-2 py-1 text-[10px] font-bold text-amber">
+        <span className="rounded-full bg-amber/10 px-2 py-1 text-xs font-bold text-amber md:text-[10px]">
           قيد المعالجة
         </span>
         <LuArrowLeft className="size-3 text-muted-foreground" />
@@ -276,7 +276,7 @@ function TicketVisual() {
           whileInView={{ opacity: 1, scale: 1 }}
           viewport={{ once: true }}
           transition={{ delay: 0.6 }}
-          className="rounded-full bg-teal px-2 py-1 text-[10px] font-bold text-teal-foreground"
+          className="rounded-full bg-teal px-2 py-1 text-xs font-bold text-teal-foreground md:text-[10px]"
         >
           تم الحل ✓
         </motion.span>
@@ -475,11 +475,11 @@ export function Features() {
                       <span className="absolute size-full animate-ping-soft rounded-full bg-success" />
                       <span className="relative size-2 rounded-full bg-success" />
                     </span>
-                    <span className="text-[11px] font-extrabold text-success">
+                    <span className="text-xs font-extrabold text-success md:text-[11px]">
                       مكالمة واردة · واتساب
                     </span>
                   </div>
-                  <span className="font-en text-[10px] text-muted-foreground">
+                  <span className="font-en text-xs text-muted-foreground md:text-[10px]">
                     امتداد 204
                   </span>
                 </div>
@@ -495,7 +495,7 @@ export function Features() {
                   <p className="mt-3 text-base font-black text-heading">
                     سارة أحمد
                   </p>
-                  <p className="text-[11px] font-bold text-muted-foreground">
+                  <p className="text-xs font-bold text-muted-foreground md:text-[11px]">
                     شركة الأفق للتجارة والتقنية
                   </p>
 
@@ -516,15 +516,15 @@ export function Features() {
 
                 {/* CRM Context Preview Card */}
                 <div className="rounded-2xl border border-primary-soft bg-primary-tint/60 p-3.5 backdrop-blur shadow-sm">
-                  <div className="mb-2 flex items-center justify-between text-[11px] font-extrabold text-primary">
+                  <div className="mb-2 flex items-center justify-between text-xs font-extrabold text-primary md:text-[11px]">
                     <span>سياق العميل الفوري</span>
-                    <span className="rounded-full bg-primary/15 px-2 py-0.5 text-[9px] font-bold">
+                    <span className="rounded-full bg-primary/15 px-2 py-0.5 text-xs font-bold md:text-[9px]">
                       عميل مميز
                     </span>
                   </div>
                   <div className="grid grid-cols-2 gap-2 text-center">
                     <div className="rounded-xl bg-card p-2 border">
-                      <p className="text-[10px] text-muted-foreground">
+                      <p className="text-xs text-muted-foreground md:text-[10px]">
                         الصفقة المفتوحة
                       </p>
                       <p className="text-xs font-black text-heading">
@@ -532,7 +532,7 @@ export function Features() {
                       </p>
                     </div>
                     <div className="rounded-xl bg-card p-2 border">
-                      <p className="text-[10px] text-muted-foreground">
+                      <p className="text-xs text-muted-foreground md:text-[10px]">
                         آخر تواصل
                       </p>
                       <p className="text-xs font-black text-heading">
@@ -540,7 +540,7 @@ export function Features() {
                       </p>
                     </div>
                   </div>
-                  <div className="mt-2.5 rounded-lg bg-card p-2 text-[10px] leading-relaxed text-heading border">
+                  <div className="mt-2.5 rounded-lg bg-card p-2 text-xs leading-relaxed text-heading border md:text-[10px]">
                     <b className="text-primary">آخر ملاحظة:</b> طلبت عرض سعر
                     مخصص للباقة السنوية.
                   </div>
@@ -552,7 +552,7 @@ export function Features() {
                     <span className="grid size-11 place-items-center rounded-full bg-destructive text-destructive-foreground shadow-md transition-transform hover:scale-105">
                       <LuPhoneOff className="size-4.5" />
                     </span>
-                    <span className="text-[10px] font-bold text-muted-foreground">
+                    <span className="text-xs font-bold text-muted-foreground md:text-[10px]">
                       رفض
                     </span>
                   </div>
@@ -561,7 +561,7 @@ export function Features() {
                     <span className="grid size-12 place-items-center rounded-full bg-success text-primary-foreground shadow-glow-primary transition-transform hover:scale-105 animate-ring">
                       <LuPhone className="size-5" />
                     </span>
-                    <span className="text-[10px] font-bold text-success">
+                    <span className="text-xs font-bold text-success md:text-[10px]">
                       قبول وفتح الملف
                     </span>
                   </div>

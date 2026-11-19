@@ -97,7 +97,7 @@ export function SoliOrbit({ className }: { className?: string }) {
                   type="button"
                   onClick={() => setActive(index)}
                   className={cn(
-                    "flex min-w-0 items-center gap-2 rounded-xl border p-2 text-start text-xs font-bold transition-colors",
+                    "flex min-h-11 min-w-0 items-center gap-2 rounded-xl border p-2 text-start text-xs font-bold transition-colors md:min-h-0",
                     isActive
                       ? "border-teal/40 bg-teal-tint text-teal"
                       : "bg-background text-muted-foreground hover:bg-muted",
@@ -255,7 +255,7 @@ export function SoliOrbit({ className }: { className?: string }) {
                   </span>
                   <span className="flex min-w-0 flex-col text-start">
                     <span className="text-xs font-extrabold leading-5 text-heading">{c.title}</span>
-                    <span className="truncate text-[11px] font-semibold leading-5 text-muted-foreground">{c.sub}</span>
+                    <span className="truncate text-xs font-semibold leading-5 text-muted-foreground md:text-[11px]">{c.sub}</span>
                   </span>
                 </div>
               </motion.div>

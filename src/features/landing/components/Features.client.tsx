@@ -376,7 +376,7 @@ export function Features() {
         subtitle="اربط المحادثة بما يليها من متابعة أو حجز أو طلب دعم، مع أدوات تتكامل حول ملف العميل."
       />
 
-      <div className="mx-auto mt-12 grid max-w-7xl grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3 [&>*]:min-w-0">
+      <div className="mx-auto mt-12 flex max-w-7xl snap-x snap-mandatory gap-5 overflow-x-auto overscroll-x-contain scroll-smooth pb-6 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden [&>*]:w-[78vw] [&>*]:max-w-sm [&>*]:shrink-0 [&>*]:snap-start sm:grid sm:grid-cols-1 sm:snap-none sm:overflow-visible sm:pb-0 sm:[&>*]:w-auto sm:[&>*]:max-w-none sm:[&>*]:shrink md:grid-cols-2 xl:grid-cols-3 [&>*]:min-w-0">
         <Reveal className="md:col-span-2">
           <Feature
             className="h-full"

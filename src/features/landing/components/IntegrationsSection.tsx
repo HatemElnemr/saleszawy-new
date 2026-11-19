@@ -7,7 +7,7 @@ export function Integrations() {
   return (
     <section id="products" className="px-4 py-24 sm:px-6 lg:px-8">
       <SectionHeading eyebrow="منظومة الحلول المترابطة" tone="teal" title="تكاملات وحلول متكاملة" highlight="لاحتياجات أعمالك" />
-      <div className="mx-auto mt-14 grid max-w-7xl gap-5 md:grid-cols-3">
+      <div className="mx-auto mt-14 flex max-w-7xl snap-x snap-mandatory gap-5 overflow-x-auto overscroll-x-contain scroll-smooth pb-6 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden [&>*]:w-[78vw] [&>*]:max-w-sm [&>*]:shrink-0 [&>*]:snap-start sm:grid sm:grid-cols-1 sm:snap-none sm:overflow-visible sm:pb-0 sm:[&>*]:w-auto sm:[&>*]:max-w-none sm:[&>*]:shrink md:grid-cols-3">
         {LANDING_INTEGRATIONS.map((integration, index) => (
           <Reveal key={integration.title} delay={index * 0.1}>
             <SpotlightCard className="group h-full p-8">

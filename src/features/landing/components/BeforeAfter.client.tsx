@@ -125,7 +125,7 @@ export function BeforeAfter() {
                   <span className="text-sm font-extrabold text-heading">
                     صندوق الوارد الموحد
                   </span>
-                  <span className="rounded-full bg-card px-3 py-1 text-[11px] font-bold text-teal shadow-card">
+                  <span className="rounded-full bg-card px-3 py-1 text-xs font-bold text-teal shadow-card md:text-[11px]">
                     كل القنوات · مكان واحد
                   </span>
                 </div>

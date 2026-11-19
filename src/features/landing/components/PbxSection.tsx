@@ -71,7 +71,7 @@ export function Pbx() {
                 ].map((s, k) => (
                   <motion.div key={s.l} initial={{ opacity: 0, y: 10 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: 0.3 + k * 0.1, ease: [0.22, 1, 0.36, 1] }} className="rounded-xl bg-muted p-2.5">
                     <s.i className="mx-auto size-3.5 text-primary" />
-                    <p className="mt-1 text-[10px] font-bold text-muted-foreground">{s.l}</p>
+                    <p className="mt-1 text-xs font-bold text-muted-foreground md:text-[10px]">{s.l}</p>
                     <p className="text-xs font-black text-heading">{s.v}</p>
                   </motion.div>
                 ))}

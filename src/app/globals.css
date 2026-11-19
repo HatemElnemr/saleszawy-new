@@ -138,7 +138,6 @@
     border-color: var(--color-border);
   }
   html {
-    overflow-x: clip;
     scroll-behavior: smooth;
     scroll-padding-top: 6rem;
   }
@@ -146,7 +145,6 @@
     background-color: var(--color-background);
     color: var(--color-foreground);
     font-family: var(--font-sans);
-    overflow-x: clip;
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
   }

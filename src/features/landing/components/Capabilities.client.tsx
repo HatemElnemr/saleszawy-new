@@ -144,7 +144,7 @@ export function Capabilities() {
                               <span className="text-sm font-semibold text-muted-foreground">{c.tagline}</span>
                             </span>
                           </span>
-                          <span className="hidden shrink-0 rounded-full bg-teal-tint px-2.5 py-1 text-[11px] font-bold text-teal sm:inline">{CAT_LABEL[c.cat]}</span>
+                          <span className="hidden shrink-0 rounded-full bg-teal-tint px-2.5 py-1 text-xs font-bold text-teal sm:inline md:text-[11px]">{CAT_LABEL[c.cat]}</span>
                         </AccordionTrigger>
                         <AccordionContent className="pb-5">
                           <div className="border-t pt-5">

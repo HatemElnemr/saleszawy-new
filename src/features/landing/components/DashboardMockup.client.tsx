@@ -110,7 +110,7 @@ function Kpi({ icon: Icon, label, value, unit, note, tone }: { icon: typeof LuTr
         <CountUp to={value} className="text-2xl font-extrabold text-heading" />
         <span className="text-xs font-bold text-muted-foreground">{unit}</span>
       </div>
-      <p className="mt-1 text-[11px] font-semibold text-success">{note}</p>
+      <p className="mt-1 text-xs font-semibold text-success md:text-[11px]">{note}</p>
     </div>
   );
 }
@@ -130,7 +130,7 @@ function CrmView() {
         <div className="rounded-2xl border bg-card p-4 shadow-card lg:col-span-3">
           <div className="mb-3 flex items-center justify-between">
             <h4 className="text-sm font-extrabold">قائمة الصفقات الحية والمتابعة اللحظية</h4>
-            <span className="flex items-center gap-1.5 rounded-full bg-teal-tint px-2.5 py-1 text-[10px] font-bold text-teal">
+            <span className="flex items-center gap-1.5 rounded-full bg-teal-tint px-2.5 py-1 text-xs font-bold text-teal md:text-[10px]">
               <span className="size-1.5 animate-pulse rounded-full bg-teal" /> مزامنة حية مع الواتساب
             </span>
           </div>
@@ -142,14 +142,14 @@ function CrmView() {
               <div className="grid size-9 shrink-0 place-items-center rounded-full bg-gradient-brand text-xs font-bold text-primary-foreground">{d.n.split(" ")[1]?.[0]}</div>
               <div className="min-w-0 flex-1">
                 <p className="truncate text-sm font-bold text-heading">{d.n}</p>
-                <p className="truncate text-[11px] text-muted-foreground">{d.c}</p>
+                <p className="truncate text-xs text-muted-foreground md:text-[11px]">{d.c}</p>
               </div>
               <div className="hidden text-center sm:block">
-                <p className="font-en text-sm font-extrabold text-heading">{d.v} <span className="font-sans text-[10px] text-muted-foreground">ر.س</span></p>
-                <p className="text-[10px] font-bold text-primary">{d.s}</p>
+                <p className="font-en text-sm font-extrabold text-heading">{d.v} <span className="font-sans text-xs text-muted-foreground md:text-[10px]">ر.س</span></p>
+                <p className="text-xs font-bold text-primary md:text-[10px]">{d.s}</p>
               </div>
               <div className="w-16 shrink-0 sm:w-20">
-                <div className="mb-1 flex justify-between text-[10px] font-bold">
+                <div className="mb-1 flex justify-between text-xs font-bold md:text-[10px]">
                   <span className="text-muted-foreground">نية الشراء</span>
                   <span className="font-en text-teal">{d.p}%</span>
                 </div>
@@ -193,16 +193,16 @@ function ChatView() {
       <div className="hidden rounded-2xl border bg-card p-3 shadow-card lg:block">
         <div className="mb-2 flex items-center justify-between px-1">
           <h4 className="text-sm font-extrabold">المحادثات النشطة</h4>
-          <span className="text-[10px] font-bold text-success">● 3 متصلين الآن</span>
+          <span className="text-xs font-bold text-success md:text-[10px]">● 3 متصلين الآن</span>
         </div>
         {["عبدالله القحطاني", "متجر الريان", "سارة أحمد"].map((n, i) => (
           <div key={n} className={cn("flex items-center gap-2.5 rounded-xl p-2.5", i === 0 && "bg-primary-tint")}>
             <div className="grid size-9 place-items-center rounded-full bg-primary-soft text-xs font-bold text-primary">{n[0]}</div>
             <div className="min-w-0 flex-1">
               <p className="text-xs font-bold text-heading">{n}</p>
-              <p className="truncate text-[11px] text-muted-foreground">{i === 0 ? "هل العرض يشمل الربط مع نظام المحاسبة؟" : "شكرًا، تم الاستلام"}</p>
+              <p className="truncate text-xs text-muted-foreground md:text-[11px]">{i === 0 ? "هل العرض يشمل الربط مع نظام المحاسبة؟" : "شكرًا، تم الاستلام"}</p>
             </div>
-            {i === 0 && <span className="text-[10px] font-bold text-teal">الآن</span>}
+            {i === 0 && <span className="text-xs font-bold text-teal md:text-[10px]">الآن</span>}
           </div>
         ))}
       </div>
@@ -211,7 +211,7 @@ function ChatView() {
           <div className="grid size-9 place-items-center rounded-full bg-success text-xs font-bold text-primary-foreground">ع</div>
           <div>
             <p className="text-sm font-bold text-heading">عبدالله القحطاني</p>
-            <p className="text-[11px] text-success">متصل عبر واتساب</p>
+            <p className="text-xs text-success md:text-[11px]">متصل عبر واتساب</p>
           </div>
         </div>
         <motion.div initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} className="max-w-[80%] self-start rounded-2xl rounded-ss-sm bg-muted px-4 py-3 text-sm leading-7 text-heading">
@@ -229,7 +229,7 @@ function ChatView() {
             </motion.div>
           ) : (
             <motion.div key="m" initial={{ opacity: 0, y: 10, scale: 0.97 }} animate={{ opacity: 1, y: 0, scale: 1 }} className="max-w-[85%] self-end rounded-2xl rounded-se-sm border border-primary-soft bg-primary-tint px-4 py-3">
-              <p className="mb-1.5 flex items-center gap-1.5 text-[11px] font-extrabold text-primary">
+              <p className="mb-1.5 flex items-center gap-1.5 text-xs font-extrabold text-primary md:text-[11px]">
                 <LuSparkles className="size-3.5" /> رد ذكي مولّد بواسطة Soli AI
               </p>
               <p className="text-sm leading-7 text-heading">
@@ -261,7 +261,7 @@ function DealView() {
         <div className="rounded-2xl bg-muted p-4">
           <p className="flex items-center gap-1 text-xs font-bold text-muted-foreground"><LuEye className="size-3.5" /> مرات فتح العرض</p>
           <p className="mt-1 text-xl font-extrabold text-heading">5 مرات</p>
-          <p className="text-[10px] text-muted-foreground">(3 أعضاء من الإدارة)</p>
+          <p className="text-xs text-muted-foreground md:text-[10px]">(3 أعضاء من الإدارة)</p>
         </div>
         <div className="rounded-2xl bg-teal-tint p-4">
           <p className="text-xs font-bold text-muted-foreground">حالة التوقيع والدفع</p>

@@ -41,7 +41,7 @@ export function PricingGrid({
       {/* Cards Grid */}
       <div
         className={cn(
-          "mx-auto mt-14 grid max-w-6xl grid-cols-1 gap-6 lg:grid-cols-3 [&>*]:min-w-0",
+          "mx-auto mt-14 h-150 flex max-w-6xl snap-x snap-mandatory gap-6 overflow-x-auto overscroll-x-contain scroll-smooth pb-6 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:grid sm:grid-cols-1 sm:snap-none sm:overflow-visible sm:pb-0 lg:grid-cols-3 [&>*]:min-w-0",
           !isLanding && "px-4 sm:px-6 lg:px-8",
         )}
       >
@@ -59,7 +59,7 @@ export function PricingGrid({
               )}
             >
               {p.featured && (
-                <span className="absolute -top-4 left-1/2 max-w-[calc(100%-1rem)] -translate-x-1/2 whitespace-nowrap rounded-full bg-gradient-brand px-4 py-1.5 text-center text-xs leading-5 font-extrabold text-primary-foreground shadow-glow-primary">
+                <span className="absolute top-0 left-1/2 max-w-[calc(100%-1rem)] -translate-x-1/2 whitespace-nowrap rounded-full bg-gradient-brand px-4 py-1.5 text-center text-xs leading-5 font-extrabold text-primary-foreground shadow-glow-primary">
                   ⭐ الخيار الأكثر طلباً
                 </span>
               )}
@@ -141,14 +141,24 @@ export function PricingGrid({
 
           if (isLanding) {
             return (
-              <Reveal key={p.name} delay={i * 0.1} className={cn(p.featured && "lg:-my-4")}>
+              <Reveal
+                key={p.name}
+                delay={i * 0.1}
+                className={cn(
+                  "h-full w-[78vw] max-w-sm shrink-0 snap-start sm:w-auto sm:max-w-none sm:shrink",
+                  p.featured && "lg:-my-4",
+                )}
+              >
                 {cardContent}
               </Reveal>
             );
           }
 
           return (
-            <div key={p.name} className="h-full">
+            <div
+              key={p.name}
+              className="h-full w-[78vw] max-w-sm shrink-0 snap-start sm:w-auto sm:max-w-none sm:shrink"
+            >
               {cardContent}
             </div>
           );

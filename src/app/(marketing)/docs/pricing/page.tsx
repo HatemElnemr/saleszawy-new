@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { LuChevronLeft } from "react-icons/lu";
 import DocsPricingPlans from "@/features/docs/components/DocsPricingPlans.client";
-import { DOCS_PRICING_PLANS } from "@/features/docs/data/pricing";
+import { PLANS } from "@/features/pricing/data/plans";
 
 export const metadata: Metadata = {
   title: "خطط الأسعار",
@@ -38,7 +38,7 @@ export default function PricingDocsPage() {
             يمكنك اختيار خطتك الآن بمميزات تناسب فئتك.
           </p>
         </div>
-        <DocsPricingPlans plans={DOCS_PRICING_PLANS} />
+        <DocsPricingPlans plans={PLANS} />
       </div>
     </div>
   );

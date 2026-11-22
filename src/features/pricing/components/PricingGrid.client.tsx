@@ -35,13 +35,19 @@ export function PricingGrid({
     <>
       {/* Monthly / Annual Toggle */}
       <div className="mt-10 flex justify-center">
-        <BillingToggle annual={annual} onToggle={setAnnual} layoutId={layoutId} />
+        <BillingToggle
+          annual={annual}
+          onToggle={setAnnual}
+          layoutId={layoutId}
+        />
       </div>
 
-      {/* Cards Grid */}
+      {/* Cards Grid: Horizontal snap on mobile, clean multi-column grid on tablet & desktop */}
       <div
         className={cn(
-          "mx-auto mt-14 h-150 flex max-w-6xl snap-x snap-mandatory gap-6 overflow-x-auto overscroll-x-contain scroll-smooth pb-6 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:grid sm:grid-cols-1 sm:snap-none sm:overflow-visible sm:pb-0 lg:grid-cols-3 [&>*]:min-w-0",
+          "mx-auto mt-14 flex max-w-6xl snap-x snap-mandatory gap-6 overflow-x-auto overscroll-x-contain scroll-smooth px-1 pt-5 pb-8 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden",
+          "md:grid md:grid-cols-2 md:gap-6 md:overflow-visible md:px-0 md:pt-5 md:pb-2",
+          "lg:grid-cols-3 lg:items-stretch lg:gap-7",
           !isLanding && "px-4 sm:px-6 lg:px-8",
         )}
       >
@@ -52,22 +58,22 @@ export function PricingGrid({
           const cardContent = (
             <div
               className={cn(
-                "relative flex h-full w-full flex-col rounded-[2rem] p-8 transition-all",
+                "relative flex h-full w-full flex-col rounded-[2rem] p-6 transition-all duration-300 sm:p-7",
                 p.featured
-                  ? "beam-border shadow-glow-primary lg:-my-4 bg-card"
-                  : "border bg-card shadow-card",
+                  ? "beam-border bg-card shadow-glow-primary md:col-span-2 lg:col-span-1 lg:-my-3 lg:py-9"
+                  : "border bg-card shadow-card hover:-translate-y-1 hover:shadow-float",
               )}
             >
               {p.featured && (
-                <span className="absolute top-0 left-1/2 max-w-[calc(100%-1rem)] -translate-x-1/2 whitespace-nowrap rounded-full bg-gradient-brand px-4 py-1.5 text-center text-xs leading-5 font-extrabold text-primary-foreground shadow-glow-primary">
-                  ⭐ الخيار الأكثر طلباً
+                <span className="beam-badge absolute -top-3.5 left-1/2 z-10 -translate-x-1/2 whitespace-nowrap rounded-full bg-gradient-brand px-4 py-1 text-center text-xs font-extrabold leading-5 text-primary-foreground shadow-glow-primary">
+                  ✦ الخيار الأكثر طلباً لفرق المبيعات
                 </span>
               )}
 
-              <div className="flex items-center gap-3">
+              <div className="flex items-start gap-3">
                 <span
                   className={cn(
-                    "grid size-12 place-items-center rounded-2xl",
+                    "grid size-12 shrink-0 place-items-center rounded-2xl",
                     p.featured
                       ? "bg-gradient-brand text-primary-foreground"
                       : "bg-primary-tint text-primary",
@@ -75,51 +81,63 @@ export function PricingGrid({
                 >
                   <Icon className="size-6" />
                 </span>
-                <h3 className="text-xl font-black">
-                  {p.name} {p.note}
-                </h3>
+                <div className="min-w-0">
+                  <h3 className="text-xl font-black leading-snug text-heading">
+                    {p.name}{" "}
+                    {p.note && <span className="align-middle">{p.note}</span>}
+                  </h3>
+                </div>
               </div>
 
-              <p className="mt-4 text-sm leading-7 text-muted-foreground">{p.desc}</p>
+              <p className="mt-4 text-sm leading-7 text-muted-foreground">
+                {p.desc}
+              </p>
 
-              <div className="mt-6 flex items-end gap-2">
+              <div className="mt-6 flex flex-wrap items-end gap-2">
                 <AnimatePresence mode="popLayout">
                   <motion.span
                     key={price}
-                    initial={{ opacity: 0, y: 20, filter: "blur(6px)" }}
+                    initial={{ opacity: 0, y: 14, filter: "blur(6px)" }}
                     animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-                    exit={{ opacity: 0, y: -20, filter: "blur(6px)" }}
+                    exit={{ opacity: 0, y: -14, filter: "blur(6px)" }}
                     className={cn(
-                      "font-en text-5xl font-black",
+                      "font-en text-4xl font-black leading-none sm:text-5xl",
                       p.featured ? "text-gradient-brand" : "text-heading",
                     )}
                   >
-                    {!isLanding && price === 0 ? "مجاناً" : price.toLocaleString("en-US")}
+                    {!isLanding && price === 0
+                      ? "مجاناً"
+                      : price.toLocaleString("en-US")}
                   </motion.span>
                 </AnimatePresence>
-                {!isLanding && price === 0 ? null : (
-                  <span className="pb-2 text-sm font-bold text-muted-foreground">
+                {(!isLanding || price !== 0) && (
+                  <span className="pb-1 text-xs font-bold text-muted-foreground sm:text-sm">
                     ج.م / {annual ? "سنوياً" : "شهرياً"}
                   </span>
                 )}
               </div>
 
-              <div className="my-6 h-px bg-border" />
+              <div className="my-6 h-px w-full bg-border" />
 
               <ul className="flex flex-1 flex-col gap-3">
                 {[p.seats, p.leads, ...common].map((f, k) => (
-                  <li key={f} className="flex items-center gap-3 text-sm">
+                  <li key={f} className="flex items-start gap-3 text-sm">
                     <span
                       className={cn(
-                        "grid size-5 shrink-0 place-items-center rounded-full",
-                        k < 2 ? "bg-primary text-primary-foreground" : "bg-teal-soft text-teal",
+                        "mt-0.5 grid size-5 shrink-0 place-items-center rounded-full",
+                        k < 2
+                          ? "bg-primary text-primary-foreground"
+                          : "bg-teal-soft text-teal",
                       )}
                     >
                       <LuCheck className="size-3" strokeWidth={3} />
                     </span>
                     <span
                       className={cn(
-                        k < 2 ? "font-extrabold text-heading" : "font-semibold text-foreground",
+                        "leading-6",
+                        k < 2
+                          ? "font-extrabold text-heading"
+                          : "font-semibold text-foreground/90",
                       )}
                     >
                       {f}
@@ -131,34 +149,27 @@ export function PricingGrid({
               <Button
                 asChild
                 variant={p.featured ? "brand" : i === 0 ? "hero" : "soft"}
-                size="xl"
-                className="mt-8 w-full"
+                size="lg"
+                className="mt-8 w-full font-bold"
               >
                 <a href={p.href}>{p.cta}</a>
               </Button>
             </div>
           );
 
+          const wrapperClass =
+            "w-[84vw] max-w-[23rem] shrink-0 snap-center md:w-auto md:max-w-none md:shrink md:snap-align-none";
+
           if (isLanding) {
             return (
-              <Reveal
-                key={p.name}
-                delay={i * 0.1}
-                className={cn(
-                  "h-full w-[78vw] max-w-sm shrink-0 snap-start sm:w-auto sm:max-w-none sm:shrink",
-                  p.featured && "lg:-my-4",
-                )}
-              >
+              <Reveal key={p.name} delay={i * 0.1} className={wrapperClass}>
                 {cardContent}
               </Reveal>
             );
           }
 
           return (
-            <div
-              key={p.name}
-              className="h-full w-[78vw] max-w-sm shrink-0 snap-start sm:w-auto sm:max-w-none sm:shrink"
-            >
+            <div key={p.name} className={wrapperClass}>
               {cardContent}
             </div>
           );

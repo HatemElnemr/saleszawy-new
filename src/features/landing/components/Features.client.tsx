@@ -461,7 +461,7 @@ export function Features() {
               device="iPhone 17"
               color="black"
               width={385}
-              height={920}
+              height={720}
               hideNotch
             >
               <div

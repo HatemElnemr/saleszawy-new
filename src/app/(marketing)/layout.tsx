@@ -12,7 +12,7 @@ export default function MarketingLayout({
     <>
       <Nav />
       {children}
-      <FinalCta />
+      
       <LandingFooter />
       <WhatsAppFab />
     </>

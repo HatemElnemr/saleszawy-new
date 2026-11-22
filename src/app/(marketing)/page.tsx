@@ -14,6 +14,8 @@ import { FaqSection } from "@/features/landing/components/FaqSection";
 import { BlogPreviewSection } from "@/features/landing/components/BlogPreviewSection";
 import { AboutSection } from "@/features/landing/components/AboutSection";
 import { ContactSection } from "@/features/landing/components/ContactSection";
+import { FinalCta } from "@/features/landing/components/FinalCta.client";
+
 
 const TITLE = "سيلزواي Saleszawy - نظام تشغيل المبيعات الأذكى للشركات";
 const DESC =
@@ -39,20 +41,21 @@ export default function Page() {
     <div className="relative">
       <main>
         <Hero />
-        <Logos />
         <BeforeAfter />
+        <Comparison />
         <Features />
         <Capabilities />
         <Pbx />
+        <Integrations />
         <Steps />
         <StatsBand />
-        <Comparison />
-        <Pricing />
-        <Integrations />
-        <FaqSection />
+        <Logos />
         <BlogPreviewSection />
+        <FaqSection />
         <AboutSection />
+        <Pricing />
         <ContactSection />
+        <FinalCta />
       </main>
     </div>
   );

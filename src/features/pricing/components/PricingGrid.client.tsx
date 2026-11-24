@@ -42,12 +42,12 @@ export function PricingGrid({
         />
       </div>
 
-      {/* Cards Grid: Horizontal snap on mobile, clean multi-column grid on tablet & desktop */}
+      {/* Cards Grid: Uniform dimensions across all cards */}
       <div
         className={cn(
-          "mx-auto mt-14 flex max-w-6xl snap-x snap-mandatory gap-6 overflow-x-auto overscroll-x-contain scroll-smooth px-1 pt-5 pb-8 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden",
-          "md:grid md:grid-cols-2 md:gap-6 md:overflow-visible md:px-0 md:pt-5 md:pb-2",
-          "lg:grid-cols-3 lg:items-stretch lg:gap-7",
+          "mx-auto mt-14 flex max-w-6xl snap-x snap-mandatory items-stretch gap-6 overflow-x-auto overscroll-x-contain scroll-smooth px-1 pt-5 pb-8 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden",
+          "md:grid md:auto-rows-fr md:grid-cols-2 md:gap-6 md:overflow-visible md:px-0 md:pt-5 md:pb-2",
+          "lg:grid-cols-3 lg:gap-7",
           !isLanding && "px-4 sm:px-6 lg:px-8",
         )}
       >
@@ -60,7 +60,7 @@ export function PricingGrid({
               className={cn(
                 "relative flex h-full w-full flex-col rounded-[2rem] p-6 transition-all duration-300 sm:p-7",
                 p.featured
-                  ? "beam-border bg-card shadow-glow-primary md:col-span-2 lg:col-span-1 lg:-my-3 lg:py-9"
+                  ? "beam-border bg-card shadow-glow-primary"
                   : "border bg-card shadow-card hover:-translate-y-1 hover:shadow-float",
               )}
             >
@@ -70,7 +70,8 @@ export function PricingGrid({
                 </span>
               )}
 
-              <div className="flex items-start gap-3">
+              {/* Card Header */}
+              <div className="flex min-h-[3.5rem] items-center gap-3">
                 <span
                   className={cn(
                     "grid size-12 shrink-0 place-items-center rounded-2xl",
@@ -89,11 +90,13 @@ export function PricingGrid({
                 </div>
               </div>
 
-              <p className="mt-4 text-sm leading-7 text-muted-foreground">
+              {/* Description */}
+              <p className="mt-4 min-h-[3.5rem] text-sm leading-7 text-muted-foreground">
                 {p.desc}
               </p>
 
-              <div className="mt-6 flex flex-wrap items-end gap-2">
+              {/* Price Row */}
+              <div className="mt-6 flex min-h-[3rem] flex-wrap items-end gap-2">
                 <AnimatePresence mode="popLayout">
                   <motion.span
                     key={price}
@@ -119,6 +122,7 @@ export function PricingGrid({
 
               <div className="my-6 h-px w-full bg-border" />
 
+              {/* Features List */}
               <ul className="flex flex-1 flex-col gap-3">
                 {[p.seats, p.leads, ...common].map((f, k) => (
                   <li key={f} className="flex items-start gap-3 text-sm">
@@ -146,19 +150,24 @@ export function PricingGrid({
                 ))}
               </ul>
 
+              {/* Identical CTA Button Dimensions Across All Cards */}
               <Button
                 asChild
                 variant={p.featured ? "brand" : i === 0 ? "hero" : "soft"}
-                size="lg"
-                className="mt-8 w-full font-bold"
+                className="mt-8 h-12 w-full rounded-xl px-6 text-sm font-bold sm:text-base"
               >
-                <a href={p.href}>{p.cta}</a>
+                <a
+                  href={p.href}
+                  className="flex h-full w-full items-center justify-center"
+                >
+                  {p.cta}
+                </a>
               </Button>
             </div>
           );
 
           const wrapperClass =
-            "w-[84vw] max-w-[23rem] shrink-0 snap-center md:w-auto md:max-w-none md:shrink md:snap-align-none";
+            "flex h-full w-[84vw] max-w-[23rem] shrink-0 snap-center md:w-auto md:max-w-none md:shrink md:snap-align-none";
 
           if (isLanding) {
             return (

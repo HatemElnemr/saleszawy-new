@@ -6,6 +6,7 @@ export * from "./faqs";
 export * from "./leads";
 export * from "./soli";
 export * from "./layout";
+export * from "./pages";
 
 import { getPlans } from "./plans";
 import { getPosts, getPostBySlug } from "./posts";

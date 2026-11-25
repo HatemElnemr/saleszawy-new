@@ -6,15 +6,21 @@ import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { WHATSAPP_NUMBER } from "@/config/site";
+import { WHATSAPP_URL } from "@/config/site";
 import { submitAboutLead, type AboutLeadState } from "../actions";
 
 interface AboutFormProps {
   message?: string;
+  formTitle?: string;
+  submitLabel?: string;
+  whatsappUrl?: string;
 }
 
 export function AboutForm({
   message = "أود التعرف أكثر على خدماتكم وطلب استشارة.",
+  formTitle = "أرسل استفسارك وسنعاود الاتصال بك فوراً",
+  submitLabel = "إرسال الاستفسار والتواصل عبر الواتساب",
+  whatsappUrl = WHATSAPP_URL,
 }: AboutFormProps) {
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
@@ -39,7 +45,8 @@ export function AboutForm({
     const text = encodeURIComponent(
       `مرحباً سيلزواي 👋\nأنا: ${submittedName}\nرقمي: ${submittedPhone}\n${message}`,
     );
-    window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${text}`, "_blank");
+    const separator = whatsappUrl.includes("?") ? "&" : "?";
+    window.open(`${whatsappUrl}${separator}text=${text}`, "_blank");
   }
 
   return (
@@ -48,7 +55,7 @@ export function AboutForm({
       onSubmit={onSubmit}
       className="flex flex-col gap-5 rounded-3xl border bg-background/70 p-6 backdrop-blur sm:p-8"
     >
-      <h3 className="text-xl font-black">أرسل استفسارك وسنعاود الاتصال بك فوراً</h3>
+      <h3 className="text-xl font-black">{formTitle}</h3>
       <div className="flex flex-col gap-2">
         <Label htmlFor="cname" className="font-bold">
           الاسم الكريم *
@@ -86,7 +93,7 @@ export function AboutForm({
         className="mt-2 h-auto min-h-14 w-full whitespace-normal px-3 py-3 text-sm leading-5 xl:h-14 xl:whitespace-nowrap xl:px-8 xl:py-0 xl:text-base"
         disabled={isPending}
       >
-        <LuSend /> إرسال الاستفسار والتواصل عبر الواتساب
+        <LuSend /> {submitLabel}
       </Button>
     </form>
   );

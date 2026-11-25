@@ -5,8 +5,7 @@ import type {
   QueryParamValue,
 } from "@/types/api";
 
-const DEFAULT_BASE_URL =
-  "https://bought-productions-assistance-colored.trycloudflare.com";
+const DEFAULT_BASE_URL = "https://api.saleszawy.com/api/v1";
 
 export class ApiClientError extends Error {
   readonly status: number;
@@ -23,7 +22,12 @@ export class ApiClientError extends Error {
 }
 
 function resolveBaseUrl(): string {
-  const configured = process.env.NEXT_PUBLIC_API_URL || DEFAULT_BASE_URL;
+  const configured =
+    typeof window === "undefined"
+      ? process.env.INTERNAL_API_URL ||
+        process.env.NEXT_PUBLIC_API_URL ||
+        DEFAULT_BASE_URL
+      : process.env.NEXT_PUBLIC_API_URL || DEFAULT_BASE_URL;
   return configured.replace(/\/+$/, "");
 }
 

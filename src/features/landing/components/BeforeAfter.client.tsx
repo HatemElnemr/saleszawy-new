@@ -1,25 +1,20 @@
-'use client'
+"use client";
+
 import { AnimatePresence, motion } from "framer-motion";
 import { useState } from "react";
-import { 
-  LuCheck, 
-  LuX 
-} from "react-icons/lu";
+import { LuCheck, LuX } from "react-icons/lu";
 import { cn } from "@/lib/utils";
 import { SectionHeading } from "@/components/shared/SectionHeading";
 import { ease } from "@/components/motion/Reveal.client";
+import { usePageBlock } from "@/features/landing/hooks/usePageBlock";
+import { splitTitleHighlight } from "@/features/landing/utils/heading";
+import type { ProblemSolutionBlockData } from "@/types/page-block";
 
-const BEFORE = [
+const BEFORE_POINTS = [
   "رسائل العملاء موزعة على هواتف شخصية وحسابات متفرقة.",
   "العميل يضطر لإعادة شرح استفساره لكل موظف مبيعات جديد.",
   "فرص بيعية وتوصيات عملاء تُنسى تماماً داخل الدردشات.",
   "غياب كامل للرقابة: لا أحد يعرف من رد ومتى وكيف أغلقت الصفقة.",
-];
-const AFTER = [
-  "صندوق وارد واحد موحد يجمع كافة أرقام الواتساب والقنوات.",
-  "سجل العميل كاملاً واقتراحات Soli AI أمام الموظف أثناء الرد.",
-  "توزيع آلي للعملاء وتعيين مسؤول وموعد متابعة محدد لكل فرصة.",
-  "تقارير دقيقة لحظية واحتساب آلي للعمولات والحوافز.",
 ];
 
 const CHAOS = [
@@ -33,26 +28,57 @@ const CHAOS = [
 
 export function BeforeAfter() {
   const [after, setAfter] = useState(true);
+
+  const { data: block, isLoading } = usePageBlock<ProblemSolutionBlockData>(
+    "home",
+    "problem_solution",
+  );
+
+  if (isLoading && !block) {
+    return (
+      <section className="relative px-4 py-28 sm:px-6 lg:px-8">
+        <div className="mx-auto flex max-w-3xl flex-col items-center gap-4">
+          <div className="h-7 w-32 animate-pulse rounded-full bg-muted" />
+          <div className="h-12 w-80 animate-pulse rounded-2xl bg-muted" />
+          <div className="h-8 w-full max-w-xl animate-pulse rounded-xl bg-muted/70" />
+        </div>
+        <div className="mx-auto mt-14 grid max-w-6xl gap-8 lg:grid-cols-2">
+          <div className="h-95 animate-pulse rounded-[2rem] bg-card border" />
+          <div className="h-80 animate-pulse rounded-[2rem] bg-card/70 border" />
+        </div>
+      </section>
+    );
+  }
+
+  if (!block) {
+    return null;
+  }
+
+  const { title, highlight } = splitTitleHighlight(block.title);
+  const afterPoints = block.points ?? [];
+  const activePoints = after ? afterPoints : BEFORE_POINTS;
+
   return (
     <section className="relative px-4 py-28 sm:px-6 lg:px-8">
       <SectionHeading
-        eyebrow="لماذا سيلزواي؟"
-        title="حين تتوزع المحادثات.."
-        highlight="تضيع الفرص البيعية"
-        subtitle="رسائل على هواتف متفرقة، تعليقات بلا رد، وعميل يعيد شرح طلبه لكل موظف. سيلزواي يعيد ترتيب ذلك بالكامل."
+        eyebrow={block.eyebrow}
+        title={title}
+        highlight={highlight}
+        subtitle={block.subtitle}
       />
 
       <div className="mx-auto mt-12 flex justify-center">
         <div className="relative flex rounded-full border bg-card p-1.5 shadow-card">
           {[
-            { v: false, l: "قبل المنظومة" },
-            { v: true, l: "مع سيلزواي" },
+            { v: false, l: block.before_label },
+            { v: true, l: block.after_label },
           ].map((o) => (
             <button
               key={o.l}
+              type="button"
               onClick={() => setAfter(o.v)}
               className={cn(
-                "relative rounded-full px-6 cursor-pointer py-2.5 text-sm font-extrabold transition-colors",
+                "relative cursor-pointer rounded-full px-6 py-2.5 text-sm font-extrabold transition-colors",
                 after === o.v
                   ? o.v
                     ? "text-teal-foreground"
@@ -191,14 +217,14 @@ export function BeforeAfter() {
                   : "bg-destructive-soft text-destructive",
               )}
             >
-              {after ? "✅ مع منظومة سيلزواي" : "❌ قبل استخدام المنظومة"}
+              {after ? `✅ ${block.after_label}` : `❌ ${block.before_label}`}
             </span>
             <h3 className="mt-4 text-3xl font-black sm:text-4xl">
-              {after ? "نظام موحد وأرباح مضاعفة" : "تواصل مبعثر وفرص ضائعة"}
+              {after ? block.after_title : block.before_label}
             </h3>
             <ul className="mt-8 flex flex-col gap-4">
-              {(after ? AFTER : BEFORE).map((t) => (
-                <li key={t} className="flex items-start gap-3">
+              {activePoints.map((t, idx) => (
+                <li key={`${t}-${idx}`} className="flex items-start gap-3">
                   <span
                     className={cn(
                       "mt-1 grid size-6 shrink-0 place-items-center rounded-full",

@@ -16,11 +16,21 @@ const PLAN_ICONS: Record<PlanIconName, typeof LuRocket> = {
   crown: LuCrown,
 };
 
+const CURRENCY_LABELS: Record<string, string> = {
+  EGP: "ج.م",
+  SAR: "ر.س",
+  AED: "د.إ",
+  USD: "$",
+};
+
 export interface PricingGridProps {
   plans: PricingPlan[];
   common?: string[];
   isLanding?: boolean;
   layoutId?: string;
+  monthlyLabel?: string;
+  yearlyLabel?: string;
+  yearlyBadge?: string;
 }
 
 export function PricingGrid({
@@ -28,6 +38,9 @@ export function PricingGrid({
   common = COMMON_FEATURES,
   isLanding = false,
   layoutId = "bill-pill",
+  monthlyLabel,
+  yearlyLabel,
+  yearlyBadge,
 }: PricingGridProps) {
   const [annual, setAnnual] = useState(false);
 
@@ -39,6 +52,9 @@ export function PricingGrid({
           annual={annual}
           onToggle={setAnnual}
           layoutId={layoutId}
+          monthlyLabel={monthlyLabel}
+          yearlyLabel={yearlyLabel}
+          yearlyBadge={yearlyBadge}
         />
       </div>
 
@@ -54,6 +70,8 @@ export function PricingGrid({
         {plans.map((p, i) => {
           const price = annual ? p.annual : p.monthly;
           const Icon = PLAN_ICONS[p.iconName] || LuRocket;
+          const currencyLabel = CURRENCY_LABELS[p.currency ?? "EGP"] ?? p.currency ?? "ج.م";
+          const planFeatures = p.features && p.features.length > 0 ? p.features : common;
 
           const cardContent = (
             <div
@@ -64,9 +82,9 @@ export function PricingGrid({
                   : "border bg-card shadow-card hover:-translate-y-1 hover:shadow-float",
               )}
             >
-              {p.featured && (
+              {(p.featured || p.badge) && (
                 <span className="beam-badge absolute -top-3.5 left-1/2 z-10 -translate-x-1/2 whitespace-nowrap rounded-full bg-gradient-brand px-4 py-1 text-center text-xs font-extrabold leading-5 text-primary-foreground shadow-glow-primary">
-                  ✦ الخيار الأكثر طلباً لفرق المبيعات
+                  ✦ {p.badge || "الخيار الأكثر طلباً لفرق المبيعات"}
                 </span>
               )}
 
@@ -115,7 +133,7 @@ export function PricingGrid({
                 </AnimatePresence>
                 {(!isLanding || price !== 0) && (
                   <span className="pb-1 text-xs font-bold text-muted-foreground sm:text-sm">
-                    ج.م / {annual ? "سنوياً" : "شهرياً"}
+                    {currencyLabel} / {annual ? "سنوياً" : "شهرياً"}
                   </span>
                 )}
               </div>
@@ -124,8 +142,8 @@ export function PricingGrid({
 
               {/* Features List */}
               <ul className="flex flex-1 flex-col gap-3">
-                {[p.seats, p.leads, ...common].map((f, k) => (
-                  <li key={f} className="flex items-start gap-3 text-sm">
+                {[p.seats, p.leads, ...planFeatures].map((f, k) => (
+                  <li key={`${f}-${k}`} className="flex items-start gap-3 text-sm">
                     <span
                       className={cn(
                         "mt-0.5 grid size-5 shrink-0 place-items-center rounded-full",
@@ -171,14 +189,14 @@ export function PricingGrid({
 
           if (isLanding) {
             return (
-              <Reveal key={p.name} delay={i * 0.1} className={wrapperClass}>
+              <Reveal key={p.id || p.name} delay={i * 0.1} className={wrapperClass}>
                 {cardContent}
               </Reveal>
             );
           }
 
           return (
-            <div key={p.name} className={wrapperClass}>
+            <div key={p.id || p.name} className={wrapperClass}>
               {cardContent}
             </div>
           );

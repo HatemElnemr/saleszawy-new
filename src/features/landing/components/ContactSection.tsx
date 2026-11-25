@@ -1,3 +1,5 @@
+"use client";
+
 import {
   LuArrowUpLeft,
   LuCircleCheck,
@@ -7,8 +9,10 @@ import {
 } from "react-icons/lu";
 import { Eyebrow } from "@/components/shared/Eyebrow";
 import { Reveal } from "@/components/motion/Reveal.client";
-import { WHATSAPP_DISPLAY, WHATSAPP_URL } from "@/config/site";
 import { AboutForm } from "@/features/about/components/AboutForm.client";
+import { usePageBlock } from "@/features/landing/hooks/usePageBlock";
+import { splitTitleHighlight } from "@/features/landing/utils/heading";
+import type { ContactBlockData } from "@/types/page-block";
 
 const CONSULTATION_PERKS = [
   "عرض توضيحي مخصص لطبيعة نشاطك وفروعك",
@@ -17,6 +21,25 @@ const CONSULTATION_PERKS = [
 ];
 
 export function ContactSection() {
+  const { data: contactBlock, isLoading } = usePageBlock<ContactBlockData>(
+    "home",
+    "contact",
+  );
+
+  if (isLoading && !contactBlock) {
+    return (
+      <section id="contact" className="px-4 py-20 sm:px-6 lg:px-8">
+        <div className="mx-auto h-112 max-w-6xl animate-pulse rounded-[2.5rem] border bg-card" />
+      </section>
+    );
+  }
+
+  if (!contactBlock) {
+    return null;
+  }
+
+  const { title, highlight } = splitTitleHighlight(contactBlock.title, 3);
+
   return (
     <section id="contact" className="px-4 py-20 sm:px-6 lg:px-8">
       <Reveal className="relative mx-auto max-w-6xl overflow-hidden rounded-[2.5rem] border border-border bg-card shadow-float">
@@ -33,7 +56,7 @@ export function ContactSection() {
           <div className="flex flex-col justify-between rounded-3xl border border-border/90 bg-background/90 p-6 shadow-card backdrop-blur-md sm:p-8 lg:col-span-5">
             <div>
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <Eyebrow tone="teal">تواصل مباشر واستشارة</Eyebrow>
+                <Eyebrow tone="teal">{contactBlock.eyebrow}</Eyebrow>
                 <span className="inline-flex items-center gap-1.5 rounded-full border border-teal/25 bg-teal-soft px-3 py-1 text-xs font-bold text-teal">
                   <span className="relative flex size-2">
                     <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-teal opacity-75" />
@@ -45,15 +68,12 @@ export function ContactSection() {
               </div>
 
               <h2 className="mt-5 text-2xl font-black leading-[1.28] tracking-tight text-heading sm:text-3xl">
-                محتار أي باقة تناسب فريقك؟{" "}
-                <span className="text-gradient-brand">نرشدك خطوة بخطوة</span>
+                {title}{" "}
+                {highlight && (
+                  <span className="text-gradient-brand">{highlight}</span>
+                )}
               </h2>
 
-              <p className="mt-3 text-sm leading-7 text-muted-foreground">
-                احصل على عرض توضيحي مخصص لطبيعة مبيعاتك وفروعك، أو تواصل مع مستشار المبيعات مباشرة عبر الواتساب.
-              </p>
-
-              {/* Quick value checklist */}
               <ul className="mt-5 space-y-2.5 border-t border-border/70 pt-5">
                 {CONSULTATION_PERKS.map((perk) => (
                   <li
@@ -68,7 +88,7 @@ export function ContactSection() {
 
               {/* WhatsApp instant action card */}
               <a
-                href={WHATSAPP_URL}
+                href={contactBlock.whatsapp_url}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="group mt-6 flex w-full items-center gap-3.5 rounded-2xl border border-border bg-card p-4 shadow-card transition-all duration-300 hover:-translate-y-0.5 hover:border-teal/45 hover:shadow-float"
@@ -79,13 +99,13 @@ export function ContactSection() {
 
                 <span className="min-w-0 flex-1">
                   <span className="block text-xs font-bold text-muted-foreground">
-                    محادثة واتساب فورية
+                    {contactBlock.whatsapp_label}
                   </span>
                   <span
                     className="mt-0.5 block truncate font-en text-base font-black text-heading sm:text-lg"
                     dir="ltr"
                   >
-                    {WHATSAPP_DISPLAY}
+                    {contactBlock.whatsapp_number}
                   </span>
                 </span>
 
@@ -97,14 +117,19 @@ export function ContactSection() {
 
             <p className="mt-6 flex items-center gap-2 border-t border-border pt-4 text-xs font-semibold text-muted-foreground">
               <LuShieldCheck className="size-4 shrink-0 text-teal" />
-              بياناتك آمنة ولن تُشارك مع أي طرف ثالث.
+              {contactBlock.privacy_note}
             </p>
           </div>
 
           {/* Lead form card */}
           <div className="relative flex flex-col justify-center overflow-hidden rounded-3xl border border-border/90 bg-background/70 p-2 shadow-card backdrop-blur-sm sm:p-3 lg:col-span-7">
             <div className="pointer-events-none absolute inset-x-8 top-0 h-0.5 rounded-full bg-gradient-brand opacity-70" />
-            <AboutForm message="أرغب في معرفة التفاصيل المناسبة لفريقي في منظومة سيلزواي." />
+            <AboutForm
+              formTitle={contactBlock.form_title}
+              submitLabel={contactBlock.submit_label}
+              whatsappUrl={contactBlock.whatsapp_url}
+              message="أرغب في معرفة التفاصيل المناسبة لفريقي في منظومة سيلزواي."
+            />
           </div>
         </div>
       </Reveal>

@@ -12,18 +12,32 @@ export interface PricingPlan {
   cta: string;
   href: string;
   featured?: boolean;
+  badge?: string | null;
+  currency?: string;
   note?: string;
   features?: string[];
 }
 
 export interface PlanApiDto {
-  id: string | number;
+  id: number | string;
   name: string;
+  slug: string;
   description: string;
-  price_monthly: number;
-  price_annual: number;
-  seats_limit: number;
-  leads_limit: number;
-  is_featured: boolean;
+  price: {
+    monthly: number;
+    yearly: number;
+    currency: string;
+  };
+  trial_days: number;
+  limits: {
+    sales_users: number;
+    leads: number;
+  };
   features: string[];
+  is_featured: boolean;
+  badge: string | null;
+  cta: {
+    label: string;
+    url: string;
+  };
 }

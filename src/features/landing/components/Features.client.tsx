@@ -23,6 +23,9 @@ import { cn } from "@/lib/utils";
 import { Reveal, ease } from "@/components/motion/Reveal.client";
 import { SectionHeading } from "@/components/shared/SectionHeading";
 import { SpotlightCard } from "@/components/motion/SpotlightCard.client";
+import { usePageBlock } from "@/features/landing/hooks/usePageBlock";
+import { splitTitleHighlight } from "@/features/landing/utils/heading";
+import type { ShowcaseBlockData } from "@/types/page-block";
 
 function Feature({
   visual,
@@ -365,98 +368,107 @@ function RatingVisual() {
   );
 }
 
+interface ShowcaseSlot {
+  icon: typeof LuInbox;
+  renderVisual: () => ReactNode;
+  wrapperClass?: string;
+  delay?: number;
+}
+
+const SHOWCASE_SLOTS: ShowcaseSlot[] = [
+  { icon: LuInbox, renderVisual: () => <InboxVisual />, wrapperClass: "md:col-span-2" },
+  { icon: LuSparkles, renderVisual: () => <AiVisual />, delay: 0.1 },
+  { icon: LuCalendarCheck, renderVisual: () => <BookingVisual /> },
+  { icon: LuMessageSquareText, renderVisual: () => <PipelineVisual />, delay: 0.1 },
+  { icon: LuTicket, renderVisual: () => <TicketVisual />, delay: 0.2 },
+  { icon: LuWebhook, renderVisual: () => <IntegrationsVisual />, wrapperClass: "md:col-span-2", delay: 0.1 },
+  { icon: LuStar, renderVisual: () => <RatingVisual />, delay: 0.1 },
+];
+
+function splitFooterText(footerText: string): { headline: string; body: string } {
+  const dotIdx = footerText.indexOf(". ");
+  if (dotIdx !== -1) {
+    return {
+      headline: footerText.slice(0, dotIdx + 1).trim(),
+      body: footerText.slice(dotIdx + 2).trim(),
+    };
+  }
+  return { headline: footerText, body: "" };
+}
+
 export function Features() {
+  const { data: showcaseBlock, isLoading } =
+    usePageBlock<ShowcaseBlockData>("home", "showcase");
+
+  if (isLoading && !showcaseBlock) {
+    return (
+      <section id="features" className="relative px-4 py-28 sm:px-6 lg:px-8">
+        <div className="absolute inset-x-0 top-0 -z-10 h-150 bg-sky" />
+        <div className="mx-auto flex max-w-3xl flex-col items-center gap-4">
+          <div className="h-7 w-40 animate-pulse rounded-full bg-card" />
+          <div className="h-12 w-80 animate-pulse rounded-2xl bg-card" />
+          <div className="h-8 w-full max-w-xl animate-pulse rounded-xl bg-card/70" />
+        </div>
+        <div className="mx-auto mt-12 grid max-w-7xl gap-5 md:grid-cols-2 xl:grid-cols-3">
+          {[0, 1, 2, 3, 4, 5].map((idx) => (
+            <div
+              key={idx}
+              className={cn(
+                "h-96 animate-pulse rounded-3xl border bg-card/70",
+                idx === 0 && "md:col-span-2",
+              )}
+            />
+          ))}
+        </div>
+      </section>
+    );
+  }
+
+  if (!showcaseBlock) {
+    return null;
+  }
+
+  const { title, highlight } = splitTitleHighlight(showcaseBlock.title);
+  const items = showcaseBlock.items ?? [];
+  const beforePhoneItems = items.slice(0, 6);
+  const afterPhoneItems = items.slice(6);
+  const { headline: footerHeadline, body: footerBody } = splitFooterText(
+    showcaseBlock.footer_text || "",
+  );
+
   return (
     <section id="features" className="relative px-4 py-28 sm:px-6 lg:px-8">
       <div className="absolute inset-x-0 top-0 -z-10 h-150 bg-sky" />
       <SectionHeading
-        eyebrow="إدارة علاقات العملاء عبر قنواتك"
-        title="عملاء ومبيعات وخدمة،"
-        highlight="في مكان واحد."
-        subtitle="اربط المحادثة بما يليها من متابعة أو حجز أو طلب دعم، مع أدوات تتكامل حول ملف العميل."
+        eyebrow={showcaseBlock.eyebrow}
+        title={title}
+        highlight={highlight}
+        subtitle={showcaseBlock.subtitle}
       />
 
       <div className="mx-auto mt-12 flex max-w-7xl snap-x snap-mandatory gap-5 overflow-x-auto overscroll-x-contain scroll-smooth pb-6 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden [&>*]:w-[78vw] [&>*]:max-w-sm [&>*]:shrink-0 [&>*]:snap-start sm:grid sm:grid-cols-1 sm:snap-none sm:overflow-visible sm:pb-0 sm:[&>*]:w-auto sm:[&>*]:max-w-none sm:[&>*]:shrink md:grid-cols-2 xl:grid-cols-3 [&>*]:min-w-0">
-        <Reveal className="md:col-span-2">
-          <Feature
-            className="h-full"
-            icon={LuInbox}
-            visual={<InboxVisual />}
-            title="محادثة واحدة لكل عميل"
-            desc="اجمع رسائل الحسابات المرتبطة بالعميل عبر القنوات المدعومة في محادثة واحدة مرتبة زمنيًا، ليواصل فريقك من حيث توقف."
-            bullets={[
-              "تعيين للمستخدمين والأقسام، يدويًا أو تلقائيًا",
-              "ملاحظات داخلية ووسوم وردود سريعة",
-            ]}
-          />
-        </Reveal>
-        <Reveal delay={0.1}>
-          <Feature
-            className="h-full"
-            icon={LuSparkles}
-            visual={<AiVisual />}
-            title="ذكاء اصطناعي يستند إلى معرفتك"
-            desc="استخدم قاعدة معرفتك ومصادرك المتصلة لدعم الردود وتلخيص المحادثات، وفق إعداد مؤسستك."
-            bullets={[
-              "OpenAI و Google Gemini و Moonshot Kimi بحسب الإعداد",
-              "رصيد مُدار أو مفتاحك الخاص لدى المزوّد المدعوم",
-            ]}
-          />
-        </Reveal>
-        <Reveal>
-          <Feature
-            className="h-full"
-            icon={LuCalendarCheck}
-            visual={<BookingVisual />}
-            title="مواعيد مرتبطة بالمحادثة"
-            desc="نظّم الخدمات والموارد وأوقات العمل، وساعد العميل على حجز الموعد المناسب."
-            bullets={[
-              "التحقق من الأوقات المتاحة قبل الحجز",
-              "تعديل الموعد أو إلغاؤه وفق الصلاحيات والسياسات",
-            ]}
-          />
-        </Reveal>
-        <Reveal delay={0.1}>
-          <Feature
-            className="h-full"
-            icon={LuMessageSquareText}
-            visual={<PipelineVisual />}
-            title="متابعة واضحة لكل فرصة"
-            desc="تابع العملاء المحتملين عبر مراحل البيع بدل أن تبقى الفرصة داخل الرسائل."
-            bullets={[
-              "مسؤول وقيمة وموعد متابعة لكل فرصة",
-              "عرض المراحل وسجل الانتقالات",
-            ]}
-          />
-        </Reveal>
-        <Reveal delay={0.2}>
-          <Feature
-            className="h-full"
-            icon={LuTicket}
-            visual={<TicketVisual />}
-            title="طلبات دعم لا تضيع"
-            desc="حوّل احتياج العميل إلى تذكرة أو مهمة يمكن لفريقك متابعة حالتها."
-            bullets={[
-              "حالات وأولويات وتعيين ومواعيد خدمة",
-              "تعليقات ومرفقات ومهام مرتبطة أو مستقلة",
-            ]}
-          />
-        </Reveal>
-        <Reveal delay={0.1} className="md:col-span-2">
-          <Feature
-            className="h-full"
-            icon={LuWebhook}
-            visual={<IntegrationsVisual />}
-            title="بيانات تجارتك بجوار المحادثة"
-            desc="اربط تاجر لينك والأنظمة المحاسبية المدعومة لإتاحة بيانات المنتجات والطلبات المصرح بها."
-            bullets={[
-              "طلبات وفواتير ومخزون بحسب التكامل المتصل",
-              "Webhooks وواجهات API وفق الصلاحيات",
-            ]}
-          />
-        </Reveal>
+        {beforePhoneItems.map((item, idx) => {
+          const slot = SHOWCASE_SLOTS[idx % SHOWCASE_SLOTS.length];
+          return (
+            <Reveal
+              key={`${item.title}-${idx}`}
+              delay={slot.delay}
+              className={slot.wrapperClass}
+            >
+              <Feature
+                className="h-full"
+                icon={slot.icon}
+                visual={slot.renderVisual()}
+                title={item.title}
+                desc={item.description}
+                bullets={item.points ?? []}
+              />
+            </Reveal>
+          );
+        })}
+
         <div className="hidden min-w-0 max-w-xl xl:row-span-2 xl:block">
-          <div className=" w-full max-w-65 transform-gpu">
+          <div className="w-full max-w-65 transform-gpu">
             <MockFrame
               device="iPhone 17"
               color="black"
@@ -570,40 +582,55 @@ export function Features() {
             </MockFrame>
           </div>
         </div>
-        <Reveal delay={0.1}>
-          <Feature
-            className="h-full"
-            icon={LuStar}
-            visual={<RatingVisual />}
-            title="قياس رضا وخدمة العملاء"
-            desc="ارفع جودة الخدمة واستطلع آراء العملاء تلقائياً بعد إغلاق المحادثات أو إتمام الطلبات."
-            bullets={[
-              "استطلاعات رأي فورية عبر القنوات",
-              "تقارير أداء وتقييم أداء الموظفين",
-            ]}
-          />
-        </Reveal>
-        <Reveal delay={0.2}>
-          <a
-            href="#pricing"
-            className="group relative flex h-full min-h-105 flex-col justify-between overflow-hidden rounded-3xl bg-gradient-brand p-8 text-primary-foreground shadow-glow-primary"
-          >
-            <div className="absolute -left-20 -top-20 size-64 rounded-full bg-card/10 blur-2xl" />
-            <div className="absolute -bottom-24 -right-10 size-72 rounded-full bg-card/10 blur-2xl" />
-            <LuSparkles className="relative size-10" />
-            <div className="relative">
-              <h3 className="text-3xl font-black leading-snug text-primary-foreground">
-                كل ذلك.. وأكثر في اشتراك واحد
-              </h3>
-              <p className="mt-3 text-sm leading-7 opacity-90">
-                ابدأ تجربتك المجانية لمدة 3 أيام بكامل الميزات.
-              </p>
-              <span className="mt-6 inline-flex items-center gap-2 rounded-full bg-card px-5 py-2.5 text-sm font-extrabold text-primary transition-transform group-hover:-translate-x-1">
-                شاهد الباقات <LuArrowLeft className="size-4" />
-              </span>
-            </div>
-          </a>
-        </Reveal>
+
+        {afterPhoneItems.map((item, offsetIdx) => {
+          const slot = SHOWCASE_SLOTS[(6 + offsetIdx) % SHOWCASE_SLOTS.length];
+          return (
+            <Reveal
+              key={`${item.title}-${6 + offsetIdx}`}
+              delay={slot.delay}
+              className={slot.wrapperClass}
+            >
+              <Feature
+                className="h-full"
+                icon={slot.icon}
+                visual={slot.renderVisual()}
+                title={item.title}
+                desc={item.description}
+                bullets={item.points ?? []}
+              />
+            </Reveal>
+          );
+        })}
+
+        {showcaseBlock.footer_cta?.label && (
+          <Reveal delay={0.2}>
+            <a
+              href={showcaseBlock.footer_cta.url || "#pricing"}
+              className="group relative flex h-full min-h-105 flex-col justify-between overflow-hidden rounded-3xl bg-gradient-brand p-8 text-primary-foreground shadow-glow-primary"
+            >
+              <div className="absolute -left-20 -top-20 size-64 rounded-full bg-card/10 blur-2xl" />
+              <div className="absolute -bottom-24 -right-10 size-72 rounded-full bg-card/10 blur-2xl" />
+              <LuSparkles className="relative size-10" />
+              <div className="relative">
+                {footerHeadline && (
+                  <h3 className="text-3xl font-black leading-snug text-primary-foreground">
+                    {footerHeadline}
+                  </h3>
+                )}
+                {footerBody && (
+                  <p className="mt-3 text-sm leading-7 opacity-90">
+                    {footerBody}
+                  </p>
+                )}
+                <span className="mt-6 inline-flex items-center gap-2 rounded-full bg-card px-5 py-2.5 text-sm font-extrabold text-primary transition-transform group-hover:-translate-x-1">
+                  {showcaseBlock.footer_cta.label}{" "}
+                  <LuArrowLeft className="size-4" />
+                </span>
+              </div>
+            </a>
+          </Reveal>
+        )}
       </div>
     </section>
   );

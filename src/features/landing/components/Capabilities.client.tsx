@@ -26,6 +26,9 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/
 import { cn } from "@/lib/utils";
 import { Reveal, ease } from "@/components/motion/Reveal.client";
 import { SectionHeading } from "@/components/shared/SectionHeading";
+import { usePageBlock } from "@/features/landing/hooks/usePageBlock";
+import { splitTitleHighlight } from "@/features/landing/utils/heading";
+import type { BlockCta, FeaturesExplorerBlockData } from "@/types/page-block";
 
 
 type Cat = "sales" | "comms" | "ai" | "ops";
@@ -64,6 +67,14 @@ export function Capabilities() {
   const [q, setQ] = useState("");
   const [open, setOpen] = useState<string>(CAPS[0]?.id ?? "");
 
+  const { data: explorerBlock } = usePageBlock<FeaturesExplorerBlockData>(
+    "home",
+    "features_explorer",
+  );
+
+  const { title: explorerTitle, highlight: explorerHighlight } =
+    splitTitleHighlight(explorerBlock?.title);
+
   const list = useMemo(() => {
     const term = q.trim();
     return CAPS.filter((c) => (cat === "all" || c.cat === cat) && (!term || [c.title, c.tagline, c.desc, ...c.points].some((t) => t.includes(term))));
@@ -81,12 +92,20 @@ export function Capabilities() {
   return (
     <section id="capabilities" className="relative px-4 py-28 sm:px-6 lg:px-8">
       <div aria-hidden className="absolute inset-x-0 top-24 -z-10 mx-auto h-125 max-w-5xl rounded-full bg-gradient-brand-soft opacity-70 blur-3xl" />
-      <SectionHeading
-        eyebrow="مستكشف القدرات"
-        title="استكشف كل ما تستطيع سيلزواي"
-        highlight="فعله لفريقك"
-        subtitle={<><span className="font-en font-bold text-heading">{CAPS.length}</span> قدرة متكاملة في منصة واحدة. اختر المجال، وافتح أي قدرة لترى تفاصيلها وكيف تعمل.</>}
-      />
+      {explorerBlock ? (
+        <SectionHeading
+          eyebrow={explorerBlock.eyebrow}
+          title={explorerTitle}
+          highlight={explorerHighlight}
+          subtitle={explorerBlock.subtitle}
+        />
+      ) : (
+        <div className="mx-auto flex max-w-3xl flex-col items-center gap-4">
+          <div className="h-7 w-36 animate-pulse rounded-full bg-muted" />
+          <div className="h-12 w-80 animate-pulse rounded-2xl bg-muted" />
+          <div className="h-8 w-full max-w-xl animate-pulse rounded-xl bg-muted/70" />
+        </div>
+      )}
 
       <Reveal className="mx-auto mt-12 flex max-w-7xl flex-col items-center justify-between gap-4 md:flex-row">
         <LayoutGroup id="cap-cats">
@@ -178,7 +197,7 @@ export function Capabilities() {
 
         <div className="hidden lg:sticky lg:top-28 lg:block">
           <AnimatePresence mode="wait">
-            {active && <Preview key={active.id} cap={active} index={activeIndex} />}
+            {active && <Preview key={active.id} cap={active} index={activeIndex} cta={explorerBlock?.cta} />}
           </AnimatePresence>
         </div>
       </div>
@@ -186,7 +205,7 @@ export function Capabilities() {
   );
 }
 
-function Preview({ cap, index }: { cap: Capability; index: number }) {
+function Preview({ cap, index, cta }: { cap: Capability; index: number; cta?: BlockCta }) {
   const Icon = cap.icon;
   return (
     <motion.div
@@ -245,9 +264,11 @@ function Preview({ cap, index }: { cap: Capability; index: number }) {
         </div>
       </div>
 
-      <a href="/register" className="group relative mt-6 flex items-center justify-center gap-2 text-sm font-extrabold text-primary">
-        جرّبها مجاناً الآن <LuArrowLeft className="size-4 transition-transform group-hover:-translate-x-1" />
-      </a>
+      {cta?.label && (
+        <a href={cta.url || "/register"} className="group relative mt-6 flex items-center justify-center gap-2 text-sm font-extrabold text-primary">
+          {cta.label} <LuArrowLeft className="size-4 transition-transform group-hover:-translate-x-1" />
+        </a>
+      )}
     </motion.div>
   );
 }

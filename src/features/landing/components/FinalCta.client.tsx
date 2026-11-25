@@ -12,9 +12,36 @@ import {
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { Reveal } from "@/components/motion/Reveal.client";
-import { WHATSAPP_URL } from "@/config/site";
+import { usePageBlock } from "@/features/landing/hooks/usePageBlock";
+import { splitTitleHighlight } from "@/features/landing/utils/heading";
+import type { CtaBlockData } from "@/types/page-block";
+
+function isExternalUrl(url: string): boolean {
+  return /^https?:\/\//i.test(url);
+}
 
 export function FinalCta() {
+  const { data: ctaBlock, isLoading } = usePageBlock<CtaBlockData>(
+    "home",
+    "cta",
+  );
+
+  if (isLoading && !ctaBlock) {
+    return (
+      <section dir="rtl" className="px-4 py-14 sm:px-6 lg:px-8">
+        <div className="mx-auto h-88 max-w-6xl animate-pulse rounded-[2.5rem] bg-gradient-brand opacity-75" />
+      </section>
+    );
+  }
+
+  if (!ctaBlock) {
+    return null;
+  }
+
+  const { title, highlight } = splitTitleHighlight(ctaBlock.title, 2);
+  const primaryUrl = ctaBlock.primary_cta?.url || "/register";
+  const secondaryUrl = ctaBlock.secondary_cta?.url || "#contact";
+
   return (
     <section dir="rtl" className="px-4 py-14 sm:px-6 lg:px-8">
       <Reveal className="grain relative mx-auto max-w-6xl overflow-hidden rounded-[2.5rem] border border-primary-foreground/20 bg-gradient-brand p-7 shadow-glow-primary shadow-[inset_0_1px_1px_rgba(255,255,255,0.28)] sm:p-12 lg:p-16">
@@ -38,57 +65,75 @@ export function FinalCta() {
             </span>
 
             <h2 className="mt-5 text-3xl font-black leading-[1.2] tracking-tight text-primary-foreground sm:text-4xl lg:text-5xl">
-              جاهز تنقل مبيعاتك{" "}
-              <span className="relative inline-block">
-                <span className="relative z-10 underline decoration-primary-foreground/40 decoration-wavy decoration-2 underline-offset-8">
-                  لمستوى آخر؟
+              {title}{" "}
+              {highlight && (
+                <span className="relative inline-block">
+                  <span className="relative z-10 underline decoration-primary-foreground/40 decoration-wavy decoration-2 underline-offset-8">
+                    {highlight}
+                  </span>
                 </span>
-              </span>
+              )}
             </h2>
 
             <p className="mx-auto mt-4 max-w-xl text-base leading-relaxed text-primary-foreground/90 sm:text-lg lg:mx-0">
-              أنشئ حساب شركتك في أقل من{" "}
-              <strong className="font-extrabold text-primary-foreground">
-                60 ثانية
-              </strong>
-              ، واجمع محادثات الواتساب، حساب العمولات، وذكاء{" "}
-              <span className="rounded-md bg-primary-foreground/15 px-1.5 py-0.5 font-bold">
-                Soli AI
-              </span>{" "}
-              في منصة واحدة متكاملة.
+              {ctaBlock.subtitle}
             </p>
 
             {/* Action Buttons */}
             <div className="mt-8 flex flex-col items-center justify-center gap-3.5 sm:flex-row lg:justify-start">
-              <Button
-                asChild
-                size="lg"
-                variant="inverse"
-                className="group h-13 w-full rounded-full px-7 text-base font-extrabold shadow-xl transition-all duration-300 hover:-translate-y-0.5 hover:shadow-2xl sm:w-auto"
-              >
-                <Link href="/register" className="flex items-center gap-2">
-                  <LuRocket className="size-5 transition-transform duration-300 group-hover:rotate-12" />
-                  <span>ابدأ شركتك مجاناً الآن</span>
-                  <LuArrowLeft className="size-4 transition-transform duration-300 group-hover:-translate-x-1" />
-                </Link>
-              </Button>
-
-              <Button
-                asChild
-                size="lg"
-                variant="ghost"
-                className="h-13 w-full rounded-full border border-primary-foreground/30 bg-primary-foreground/10 px-6 text-base font-bold text-primary-foreground backdrop-blur-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-primary-foreground/50 hover:bg-primary-foreground/20 hover:text-primary-foreground sm:w-auto"
-              >
-                <a
-                  href={WHATSAPP_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center gap-2"
+              {ctaBlock.primary_cta?.label && (
+                <Button
+                  asChild
+                  size="lg"
+                  variant="inverse"
+                  className="group h-13 w-full rounded-full px-7 text-base font-extrabold shadow-xl transition-all duration-300 hover:-translate-y-0.5 hover:shadow-2xl sm:w-auto"
                 >
-                  <LuMessageCircle className="size-5" />
-                  <span>تحدث مع مستشار المبيعات</span>
-                </a>
-              </Button>
+                  {isExternalUrl(primaryUrl) ? (
+                    <a
+                      href={primaryUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex items-center gap-2"
+                    >
+                      <LuRocket className="size-5 transition-transform duration-300 group-hover:rotate-12" />
+                      <span>{ctaBlock.primary_cta.label}</span>
+                      <LuArrowLeft className="size-4 transition-transform duration-300 group-hover:-translate-x-1" />
+                    </a>
+                  ) : (
+                    <Link href={primaryUrl} className="flex items-center gap-2">
+                      <LuRocket className="size-5 transition-transform duration-300 group-hover:rotate-12" />
+                      <span>{ctaBlock.primary_cta.label}</span>
+                      <LuArrowLeft className="size-4 transition-transform duration-300 group-hover:-translate-x-1" />
+                    </Link>
+                  )}
+                </Button>
+              )}
+
+              {ctaBlock.secondary_cta?.label && (
+                <Button
+                  asChild
+                  size="lg"
+                  variant="ghost"
+                  className="h-13 w-full rounded-full border border-primary-foreground/30 bg-primary-foreground/10 px-6 text-base font-bold text-primary-foreground backdrop-blur-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-primary-foreground/50 hover:bg-primary-foreground/20 hover:text-primary-foreground sm:w-auto"
+                >
+                  {isExternalUrl(secondaryUrl) ? (
+                    <a
+                      href={secondaryUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex items-center gap-2"
+                    >
+                      <LuMessageCircle className="size-5" />
+                      <span>{ctaBlock.secondary_cta.label}</span>
+                    </a>
+                  ) : (
+                    <Link href={secondaryUrl} className="flex items-center gap-2">
+                      <LuMessageCircle className="size-5" />
+                      <span>{ctaBlock.secondary_cta.label}</span>
+                    </Link>
+                  )}
+                </Button>
+              )}
             </div>
 
             {/* Micro Trust Indicators */}

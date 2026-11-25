@@ -7,18 +7,24 @@ export interface BillingToggleProps {
   annual: boolean;
   onToggle: (annual: boolean) => void;
   layoutId?: string;
+  monthlyLabel?: string;
+  yearlyLabel?: string;
+  yearlyBadge?: string;
 }
 
 export function BillingToggle({
   annual,
   onToggle,
   layoutId = "bill-pill",
+  monthlyLabel = "اشتراك شهري",
+  yearlyLabel = "اشتراك سنوي",
+  yearlyBadge = "وفر 20%",
 }: BillingToggleProps) {
   return (
     <div className="relative flex rounded-full border bg-card p-1.5 shadow-card">
       {[
-        { v: false, l: "اشتراك شهري" },
-        { v: true, l: "اشتراك سنوي" },
+        { v: false, l: monthlyLabel },
+        { v: true, l: yearlyLabel },
       ].map((o) => (
         <button
           key={o.l}
@@ -37,14 +43,14 @@ export function BillingToggle({
             />
           )}
           <span className="relative">{o.l}</span>
-          {o.v && (
+          {o.v && yearlyBadge && (
             <span
               className={cn(
                 "relative rounded-full px-2 py-0.5 text-[10px]",
                 annual ? "bg-card text-primary" : "bg-teal-soft text-teal",
               )}
             >
-              وفر 20%
+              {yearlyBadge}
             </span>
           )}
         </button>

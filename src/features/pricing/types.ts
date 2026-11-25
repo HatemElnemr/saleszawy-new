@@ -12,5 +12,8 @@ export interface PricingPlan {
   cta: string;
   href: string;
   featured?: boolean;
+  badge?: string | null;
+  currency?: string;
   note?: string;
+  features?: string[];
 }

@@ -18,7 +18,11 @@ export function BlogPreviewSection() {
 
   const limit = blogBlock?.limit;
 
-  const { data: postsResponse, isLoading: postsLoading } = useQuery({
+  const {
+    data: postsResponse,
+    isLoading: postsLoading,
+    isError: postsFailed,
+  } = useQuery({
     queryKey: queryKeys.posts.list({ limit }),
     queryFn: ({ signal }) => getPosts({ limit }, { signal }),
     enabled: !blockLoading,
@@ -57,6 +61,10 @@ export function BlogPreviewSection() {
       <Reveal className="mx-auto mt-14 max-w-6xl space-y-6">
         {postsLoading ? (
           <div className="h-80 animate-pulse rounded-[2rem] border bg-card/70" />
+        ) : postsFailed ? (
+          <div className="rounded-[2rem] border border-dashed bg-card/60 p-10 text-center text-sm text-muted-foreground">
+            تعذر تحميل المقالات حالياً.
+          </div>
         ) : featuredPost ? (
           <>
             <Link href={`/blog/${featuredPost.slug}`} className="block">

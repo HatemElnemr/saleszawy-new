@@ -18,7 +18,11 @@ export function FaqSection() {
   const { data: faqBlock, isLoading: blockLoading } =
     usePageBlock<FaqBlockData>("home", "faq");
 
-  const { data: faqsData, isLoading: faqsLoading } = useQuery({
+  const {
+    data: faqsData,
+    isLoading: faqsLoading,
+    isError: faqsFailed,
+  } = useQuery({
     queryKey: queryKeys.faqs.list(faqBlock?.group),
     queryFn: ({ signal }) =>
       getFaqs({
@@ -57,6 +61,10 @@ export function FaqSection() {
                 className="h-18 animate-pulse rounded-2xl border bg-card/70"
               />
             ))}
+          </div>
+        ) : faqsFailed ? (
+          <div className="rounded-2xl border border-dashed bg-card/60 p-8 text-center text-sm text-muted-foreground">
+            تعذر تحميل الأسئلة الشائعة حالياً.
           </div>
         ) : faqs.length > 0 ? (
           <Accordion

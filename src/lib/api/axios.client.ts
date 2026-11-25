@@ -6,6 +6,83 @@ import type {
 } from "@/types/api";
 
 const DEFAULT_BASE_URL = "https://api.saleszawy.com/api/v1";
+const MAX_CONCURRENT_GETS = 4;
+
+let activeGetRequests = 0;
+const pendingGetRequests: Array<() => void> = [];
+
+function drainPendingGetRequests(): void {
+  while (activeGetRequests < MAX_CONCURRENT_GETS && pendingGetRequests.length) {
+    pendingGetRequests.shift()?.();
+  }
+}
+
+function runLimitedGet<T>(
+  request: () => Promise<T>,
+  signal?: AbortSignal
+): Promise<T> {
+  if (typeof window === "undefined") {
+    return request();
+  }
+
+  if (signal?.aborted) {
+    return Promise.reject(new axios.CanceledError("Request canceled"));
+  }
+
+  return new Promise<T>((resolve, reject) => {
+    let started = false;
+
+    const start = () => {
+      if (signal?.aborted) {
+        signal.removeEventListener("abort", cancelQueuedRequest);
+        reject(new axios.CanceledError("Request canceled"));
+        return;
+      }
+
+      started = true;
+      signal?.removeEventListener("abort", cancelQueuedRequest);
+      activeGetRequests += 1;
+
+      const releaseSlot = () => {
+        activeGetRequests -= 1;
+        drainPendingGetRequests();
+      };
+
+      void Promise.resolve()
+        .then(request)
+        .then(
+          (response) => {
+            resolve(response);
+            releaseSlot();
+          },
+          (error: unknown) => {
+            reject(error);
+            releaseSlot();
+          }
+        );
+    };
+
+    const cancelQueuedRequest = () => {
+      if (started) {
+        return;
+      }
+
+      const queuedIndex = pendingGetRequests.indexOf(start);
+      if (queuedIndex !== -1) {
+        pendingGetRequests.splice(queuedIndex, 1);
+      }
+      reject(new axios.CanceledError("Request canceled"));
+    };
+
+    signal?.addEventListener("abort", cancelQueuedRequest, { once: true });
+
+    if (activeGetRequests < MAX_CONCURRENT_GETS) {
+      start();
+    } else {
+      pendingGetRequests.push(start);
+    }
+  });
+}
 
 export class ApiClientError extends Error {
   readonly status: number;
@@ -143,12 +220,16 @@ export async function getApi<T>(
   options: AxiosRequestOptions = {}
 ): Promise<T> {
   try {
-    const response = await axiosInstance.get<unknown>(endpoint, {
-      params: options.params,
-      signal: options.signal,
-      timeout: options.timeoutMs,
-      headers: options.headers,
-    });
+    const response = await runLimitedGet(
+      () =>
+        axiosInstance.get<unknown>(endpoint, {
+          params: options.params,
+          signal: options.signal,
+          timeout: options.timeoutMs,
+          headers: options.headers,
+        }),
+      options.signal
+    );
 
     return unwrapData<T>(response.data);
   } catch (error) {

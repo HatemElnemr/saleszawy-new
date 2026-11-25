@@ -31,7 +31,11 @@ export function Steps() {
 
   if (isLoading && !stepsBlock) {
     return (
-      <section id="how-it-works" className="px-4 py-24 sm:px-6 lg:px-8">
+      <section
+        ref={ref}
+        id="how-it-works"
+        className="px-4 py-24 sm:px-6 lg:px-8"
+      >
         <div className="mx-auto flex max-w-3xl flex-col items-center gap-4">
           <div className="h-7 w-40 animate-pulse rounded-full bg-muted" />
           <div className="h-12 w-80 animate-pulse rounded-2xl bg-muted" />
@@ -49,20 +53,30 @@ export function Steps() {
   }
 
   if (!stepsBlock) {
-    return null;
+    return (
+      <section
+        ref={ref}
+        id="how-it-works"
+        className="px-4 py-24 sm:px-6 lg:px-8"
+      />
+    );
   }
 
   const { title, highlight } = splitTitleHighlight(stepsBlock.title, 2);
   const steps = stepsBlock.steps ?? [];
 
   return (
-    <section id="how-it-works" className="px-4 py-24 sm:px-6 lg:px-8">
+    <section
+      ref={ref}
+      id="how-it-works"
+      className="px-4 py-24 sm:px-6 lg:px-8"
+    >
       <SectionHeading
         eyebrow={stepsBlock.eyebrow}
         title={title}
         highlight={highlight}
       />
-      <div ref={ref} className="relative mx-auto mt-20 max-w-7xl">
+      <div className="relative mx-auto mt-20 max-w-7xl">
         <div className="absolute inset-x-[12%] top-10 hidden h-0.5 rounded-full bg-border lg:block">
           <motion.div
             style={{ width }}

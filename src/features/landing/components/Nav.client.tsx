@@ -20,6 +20,8 @@ import { Logo } from "@/components/shared/Logo";
 import { NAV_LINKS } from "@/config/site";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useLayoutConfig } from "../hooks/useLayoutConfig";
+import { normalizeNavItems } from "../utils/nav";
 
 export function Nav() {
   const { scrollY, scrollYProgress } = useScroll();
@@ -31,7 +33,10 @@ export function Nav() {
     setScrolled(v > 24);
   });
 
-  const pathname = usePathname()
+  const pathname = usePathname();
+
+  const { data: layout } = useLayoutConfig();
+  const navLinks = normalizeNavItems(layout?.header.links, NAV_LINKS);
 
   return (
     <>
@@ -56,8 +61,8 @@ export function Nav() {
           </div>
 
           <ul className="hidden items-center gap-1 xl:flex">
-            {NAV_LINKS.map((l) => (
-              <li key={l.href}>
+            {navLinks.map((l) => (
+              <li key={l.label}>
                 <Link
                   href={l.href}
                   className={`relative whitespace-nowrap rounded-full px-3 py-2 text-sm font-semibold transition-colors hover:bg-primary-tint hover:text-primary ${pathname === l.href ? "bg-primary/15 text-primary" : "text-muted-foreground"}`}
@@ -85,7 +90,7 @@ export function Nav() {
               size="pill"
               className="max-[380px]:w-11 max-[380px]:px-0"
             >
-              <Link href='/register'>
+              <Link href="/register">
                 <LuRocket />
                 <span className="max-[380px]:sr-only">ابدأ مجاناً</span>
               </Link>

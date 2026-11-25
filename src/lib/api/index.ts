@@ -1,9 +1,11 @@
-export * from "./client";
+export * from "./axios.client";
+export * from "./query-keys";
 export * from "./plans";
 export * from "./posts";
 export * from "./faqs";
 export * from "./leads";
 export * from "./soli";
+export * from "./layout";
 
 import { getPlans } from "./plans";
 import { getPosts, getPostBySlug } from "./posts";

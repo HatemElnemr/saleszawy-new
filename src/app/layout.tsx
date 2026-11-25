@@ -1,7 +1,8 @@
-import { Metadata } from "next";
+import type { Metadata } from "next";
 import { Cairo, Outfit } from "next/font/google";
 import { MotionConfig } from "framer-motion";
 import { Toaster } from "sonner";
+import { QueryProvider } from "@/components/providers/QueryProvider.client";
 import { PageTransition } from "@/components/motion/PageTransition.client";
 import "./globals.css";
 
@@ -18,9 +19,9 @@ const outfit = Outfit({
 });
 
 export const metadata: Metadata = {
-  title: "سيلزواي Saleszawy - نظام إدارة المبيعات وأتمتة الواتساب",
+  title: "سيلزواي Saleszawy - نظام إدارة المبيعات والعملاء الذكي",
   description:
-    "المنظومة الأقوى لإدارة المبيعات، محادثات الواتساب، والذكاء الاصطناعي.",
+    "منصة متكاملة لإدارة المحادثات والعملاء والصفقات بالذكاء الاصطناعي للشركات والفرق.",
 };
 
 export default function RootLayout({
@@ -37,8 +38,10 @@ export default function RootLayout({
     >
       <body className="bg-background text-foreground font-sans antialiased selection:bg-primary-soft selection:text-primary-deep">
         <MotionConfig reducedMotion="user">
-          <PageTransition>{children}</PageTransition>
-          <Toaster position="top-center" richColors />
+          <QueryProvider>
+            <PageTransition>{children}</PageTransition>
+            <Toaster position="top-center" richColors />
+          </QueryProvider>
         </MotionConfig>
       </body>
     </html>

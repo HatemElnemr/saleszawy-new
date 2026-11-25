@@ -1,9 +1,17 @@
-import { fetchApi } from "./client";
-import type { SubmitLeadPayload, LeadSubmissionResponse } from "@/types/lead";
+import { postApi } from "./axios.client";
+import type { AxiosRequestOptions } from "@/types/api";
+import type {
+  LeadSubmissionResponse,
+  SubmitLeadPayload,
+} from "@/types/lead";
 
-export async function submitLead(data: SubmitLeadPayload): Promise<LeadSubmissionResponse> {
-  return fetchApi<LeadSubmissionResponse>("/leads", {
-    method: "POST",
-    body: JSON.stringify(data),
-  });
+export async function submitLead(
+  payload: SubmitLeadPayload,
+  options: AxiosRequestOptions = {}
+): Promise<LeadSubmissionResponse> {
+  return postApi<LeadSubmissionResponse, SubmitLeadPayload>(
+    "/leads",
+    payload,
+    options
+  );
 }

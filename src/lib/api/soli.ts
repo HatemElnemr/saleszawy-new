@@ -1,9 +1,20 @@
-import { fetchApi } from "./client";
-import type { SoliDemoResponse } from "@/types/soli";
+import { postApi } from "./axios.client";
+import type { AxiosRequestOptions } from "@/types/api";
+import type { SoliDemoRequest, SoliDemoResponse } from "@/types/soli";
 
-export async function testSoliDemo(message: string, business_type = "b2b"): Promise<SoliDemoResponse> {
-  return fetchApi<SoliDemoResponse>("/soli-demo", {
-    method: "POST",
-    body: JSON.stringify({ message, business_type }),
-  });
+export async function testSoliDemo(
+  message: string,
+  businessType = "b2b",
+  options: AxiosRequestOptions = {}
+): Promise<SoliDemoResponse> {
+  const payload: SoliDemoRequest = {
+    message,
+    business_type: businessType,
+  };
+
+  return postApi<SoliDemoResponse, SoliDemoRequest>(
+    "/soli-demo",
+    payload,
+    options
+  );
 }

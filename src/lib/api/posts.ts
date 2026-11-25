@@ -1,19 +1,29 @@
-import { fetchApi } from "./client";
-import type { PaginatedResponse } from "@/types/api";
+import { getApi } from "./axios.client";
+import type { AxiosRequestOptions, PaginatedResponse } from "@/types/api";
 import type { PostApiDto } from "@/types/post";
 
-export async function getPosts(category?: string, page = 1): Promise<PaginatedResponse<PostApiDto>> {
-  return fetchApi<PaginatedResponse<PostApiDto>>("/posts", {
+export interface GetPostsParams {
+  category?: string;
+  page?: number;
+}
+
+export async function getPosts(
+  { category, page = 1 }: GetPostsParams = {},
+  options: AxiosRequestOptions = {}
+): Promise<PaginatedResponse<PostApiDto>> {
+  return getApi<PaginatedResponse<PostApiDto>>("/posts", {
+    ...options,
     params: {
-      ...(category && { category }),
-      page: String(page),
+      ...(category && category !== "all" ? { category } : {}),
+      page,
+      ...options.params,
     },
-    next: { revalidate: 1800 },
   });
 }
 
-export async function getPostBySlug(slug: string): Promise<PostApiDto> {
-  return fetchApi<PostApiDto>(`/posts/${slug}`, {
-    next: { revalidate: 3600 },
-  });
+export async function getPostBySlug(
+  slug: string,
+  options: AxiosRequestOptions = {}
+): Promise<PostApiDto> {
+  return getApi<PostApiDto>(`/posts/${encodeURIComponent(slug)}`, options);
 }

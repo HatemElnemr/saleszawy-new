@@ -1,8 +1,9 @@
-import { fetchApi } from "./client";
+import { getApi } from "./axios.client";
+import type { AxiosRequestOptions } from "@/types/api";
 import type { FaqApiDto } from "@/types/faq";
 
-export async function getFaqs(): Promise<FaqApiDto[]> {
-  return fetchApi<FaqApiDto[]>("/faqs", {
-    next: { revalidate: 86400 },
-  });
+export async function getFaqs(
+  options: AxiosRequestOptions = {}
+): Promise<FaqApiDto[]> {
+  return getApi<FaqApiDto[]>("/faqs", options);
 }

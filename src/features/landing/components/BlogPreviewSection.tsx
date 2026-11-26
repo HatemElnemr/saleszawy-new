@@ -2,39 +2,20 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useQuery } from "@tanstack/react-query";
 import { LuArrowLeft, LuClock } from "react-icons/lu";
 import { Reveal } from "@/components/motion/Reveal.client";
 import { SectionHeading } from "@/components/shared/SectionHeading";
-import { getPosts, queryKeys } from "@/lib/api";
+import { getAllPosts } from "@/features/blog/data/articles";
 import { usePageBlock } from "@/features/landing/hooks/usePageBlock";
 import { splitTitleHighlight } from "@/features/landing/utils/heading";
 import type { BlogBlockData } from "@/types/page-block";
-import type { PostApiDto } from "@/types/post";
 
 export function BlogPreviewSection() {
   const { data: blogBlock, isLoading: blockLoading } =
     usePageBlock<BlogBlockData>("home", "blog");
 
   const limit = blogBlock?.limit;
-
-  const {
-    data: postsResponse,
-    isLoading: postsLoading,
-    isError: postsFailed,
-  } = useQuery({
-    queryKey: queryKeys.posts.list({ limit }),
-    queryFn: ({ signal }) => getPosts({ limit }, { signal }),
-    enabled: !blockLoading,
-    staleTime: 1000 * 60 * 10,
-    retry: false,
-  });
-
-  const posts: PostApiDto[] = Array.isArray(postsResponse)
-    ? postsResponse
-    : Array.isArray(postsResponse?.data)
-      ? postsResponse.data
-      : [];
+  const posts = getAllPosts();
 
   const visiblePosts =
     typeof limit === "number" && limit > 0 ? posts.slice(0, limit) : posts;
@@ -59,20 +40,14 @@ export function BlogPreviewSection() {
       ) : null}
 
       <Reveal className="mx-auto mt-14 max-w-6xl space-y-6">
-        {postsLoading ? (
-          <div className="h-80 animate-pulse rounded-[2rem] border bg-card/70" />
-        ) : postsFailed ? (
-          <div className="rounded-[2rem] border border-dashed bg-card/60 p-10 text-center text-sm text-muted-foreground">
-            تعذر تحميل المقالات حالياً.
-          </div>
-        ) : featuredPost ? (
+        {featuredPost ? (
           <>
             <Link href={`/blog/${featuredPost.slug}`} className="block">
               <article className="group grid overflow-hidden rounded-[2rem] border bg-card shadow-card transition-shadow hover:shadow-float md:grid-cols-2">
                 <div className="relative overflow-hidden bg-muted">
-                  {featuredPost.image_url && (
+                  {featuredPost.image && (
                     <Image
-                      src={featuredPost.image_url}
+                      src={featuredPost.image}
                       alt={featuredPost.title}
                       width={1280}
                       height={800}
@@ -88,9 +63,9 @@ export function BlogPreviewSection() {
                         {featuredPost.category}
                       </span>
                     )}
-                    {featuredPost.read_time && (
+                    {featuredPost.readTime && (
                       <span className="flex items-center gap-1 text-muted-foreground">
-                        <LuClock className="size-3.5" /> {featuredPost.read_time}
+                        <LuClock className="size-3.5" /> {featuredPost.readTime}
                       </span>
                     )}
                   </div>
@@ -112,7 +87,7 @@ export function BlogPreviewSection() {
               <div className="grid gap-6 md:grid-cols-2">
                 {secondaryPosts.map((post) => (
                   <Link
-                    key={post.id ?? post.slug}
+                    key={post.slug}
                     href={`/blog/${post.slug}`}
                     className="group flex flex-col justify-between rounded-3xl border bg-card p-6 shadow-card transition-shadow hover:shadow-float"
                   >
@@ -123,9 +98,9 @@ export function BlogPreviewSection() {
                             {post.category}
                           </span>
                         )}
-                        {post.read_time && (
+                        {post.readTime && (
                           <span className="flex items-center gap-1 text-muted-foreground">
-                            <LuClock className="size-3.5" /> {post.read_time}
+                            <LuClock className="size-3.5" /> {post.readTime}
                           </span>
                         )}
                       </div>

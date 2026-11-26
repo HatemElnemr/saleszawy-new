@@ -5,7 +5,7 @@ import type {
   QueryParamValue,
 } from "@/types/api";
 
-const DEFAULT_BASE_URL = "https://api.saleszawy.com/api/v1";
+const DEFAULT_BASE_URL = "https://saleszawy-production.up.railway.app/api/v1";
 const MAX_CONCURRENT_GETS = 4;
 
 let activeGetRequests = 0;
@@ -102,9 +102,9 @@ function resolveBaseUrl(): string {
   const configured =
     typeof window === "undefined"
       ? process.env.INTERNAL_API_URL ||
-        process.env.NEXT_PUBLIC_API_URL ||
+        process.env.API_URL ||
         DEFAULT_BASE_URL
-      : process.env.NEXT_PUBLIC_API_URL || DEFAULT_BASE_URL;
+      : process.env.API_URL || DEFAULT_BASE_URL;
   return configured.replace(/\/+$/, "");
 }
 

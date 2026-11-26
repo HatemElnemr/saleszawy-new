@@ -122,7 +122,7 @@
 ### 2.5 Dependency Inversion Principle (DIP)
 1. **`src/lib/api.ts` is never imported:** 0 files in `src/` import `lib/api.ts`. Pages use hardcoded data directly.
 2. **`any` types throughout `src/lib/api.ts` (lines 39, 43, 47, 51):** Causes 5 `@typescript-eslint/no-explicit-any` errors. No typed DTO interfaces exist.
-3. **API Client environment binding:** Uses `process.env.NEXT_PUBLIC_API_URL` exclusively, which exposes API base URL details to client bundles when server fetches could use an internal base URL.
+3. **API Client environment binding:** Uses `process.env.API_URL` exclusively, which exposes API base URL details to client bundles when server fetches could use an internal base URL.
 
 ### 2.6 DRY (Don't Repeat Yourself) Violations
 1. **`PLANS` and `COMMON` duplication:**

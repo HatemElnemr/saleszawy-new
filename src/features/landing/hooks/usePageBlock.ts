@@ -1,24 +1,22 @@
 "use client";
 
-import { useQuery, type NonFunctionGuard } from "@tanstack/react-query";
+import { useQuery } from "@tanstack/react-query";
 import { getPageBlock, queryKeys } from "@/lib/api";
 
-interface UsePageBlockOptions<TData> {
-  fallbackData?: NonFunctionGuard<TData>;
+interface UsePageBlockOptions {
   enabled?: boolean;
 }
 
 export function usePageBlock<TData>(
   slug: string,
   blockKey: string,
-  options: UsePageBlockOptions<TData> = {}
+  options: UsePageBlockOptions = {},
 ) {
-  const { fallbackData, enabled = true } = options;
+  const { enabled = true } = options;
 
   return useQuery({
     queryKey: queryKeys.pages.block(slug, blockKey),
     queryFn: ({ signal }) => getPageBlock<TData>(slug, blockKey, { signal }),
-    ...(fallbackData !== undefined ? { placeholderData: fallbackData } : {}),
     staleTime: 1000 * 60 * 10,
     enabled: Boolean(slug && blockKey) && enabled,
   });

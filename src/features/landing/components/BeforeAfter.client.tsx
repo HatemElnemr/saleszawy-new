@@ -8,23 +8,8 @@ import { SectionHeading } from "@/components/shared/SectionHeading";
 import { ease } from "@/components/motion/Reveal.client";
 import { usePageBlock } from "@/features/landing/hooks/usePageBlock";
 import { splitTitleHighlight } from "@/features/landing/utils/heading";
+import { BEFORE_POINTS, CHAOS_MESSAGES, UNIFIED_INBOX_ROWS } from "@/features/landing/data/mock";
 import type { ProblemSolutionBlockData } from "@/types/page-block";
-
-const BEFORE_POINTS = [
-  "رسائل العملاء موزعة على هواتف شخصية وحسابات متفرقة.",
-  "العميل يضطر لإعادة شرح استفساره لكل موظف مبيعات جديد.",
-  "فرص بيعية وتوصيات عملاء تُنسى تماماً داخل الدردشات.",
-  "غياب كامل للرقابة: لا أحد يعرف من رد ومتى وكيف أغلقت الصفقة.",
-];
-
-const CHAOS = [
-  { t: "هل وصلكم طلبي؟", x: "8%", y: "10%", r: -8 },
-  { t: "مين المسؤول عن حسابي؟", x: "52%", y: "4%", r: 6 },
-  { t: "رسالة بدون رد · 3 أيام", x: "30%", y: "34%", r: -3 },
-  { t: "أعيد شرح طلبي للمرة الثالثة 😤", x: "4%", y: "58%", r: 5 },
-  { t: "العرض ضاع في الشات", x: "56%", y: "52%", r: -7 },
-  { t: "مكالمة فائتة", x: "34%", y: "78%", r: 4 },
-];
 
 export function BeforeAfter() {
   const [after, setAfter] = useState(true);
@@ -118,7 +103,7 @@ export function BeforeAfter() {
                 className="absolute inset-0"
                 exit={{ opacity: 0 }}
               >
-                {CHAOS.map((c, i) => (
+                {CHAOS_MESSAGES.map((c, i) => (
                   <motion.div
                     key={c.t}
                     initial={{ opacity: 0, scale: 0.6, rotate: 0 }}
@@ -155,24 +140,7 @@ export function BeforeAfter() {
                     كل القنوات · مكان واحد
                   </span>
                 </div>
-                {[
-                  {
-                    n: "سارة أحمد",
-                    s: "مسندة إلى: أحمد · متابعة اليوم 4م",
-                    c: "bg-success",
-                  },
-                  {
-                    n: "متجر الريان",
-                    s: "صفقة 12,000 ر.س · مرحلة العرض",
-                    c: "bg-primary",
-                  },
-                  {
-                    n: "خالد منصور",
-                    s: "حجز موعد الخميس 6:00 م ✓",
-                    c: "bg-teal",
-                  },
-                  { n: "ليلى عمر", s: "تذكرة #1042 · تم الحل", c: "bg-amber" },
-                ].map((r, i) => (
+                {UNIFIED_INBOX_ROWS.map((r, i) => (
                   <motion.div
                     key={r.n}
                     initial={{ opacity: 0, x: -40 }}

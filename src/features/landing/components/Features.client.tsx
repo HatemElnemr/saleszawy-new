@@ -26,6 +26,13 @@ import { SpotlightCard } from "@/components/motion/SpotlightCard.client";
 import { usePageBlock } from "@/features/landing/hooks/usePageBlock";
 import { splitTitleHighlight } from "@/features/landing/utils/heading";
 import type { ShowcaseBlockData } from "@/types/page-block";
+import {
+  FEATURE_AI_SOURCES,
+  FEATURE_BOOKING_SLOTS,
+  FEATURE_INBOX_ROWS,
+  FEATURE_INTEGRATIONS,
+  FEATURE_PIPELINE_STAGES,
+} from "@/features/landing/data/mock";
 
 function Feature({
   visual,
@@ -84,16 +91,7 @@ const inView = {
 };
 
 function InboxVisual() {
-  const rows = [
-    {
-      n: "سارة أحمد",
-      m: "مرحبًا، أبحث عن خدمة لتنظيم تواصل فريقنا مع العملاء.",
-      t: "09:41",
-      tag: "جديدة",
-    },
-    { n: "متجر الريان", m: "هل الطلب جاهز للتوصيل؟", t: "09:20" },
-    { n: "خالد منصور", m: "أريد حجز موعد يوم الخميس", t: "08:55" },
-  ];
+  const rows = FEATURE_INBOX_ROWS;
   return (
     <div className="mx-auto flex h-full max-w-xl flex-col gap-2 rounded-2xl border bg-card p-3 shadow-card">
       <div className="flex items-center justify-between px-1 pb-1">
@@ -143,6 +141,11 @@ function InboxVisual() {
 }
 
 function AiVisual() {
+  const sourceIcons = {
+    knowledge: LuBookOpen,
+    sheets: LuFileSpreadsheet,
+    booking: LuCalendarCheck,
+  };
   return (
     <div className="flex h-full flex-col justify-center gap-2.5">
       <motion.div
@@ -164,18 +167,17 @@ function AiVisual() {
         transition={{ delay: 0.35 }}
         className="flex flex-wrap gap-1.5"
       >
-        {[
-          { i: LuBookOpen, t: "قاعدة المعرفة" },
-          { i: LuFileSpreadsheet, t: "Google Sheets" },
-          { i: LuCalendarCheck, t: "الحجوزات" },
-        ].map((s) => (
+        {FEATURE_AI_SOURCES.map((source) => {
+          const Icon = sourceIcons[source.icon as keyof typeof sourceIcons];
+          return (
           <span
-            key={s.t}
+            key={source.label}
             className="flex items-center gap-1 rounded-lg border bg-card px-2 py-1 text-xs font-bold text-muted-foreground md:text-[10px]"
           >
-            <s.i className="size-3" /> {s.t}
+            <Icon className="size-3" /> {source.label}
           </span>
-        ))}
+          );
+        })}
       </motion.div>
       <motion.div
         {...inView}
@@ -195,7 +197,7 @@ function BookingVisual() {
         <LuCalendarCheck className="size-4 text-primary" /> الخميس
       </p>
       <div className="grid grid-cols-4 gap-1.5">
-        {["4:00 م", "5:00 م", "6:00 م", "7:00 م"].map((t) => (
+        {FEATURE_BOOKING_SLOTS.map((t) => (
           <span
             key={t}
             className={cn(
@@ -221,7 +223,7 @@ function BookingVisual() {
 }
 
 function PipelineVisual() {
-  const stages = ["عميل جديد", "عرض سعر", "صفقة ناجحة"];
+  const stages = FEATURE_PIPELINE_STAGES;
   return (
     <div className="grid h-full grid-cols-3 gap-2">
       {stages.map((s, i) => (
@@ -289,14 +291,7 @@ function TicketVisual() {
 }
 
 function IntegrationsVisual() {
-  const items = [
-    "تاجر لينك",
-    "سراج",
-    "كريستال",
-    "يسر باي",
-    "Google Sheets",
-    "API",
-  ];
+  const items = FEATURE_INTEGRATIONS;
   return (
     <div className="relative flex h-full items-center justify-center">
       <svg

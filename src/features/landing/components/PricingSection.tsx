@@ -1,11 +1,8 @@
 "use client";
 
-import { useMemo } from "react";
-import { useQuery } from "@tanstack/react-query";
 import { SectionHeading } from "@/components/shared/SectionHeading";
 import { PricingGrid } from "@/features/pricing/components/PricingGrid.client";
-import { mapPlanDtoToPricingPlan } from "@/features/pricing/utils/mapPlan";
-import { getPlans, queryKeys } from "@/lib/api";
+import { usePricingPlans } from "@/features/pricing/hooks/usePricingPlans";
 import { usePageBlock } from "@/features/landing/hooks/usePageBlock";
 import { splitTitleHighlight } from "@/features/landing/utils/heading";
 import type { PricingBlockData } from "@/types/page-block";
@@ -14,19 +11,7 @@ export function Pricing() {
   const { data: pricingBlock, isLoading: blockLoading } =
     usePageBlock<PricingBlockData>("home", "pricing");
 
-  const { data: planDtos, isLoading: plansLoading } = useQuery({
-    queryKey: queryKeys.plans.byCurrency("EGP"),
-    queryFn: ({ signal }) => getPlans("EGP", { signal }),
-    staleTime: 1000 * 60 * 10,
-  });
-
-  const plans = useMemo(
-    () =>
-      Array.isArray(planDtos)
-        ? planDtos.map((dto, index) => mapPlanDtoToPricingPlan(dto, index))
-        : [],
-    [planDtos],
-  );
+  const { plans, isLoading: plansLoading, isError: plansError, refetch } = usePricingPlans("EGP");
 
   const { title, highlight } = splitTitleHighlight(pricingBlock?.title, 2);
 
@@ -57,6 +42,13 @@ export function Pricing() {
               className="h-[32rem] animate-pulse rounded-[2rem] border bg-card/70"
             />
           ))}
+        </div>
+      ) : plansError ? (
+        <div role="alert" className="mx-auto mt-14 max-w-2xl rounded-3xl border border-destructive/20 bg-card p-10 text-center text-sm text-muted-foreground">
+          <p>تعذر تحميل الباقات حالياً. يرجى المحاولة مرة أخرى.</p>
+          <button type="button" onClick={() => void refetch()} className="mt-4 font-bold text-primary hover:underline">
+            إعادة المحاولة
+          </button>
         </div>
       ) : plans.length > 0 ? (
         <PricingGrid

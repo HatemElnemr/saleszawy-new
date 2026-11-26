@@ -3,19 +3,11 @@
 import { AnimatePresence, motion } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
 import { 
-  LuBot, 
-  LuCheck, 
-  LuCrosshair, 
-  LuFileText, 
-  LuMessageCircle, 
-  LuShieldCheck, 
   LuSparkles, 
-  LuTrophy, 
-  LuUsers 
 } from "react-icons/lu";
-import type { IconType } from "react-icons"; // Equivalent for type LucideIcon
 import { cn } from "@/lib/utils";
 import { ease } from "@/components/motion/Reveal.client";
+import { SOLI_CHIPS, SOLI_SATS } from "@/features/landing/data/mock";
 
 /** Soli AI orbit: six capability satellites stream data packets into the AI core. Laid out on a 960×440 stage and scaled to fit. */
 
@@ -23,23 +15,9 @@ const W = 960;
 const H = 440;
 const CORE = { x: 480, y: 220 };
 
-type Sat = { id: string; icon: IconType; x: number; y: number; label: string; action: string };
-
-const SATS: Sat[] = [
-  { id: "wa", icon: LuMessageCircle, x: 178, y: 188, label: "واتساب", action: "يرد على محادثة واتساب جديدة" },
-  { id: "doc", icon: LuFileText, x: 228, y: 48, label: "العروض", action: "يولّد عرض سعر تفاعلي" },
-  { id: "win", icon: LuTrophy, x: 668, y: 48, label: "العمولات", action: "يحتسب عمولة الصفقة تلقائياً" },
-  { id: "hunt", icon: LuCrosshair, x: 718, y: 188, label: "صائد B2B", action: "يكتشف شركات مستهدفة جديدة" },
-  { id: "team", icon: LuUsers, x: 668, y: 328, label: "الفريق", action: "يُسند العميل للمندوب الأنسب" },
-  { id: "sec", icon: LuShieldCheck, x: 228, y: 328, label: "الأمان", action: "يتحقق من صلاحيات الوصول" },
-];
-
-const CHIPS: { x: number; y: number; r: number; w: number; icon: IconType; title: string; sub: string; tone: "teal" | "primary"; delay: number }[] = [
-  { x: -40, y: 6, r: -4, w: 206, icon: LuUsers, title: "عميل جديد مُسند", sub: "إلى أحمد · فرع الرياض", tone: "primary", delay: 0.2 },
-  { x: 717, y: 10, r: 3, w: 211, icon: LuFileText, title: "عرض سعر جاهز", sub: "تم توليده من المحادثة", tone: "primary", delay: 0.35 },
-  { x: -34, y: 330, r: 4, w: 186, icon: LuCheck, title: "تم إغلاق الصفقة", sub: "منذ ثوانٍ", tone: "teal", delay: 0.5 },
-  { x: 748, y: 361, r: -3, w: 205, icon: LuBot, title: "Soli رد تلقائياً", sub: "خلال 1.2 ثانية", tone: "teal", delay: 0.65 },
-];
+type Sat = (typeof SOLI_SATS)[number];
+const SATS = SOLI_SATS;
+const CHIPS = SOLI_CHIPS;
 
 const center = (s: Sat) => ({ cx: s.x + 32, cy: s.y + 32 });
 

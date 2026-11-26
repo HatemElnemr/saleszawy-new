@@ -17,12 +17,14 @@ import {
   LuUsers, 
   LuWallet 
 } from "react-icons/lu";
+import { DASHBOARD_BARS, DASHBOARD_CHATS, DASHBOARD_DEALS, DASHBOARD_TABS } from "@/features/landing/data/mock";
 
-const TABS = [
-  { id: "crm", label: "لوحة التحكم والـ CRM", icon: LuLayoutDashboard },
-  { id: "chat", label: "مركز الواتساب وسولي AI", icon: LuMessageCircle },
-  { id: "deal", label: "غرف الصفقات", icon: LuFileText  },
-] as const;
+const TAB_ICONS = {
+  dashboard: LuLayoutDashboard,
+  chat: LuMessageCircle,
+  deal: LuFileText,
+};
+const TABS = DASHBOARD_TABS.map((tab) => ({ ...tab, icon: TAB_ICONS[tab.icon] }));
 type TabId = (typeof TABS)[number]["id"];
 
 export function DashboardMockup() {
@@ -115,7 +117,7 @@ function Kpi({ icon: Icon, label, value, unit, note, tone }: { icon: typeof LuTr
   );
 }
 
-const BARS = [38, 52, 44, 68, 58, 80, 72, 94, 86, 100, 90, 112];
+const BARS = DASHBOARD_BARS;
 
 function CrmView() {
   return (
@@ -134,10 +136,7 @@ function CrmView() {
               <span className="size-1.5 animate-pulse rounded-full bg-teal" /> مزامنة حية مع الواتساب
             </span>
           </div>
-          {[
-            { n: "م. عبدالله القحطاني", c: "شركة الأفق للتقنية | واتساب متصل", v: "45,000", s: "عقد مرسل (Deal Room)", p: 92, o: "أحمد السعيد" },
-            { n: "د. سارة المنصور", c: "مجموعة المنصور الطبية | صيد B2B", v: "72,000", s: "مفاوضات متقدمة", p: 85, o: "خالد الشمري" },
-          ].map((d, i) => (
+          {DASHBOARD_DEALS.map((d, i) => (
             <div key={d.n} className={cn("flex items-center gap-3 py-3", i === 0 && "border-b")}>
               <div className="grid size-9 shrink-0 place-items-center rounded-full bg-gradient-brand text-xs font-bold text-primary-foreground">{d.n.split(" ")[1]?.[0]}</div>
               <div className="min-w-0 flex-1">
@@ -195,12 +194,12 @@ function ChatView() {
           <h4 className="text-sm font-extrabold">المحادثات النشطة</h4>
           <span className="text-xs font-bold text-success md:text-[10px]">● 3 متصلين الآن</span>
         </div>
-        {["عبدالله القحطاني", "متجر الريان", "سارة أحمد"].map((n, i) => (
+        {DASHBOARD_CHATS.map(({ n, m }, i) => (
           <div key={n} className={cn("flex items-center gap-2.5 rounded-xl p-2.5", i === 0 && "bg-primary-tint")}>
             <div className="grid size-9 place-items-center rounded-full bg-primary-soft text-xs font-bold text-primary">{n[0]}</div>
             <div className="min-w-0 flex-1">
               <p className="text-xs font-bold text-heading">{n}</p>
-              <p className="truncate text-xs text-muted-foreground md:text-[11px]">{i === 0 ? "هل العرض يشمل الربط مع نظام المحاسبة؟" : "شكرًا، تم الاستلام"}</p>
+              <p className="truncate text-xs text-muted-foreground md:text-[11px]">{m}</p>
             </div>
             {i === 0 && <span className="text-xs font-bold text-teal md:text-[10px]">الآن</span>}
           </div>

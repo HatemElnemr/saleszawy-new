@@ -2,21 +2,8 @@
 
 import { LuArrowUp, LuCpu, LuLock, LuShieldCheck } from "react-icons/lu";
 import { Logo } from "@/components/shared/Logo";
-import { LOGIN_URL, REGISTER_URL } from "@/config/site";
 import { useLayoutConfig } from "@/features/landing/hooks/useLayoutConfig";
-
-const DEFAULT_PLATFORM_LINKS = [
-  ["/#about", "عن سيلزواي"],
-  ["/#features", "المميزات والحلول"],
-  ["/#pbx", "ربط السنترال"],
-  ["/#pricing", "باقات الأسعار"],
-] as const;
-
-const DEFAULT_ACCOUNT_LINKS = [
-  [LOGIN_URL, "تسجيل دخول المشتركين"],
-  [REGISTER_URL, "تسجيل شركة جديدة"],
-  ["/#faq", "الأسئلة الشائعة"],
-] as const;
+import { DEFAULT_ACCOUNT_LINKS, DEFAULT_PLATFORM_LINKS } from "@/features/landing/data/mock";
 
 export function LandingFooter() {
   const { data: layout } = useLayoutConfig();

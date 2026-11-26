@@ -1,16 +1,16 @@
 # Pricing Feature
 
-The pricing page is a Server Component that composes canonical static plan data with the interactive pricing grid.
+The marketing pricing route and landing pricing section load plan data from `/plans?currency=EGP`.
 
 ## Overview
 
-- **Data**: `data/plans.ts` owns the plan list and shared feature list; `types.ts` defines the plan shape.
-- **Components**: `PricingGrid.client.tsx` handles billing selection and animated plan prices; `BillingToggle.client.tsx` renders the toggle.
-- **Route**: `src/app/(marketing)/pricing/page.tsx` provides metadata and renders the grid with the shared plans.
+- **Data**: `hooks/usePricingPlans.ts` fetches plans and maps API DTOs into the pricing UI model. `data/plans.ts` keeps shared feature labels for plans that do not provide their own.
+- **Components**: `PricingGrid.client.tsx` handles billing selection and animated plan prices; `PricingPageContent.client.tsx` renders the full marketing pricing page.
+- **Route**: `src/app/(marketing)/pricing/page.tsx` provides metadata and composes the pricing feature.
 
 ## Extending Plans
 
-Add a plan to `data/plans.ts` using the `PricingPlan` type. If plans move to an API, use the typed server API modules under `src/lib/api/`.
+Manage plans through the API. `getPlans` calls `/plans` and passes the selected currency as a query parameter; the feature hook currently requests EGP.
 
 ## Verification
 

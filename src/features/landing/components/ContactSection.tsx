@@ -12,13 +12,8 @@ import { Reveal } from "@/components/motion/Reveal.client";
 import { AboutForm } from "@/features/about/components/AboutForm.client";
 import { usePageBlock } from "@/features/landing/hooks/usePageBlock";
 import { splitTitleHighlight } from "@/features/landing/utils/heading";
+import { CONSULTATION_PERKS } from "@/features/landing/data/mock";
 import type { ContactBlockData } from "@/types/page-block";
-
-const CONSULTATION_PERKS = [
-  "عرض توضيحي مخصص لطبيعة نشاطك وفروعك",
-  "ترشيح الباقة الأنسب لحجم فريق المبيعات",
-  "إجابة فورية حول الربط والعمولات والذكاء الاصطناعي",
-];
 
 export function ContactSection() {
   const { data: contactBlock, isLoading } = usePageBlock<ContactBlockData>(

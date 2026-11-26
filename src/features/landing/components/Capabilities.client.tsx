@@ -29,38 +29,32 @@ import { SectionHeading } from "@/components/shared/SectionHeading";
 import { usePageBlock } from "@/features/landing/hooks/usePageBlock";
 import { splitTitleHighlight } from "@/features/landing/utils/heading";
 import type { BlockCta, FeaturesExplorerBlockData } from "@/types/page-block";
+import { CATS, CAT_LABEL, LANDING_CAPABILITIES } from "@/features/landing/data/capabilities";
+import type { CapabilityCategory, CapabilityIconKey } from "@/features/landing/data/capabilities";
+import type { LandingCapability } from "@/features/landing/data/capabilities";
 
-
-type Cat = "sales" | "comms" | "ai" | "ops";
-type Capability = { id: string; cat: Cat; icon: IconType; title: string; tagline: string; desc: string; points: string[]; flow: string[] };
-
-const CATS: { id: Cat | "all"; label: string }[] = [
-  { id: "all", label: "الكل" },
-  { id: "sales", label: "المبيعات" },
-  { id: "comms", label: "التواصل" },
-  { id: "ai", label: "الذكاء الاصطناعي" },
-  { id: "ops", label: "الإدارة والأمان" },
-];
-const CAT_LABEL: Record<Cat, string> = { sales: "المبيعات", comms: "التواصل", ai: "الذكاء الاصطناعي", ops: "الإدارة والأمان" };
-
-const CAPS: Capability[] = [
-  { id: "leads", cat: "sales", icon: LuUserPlus, title: "إدارة وتوزيع العملاء المحتملين", tagline: "كل عميل جديد يصل للمندوب المناسب فوراً", desc: "استقبل العملاء من كل القنوات ووزّعهم آلياً ولحظياً على الفرق والفروع، حتى لا يضيع أي عميل أو يتأخر الرد عليه.", points: ["توزيع آلي ولحظي حسب الفرع أو الفريق", "مسؤول وموعد متابعة لكل عميل", "وسوم وملاحظات داخلية على ملف العميل", "سجل كامل لكل تواصل مع العميل"], flow: ["عميل جديد", "توزيع آلي", "متابعة المندوب"] },
-  { id: "pipeline", cat: "sales", icon: LuSquareKanban, title: "مسار الفرص والصفقات", tagline: "تابع كل فرصة من أول رسالة حتى الإغلاق", desc: "انقل الفرص بين مراحل البيع بوضوح بدل أن تبقى داخل الرسائل، واعرف قيمة كل فرصة ومن المسؤول عنها.", points: ["مراحل بيع واضحة لكل فرصة", "قيمة متوقعة ومسؤول لكل صفقة", "سجل الانتقالات بين المراحل", "مواعيد متابعة لا تُنسى"], flow: ["فرصة", "تفاوض", "إغلاق"] },
-  { id: "deals", cat: "sales", icon: LuHandshake, title: "غرف الصفقات والتوقيع الإلكتروني", tagline: "مساحة واحدة تجمعك بالعميل حتى التوقيع", desc: "اجمع العرض والمستندات والنقاش في غرفة خاصة لكل صفقة، ودع العميل يوقّع إلكترونياً دون مغادرة المنصة.", points: ["غرفة مستقلة لكل صفقة", "مشاركة العروض والمستندات", "توقيع إلكتروني مدمج", "إغلاق الصفقة بضغطة زر"], flow: ["مشاركة العرض", "مراجعة العميل", "توقيع"] },
-  { id: "commissions", cat: "sales", icon: LuTrophy, title: "العمولات والحوافز", tagline: "احتساب تلقائي بدل الجداول اليدوية", desc: "تُحتسب عمولة كل مندوب تلقائياً عند إغلاق الصفقة، فيعرف فريقك إنجازه لحظة بلحظة.", points: ["احتساب تلقائي لعمولة كل صفقة", "قواعد حوافز حسب الفريق أو الفرع", "لوحة إنجاز لكل مندوب", "وداعاً للجداول اليدوية"], flow: ["صفقة مغلقة", "احتساب العمولة", "لوحة الإنجاز"] },
-  { id: "hunter", cat: "sales", icon: LuCrosshair, title: "صائد الشركات B2B", tagline: "اكتشف شركات مستهدفة وأضفها لمسارك", desc: "ابحث عن الشركات التي تناسب نشاطك، وحوّلها مباشرة إلى عملاء محتملين داخل مسار المبيعات.", points: ["البحث عن شركات مستهدفة", "إضافتها مباشرة لمسار المبيعات", "تواصل عبر الواتساب من نفس الشاشة", "متابعة كل شركة حتى التحويل"], flow: ["بحث", "إضافة للمسار", "تواصل"] },
-  { id: "inbox", cat: "comms", icon: LuInbox, title: "صندوق وارد موحد للواتساب والقنوات", tagline: "كل الأرقام والقنوات في شاشة واحدة", desc: "اجمع رسائل الحسابات المرتبطة بالعميل في محادثة واحدة مرتبة زمنياً، ليواصل فريقك من حيث توقف.", points: ["كل أرقام الواتساب والقنوات في مكان واحد", "محادثة واحدة مرتبة زمنياً لكل عميل", "تعيين للمستخدمين والأقسام", "ردود سريعة وملاحظات داخلية"], flow: ["رسالة واردة", "تعيين الموظف", "رد سريع"] },
-  { id: "pbx", cat: "comms", icon: LuPhoneCall, title: "ربط السنترال والمكالمات", tagline: "Yeastar و SIP داخل ملف العميل", desc: "اربط السنترال واستقبل المكالمات وأجرِها ضمن سياق العميل، مع خيارات التوجيه والتحويل المتاحة.", points: ["ربط Yeastar وخطوط SIP", "مكالمات واتساب وماسنجر على القنوات المفعلة", "تحويل إلى موظف أو قسم", "تسجيل المكالمات عند التفعيل"], flow: ["مكالمة واردة", "توجيه", "تسجيل في الملف"] },
-  { id: "booking", cat: "comms", icon: LuCalendarCheck, title: "المواعيد والحجوزات", tagline: "حجز مرتبط بالمحادثة مباشرة", desc: "نظّم الخدمات والموارد وأوقات العمل، وساعد العميل على حجز الموعد المناسب من داخل المحادثة.", points: ["التحقق من الأوقات المتاحة قبل الحجز", "تعديل الموعد أو إلغاؤه وفق الصلاحيات", "تنظيم الخدمات والموارد", "ربط كل موعد بملف العميل"], flow: ["طلب موعد", "اختيار الوقت", "تأكيد"] },
-  { id: "tickets", cat: "comms", icon: LuTicket, title: "طلبات الدعم والتذاكر", tagline: "احتياجات العملاء لا تضيع", desc: "حوّل احتياج العميل إلى تذكرة أو مهمة يمكن لفريقك متابعة حالتها حتى الحل.", points: ["حالات وأولويات وتعيين", "مواعيد خدمة واضحة", "تعليقات ومرفقات", "مهام مرتبطة أو مستقلة"], flow: ["طلب دعم", "تذكرة", "حل"] },
-  { id: "soli", cat: "ai", icon: LuBot, title: "المساعد الذكي Soli AI", tagline: "يرد ويلخّص ويعمل على مدار الساعة", desc: "Soli يستخدم قاعدة معرفتك ومصادرك المتصلة للرد على العملاء وتلخيص المحادثات، وفق إعداد شركتك.", points: ["ردود تلقائية على مدار الساعة", "يستند إلى قاعدة معرفتك", "تلخيص المحادثات الطويلة", "مدعوم بـ DeepSeek و Groq و OpenAI"], flow: ["سؤال العميل", "Soli يفهم", "رد فوري"] },
-  { id: "proposals", cat: "ai", icon: LuFileText, title: "العروض التفاعلية الذكية", tagline: "عرض سعر احترافي في ثوانٍ", desc: "دع Soli يولّد عرض سعر تفاعلياً من تفاصيل المحادثة، وشاركه مع العميل عبر الواتساب.", points: ["توليد العرض من المحادثة", "تصميم تفاعلي يفتح من الجوال", "مشاركته عبر الواتساب", "تحويله لصفقة بضغطة زر"], flow: ["محادثة", "توليد العرض", "إرسال للعميل"] },
-  { id: "security", cat: "ops", icon: LuShieldCheck, title: "عزل وأمان البيانات", tagline: "معمارية Multi-Tenant معزولة ومشفرة", desc: "بيانات كل شركة مشفرة ومعزولة تماماً، ولا يمكن لأي شركة أخرى الوصول إليها.", points: ["عزل كامل لكل شركة", "تشفير البيانات", "صلاحيات حسب الدور والفرع", "لا وصول لأي شركة أخرى"], flow: ["بيانات شركتك", "تشفير", "عزل تام"] },
-  { id: "reports", cat: "ops", icon: LuChartColumn , title: "الفروع والتقارير اللحظية", tagline: "صورة كاملة لأداء كل فرع وفريق", desc: "أدر فروعك من مكان واحد وتابع الأداء ورضا العملاء بتقارير لحظية.", points: ["إدارة الفروع من منصة واحدة", "تقارير أداء لحظية", "استطلاعات رضا العملاء", "تقييم أداء الموظفين"], flow: ["نشاط الفريق", "تحليل", "تقرير لحظي"] },
-  { id: "integrations", cat: "ops", icon: LuWebhook, title: "التكاملات وتطبيقات الجوال", tagline: "بيانات تجارتك بجوار المحادثة", desc: "اربط تاجر لينك والأنظمة المحاسبية المدعومة، وتابع العمل من تطبيقات iOS و Android.", points: ["تاجر لينك والأنظمة المحاسبية المدعومة", "Webhooks وواجهات API", "ربط Google Sheets", "تطبيقات iOS و Android"], flow: ["نظامك الحالي", "ربط", "بيانات في المحادثة"] },
-];
+type Cat = CapabilityCategory;
 
 const pad = (n: number) => String(n).padStart(2, "0");
+
+const CAPABILITY_ICONS: Record<CapabilityIconKey, IconType> = {
+  leads: LuUserPlus,
+  pipeline: LuSquareKanban,
+  deals: LuHandshake,
+  commissions: LuTrophy,
+  hunter: LuCrosshair,
+  inbox: LuInbox,
+  pbx: LuPhoneCall,
+  booking: LuCalendarCheck,
+  tickets: LuTicket,
+  soli: LuBot,
+  proposals: LuFileText,
+  security: LuShieldCheck,
+  reports: LuChartColumn,
+  integrations: LuWebhook,
+};
+
+const CAPS = LANDING_CAPABILITIES;
 
 export function Capabilities() {
   const [cat, setCat] = useState<Cat | "all">("all");
@@ -145,7 +139,7 @@ export function Capabilities() {
             <Accordion type="single" collapsible value={active?.id ?? ""} onValueChange={(v) => v && setOpen(v)} className="flex flex-col gap-3">
               <AnimatePresence initial={false} mode="popLayout">
                 {list.map((c) => {
-                  const Icon = c.icon;
+                  const Icon = CAPABILITY_ICONS[c.iconKey];
                   const n = CAPS.indexOf(c) + 1;
                   return (
                     <motion.div key={c.id} layout initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, scale: 0.97 }} transition={{ duration: 0.4, ease }}>
@@ -205,8 +199,8 @@ export function Capabilities() {
   );
 }
 
-function Preview({ cap, index, cta }: { cap: Capability; index: number; cta?: BlockCta }) {
-  const Icon = cap.icon;
+function Preview({ cap, index, cta }: { cap: LandingCapability; index: number; cta?: BlockCta }) {
+  const Icon = CAPABILITY_ICONS[cap.iconKey];
   return (
     <motion.div
       initial={{ opacity: 0, y: 20, filter: "blur(8px)" }}

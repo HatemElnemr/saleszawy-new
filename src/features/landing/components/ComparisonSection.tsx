@@ -19,12 +19,12 @@ export function Comparison() {
 
   if (isLoading && !comparisonBlock) {
     return (
-      <section id="comparison" className="px-4 py-24 sm:px-6 lg:px-8">
+      <section id="comparison" className="px-4 py-16 sm:px-6 lg:px-8">
         <div className="mx-auto flex max-w-3xl flex-col items-center gap-4">
           <div className="h-7 w-36 animate-pulse rounded-full bg-muted" />
           <div className="h-12 w-80 animate-pulse rounded-2xl bg-muted" />
         </div>
-        <div className="mx-auto mt-14 h-96 max-w-5xl animate-pulse rounded-[2.5rem] border bg-card" />
+        <div className="mx-auto mt-10 h-96 max-w-5xl animate-pulse rounded-[2.5rem] border bg-card" />
       </section>
     );
   }
@@ -37,13 +37,13 @@ export function Comparison() {
   const rows = comparisonBlock.rows ?? [];
 
   return (
-    <section id="comparison" className="px-4 py-24 sm:px-6 lg:px-8">
+    <section id="comparison" className="px-4 py-16 sm:px-6 lg:px-8">
       <SectionHeading
         eyebrow={comparisonBlock.eyebrow}
         title={title}
         highlight={highlight}
       />
-      <Reveal className="mx-auto mt-14 max-w-5xl overflow-hidden rounded-[2.5rem] border bg-card shadow-float">
+      <Reveal className="mx-auto mt-10 max-w-5xl overflow-hidden rounded-[2.5rem] border bg-card shadow-float">
         <div className="grid grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)_minmax(0,1fr)] items-center border-b bg-background/60 text-xs font-extrabold sm:text-sm">
           <div className="p-3 text-muted-foreground sm:p-5">
             {comparisonBlock.feature_label}

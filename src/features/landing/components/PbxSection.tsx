@@ -30,7 +30,7 @@ export function Pbx() {
 
   if (isLoading && !pbxBlock) {
     return (
-      <section id="pbx" className="px-4 py-12 sm:px-6 lg:px-8">
+      <section id="pbx" className="px-4 py-10 sm:px-6 lg:px-8">
         <div className="mx-auto h-96 max-w-7xl animate-pulse rounded-[2.5rem] border bg-card" />
       </section>
     );
@@ -44,7 +44,7 @@ export function Pbx() {
   const points = pbxBlock.points ?? [];
 
   return (
-    <section id="pbx" className="px-4 py-12 sm:px-6 lg:px-8">
+    <section id="pbx" className="px-4 py-10 sm:px-6 lg:px-8">
       <div className="relative mx-auto max-w-7xl overflow-hidden rounded-[2.5rem] border bg-card shadow-float">
         <div className="absolute inset-0 bg-grid opacity-70" />
         <div className="absolute -left-40 -top-40 size-[30rem] rounded-full bg-teal-soft blur-3xl" />

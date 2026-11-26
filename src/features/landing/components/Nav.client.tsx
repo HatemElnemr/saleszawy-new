@@ -34,22 +34,22 @@ export function Nav() {
   const { data: layout } = useLayoutConfig();
 
   const navLinks = normalizeNavItems(layout?.header.links, NAV_LINKS);
-  const actions = layout?.header.actions ?? [];
+  // const actions = layout?.header.actions ?? [];
 
-  const loginAction =
-    actions.find((item) => item.variant === "ghost" && item.url) ??
-    actions[0];
-  const registerAction =
-    actions.find((item) => item.variant === "primary" && item.url) ??
-    actions[1];
+  // const loginAction =
+  //   actions.find((item) => item.variant === "ghost" && item.url) ??
+  //   actions[0];
+  // const registerAction =
+  //   actions.find((item) => item.variant === "primary" && item.url) ??
+  //   actions[1];
 
-  const loginHref = loginAction?.url || LOGIN_URL;
-  const loginLabel = loginAction?.label || "تسجيل الدخول";
-  const loginNewTab = Boolean(loginAction?.new_tab);
+  // const loginHref = loginAction?.url || LOGIN_URL;
+  // const loginLabel = loginAction?.label || "تسجيل الدخول";
+  // const loginNewTab = Boolean(loginAction?.new_tab);
 
-  const registerHref = registerAction?.url || REGISTER_URL;
-  const registerLabel = registerAction?.label || "ابدأ مجاناً";
-  const registerNewTab = Boolean(registerAction?.new_tab);
+  // const registerHref = registerAction?.url || REGISTER_URL;
+  // const registerLabel = registerAction?.label || "ابدأ مجاناً";
+  // const registerNewTab = Boolean(registerAction?.new_tab);
 
   return (
     <>
@@ -94,7 +94,7 @@ export function Nav() {
           </ul>
 
           <div className="flex shrink-0 items-center gap-2">
-            <Button
+            {/* <Button
               asChild
               variant="glass"
               size="pill"
@@ -123,7 +123,7 @@ export function Nav() {
                 <LuRocket />
                 <span className="max-[380px]:sr-only">{registerLabel}</span>
               </Link>
-            </Button>
+            </Button> */}
 
             <Sheet open={open} onOpenChange={setOpen}>
               <SheetTrigger asChild>
@@ -158,7 +158,7 @@ export function Nav() {
                     </li>
                   ))}
                 </ul>
-                <div className="mt-8 flex flex-col gap-3">
+                {/* <div className="mt-8 flex flex-col gap-3">
                   <Button asChild variant="hero" size="xl">
                     <Link
                       href={registerHref}
@@ -177,7 +177,7 @@ export function Nav() {
                       {loginLabel}
                     </Link>
                   </Button>
-                </div>
+                </div> */}
               </SheetContent>
             </Sheet>
           </div>

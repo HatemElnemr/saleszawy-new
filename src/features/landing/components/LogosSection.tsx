@@ -1,18 +1,97 @@
 "use client";
 
+import Image from "next/image";
 import { Reveal } from "@/components/motion/Reveal.client";
 import { LANDING_LOGOS } from "@/features/landing/data/logos";
 import { usePageBlock } from "@/features/landing/hooks/usePageBlock";
 import type { PartnersBlockData } from "@/types/page-block";
+import { axiosInstance } from "@/lib/api/axios.client";
+import * as Tooltip from "@radix-ui/react-tooltip";
+import { LuBuilding2 } from "react-icons/lu";
+import type { IconType } from "react-icons";
 
-export function Logos() {
-  const { data: partnersBlock, isLoading } =
-    usePageBlock<PartnersBlockData>("home", "partners");
+type LogoItem = {
+  id: number | string;
+  name: string;
+  logo: string | null;
+  icon: IconType;
+};
 
-  const row = [...LANDING_LOGOS, ...LANDING_LOGOS];
+function LogoPill({
+  logo,
+  isAccessible,
+}: {
+  logo: LogoItem;
+  isAccessible: boolean;
+}) {
+  const Icon = logo.icon;
+  const logoSrc = logo.logo
+    ? new URL(logo.logo, axiosInstance.defaults.baseURL).toString()
+    : null;
 
   return (
-    <section className="relative border-y bg-card/60 py-14 backdrop-blur">
+    <Tooltip.Root>
+      <Tooltip.Trigger asChild>
+        <div
+          role="img"
+          tabIndex={isAccessible ? 0 : -1}
+          aria-label={logo.name}
+          aria-hidden={!isAccessible}
+          className="flex shrink-0 cursor-help items-center gap-3 rounded-2xl border bg-card px-6 py-4 text-muted-foreground shadow-card transition-colors hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+        >
+          {logoSrc ? (
+            <Image
+              src={logoSrc}
+              alt=""
+              width={32}
+              height={32}
+              unoptimized
+              className="size-8 shrink-0 object-contain"
+            />
+          ) : (
+            <Icon className="size-6 shrink-0" strokeWidth={1.8} />
+          )}
+          <span className="whitespace-nowrap text-base font-extrabold tracking-wide text-heading">
+            {logo.name}
+          </span>
+        </div>
+      </Tooltip.Trigger>
+      <Tooltip.Portal>
+        <Tooltip.Content
+          side="top"
+          sideOffset={8}
+          className="z-50 rounded-lg border bg-popover px-3 py-1.5 text-sm font-bold text-popover-foreground shadow-md"
+        >
+          {logo.name}
+          <Tooltip.Arrow className="fill-popover" />
+        </Tooltip.Content>
+      </Tooltip.Portal>
+    </Tooltip.Root>
+  );
+}
+
+export function Logos() {
+  const { data: partnersBlock, isLoading } = usePageBlock<PartnersBlockData>(
+    "home",
+    "partners",
+  );
+
+  const logoItems: LogoItem[] = partnersBlock?.items?.length
+    ? partnersBlock.items.map((item, index) => ({
+        ...item,
+        icon:
+          LANDING_LOGOS[index % LANDING_LOGOS.length]?.icon ?? LuBuilding2,
+      }))
+    : LANDING_LOGOS.map((logo, index) => ({
+        id: `fallback-${index}`,
+        name: logo.name,
+        logo: null,
+        icon: logo.icon,
+      }));
+  const repeatedLogos = [...logoItems, ...logoItems];
+
+  return (
+    <section className="relative border-y bg-card/60 py-10 backdrop-blur">
       <Reveal className="mx-auto max-w-3xl px-4 text-center">
         {isLoading && !partnersBlock ? (
           <div className="mx-auto flex max-w-xl flex-col items-center gap-3">
@@ -34,19 +113,37 @@ export function Logos() {
           </>
         ) : null}
       </Reveal>
-      <div className="mask-fade-x relative mt-10 overflow-hidden">
-        <div className="flex w-max animate-marquee gap-4 hover:[animation-play-state:paused]">
-          {[...row, ...row].map((l, idx) => (
-            <div
-              key={`${l.name}-${idx}`}
-              className="flex shrink-0 items-center gap-3 rounded-2xl border bg-card px-6 py-4 text-muted-foreground shadow-card transition-colors hover:text-primary"
-            >
-              <l.icon className="size-6" strokeWidth={1.8} />
-              <span className="text-base font-extrabold">{l.name}</span>
+
+      <Tooltip.Provider>
+        <div
+          dir="ltr"
+          className="mask-fade-x relative mt-8 overflow-hidden select-none"
+        >
+          <div className="flex w-max animate-marquee hover:[animation-play-state:paused]">
+            <div className="flex shrink-0 items-center gap-4 pe-4">
+              {repeatedLogos.map((logo, idx) => (
+                <LogoPill
+                  key={`track-a-${logo.id}-${idx}`}
+                  logo={logo}
+                  isAccessible={idx < logoItems.length}
+                />
+              ))}
             </div>
-          ))}
+            <div
+              aria-hidden="true"
+              className="flex shrink-0 items-center gap-4 pe-4"
+            >
+              {repeatedLogos.map((logo, idx) => (
+                <LogoPill
+                  key={`track-b-${logo.id}-${idx}`}
+                  logo={logo}
+                  isAccessible={false}
+                />
+              ))}
+            </div>
+          </div>
         </div>
-      </div>
+      </Tooltip.Provider>
     </section>
   );
 }

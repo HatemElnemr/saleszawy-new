@@ -10,17 +10,17 @@ export const metadata: Metadata = {
 
 export default function SolutionsPage() {
   return (
-    <div className="min-h-screen bg-background pt-24 pb-16">
-      <div className="mx-auto mb-16 max-w-7xl px-4 text-center sm:px-6 lg:px-8">
-        <div className="mb-4 inline-flex items-center gap-2 rounded-full bg-primary-soft px-4 py-2 text-sm font-bold text-primary">
+    <div className="min-h-screen bg-background pt-20 pb-12">
+      <div className="mx-auto mb-10 max-w-7xl px-4 text-center sm:px-6 lg:px-8">
+        <div className="mb-3 inline-flex items-center gap-2 rounded-full bg-primary-soft px-4 py-1.5 text-sm font-bold text-primary">
           <HiBolt className="h-4 w-4" />
           <span>إمكانيات منظومة سيلزواي</span>
         </div>
-        <h1 className="mb-6 text-4xl font-extrabold tracking-tight text-heading sm:text-5xl">
+        <h1 className="mb-4 text-4xl font-extrabold tracking-tight text-heading sm:text-5xl">
           كل ما تحتاجه لمضاعفة مبيعاتك في{" "}
           <span className="text-gradient-brand">منصة واحدة</span>
         </h1>
-        <p className="mx-auto max-w-2xl text-lg text-muted-foreground">
+        <p className="mx-auto max-w-2xl text-lg leading-relaxed text-muted-foreground">
           ودّع تشتت التطبيقات المنفصلة. امنح فريق مبيعاتك الأدوات الفائقة لإدارة العملاء، الرد الآلي،
           وتحويل المحادثات إلى أرباح حقيقية.
         </p>

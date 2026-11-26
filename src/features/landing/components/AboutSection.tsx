@@ -17,7 +17,7 @@ export function AboutSection() {
 
   if (isLoading && !aboutBlock) {
     return (
-      <section id="about" className="px-4 py-24 sm:px-6 lg:px-8">
+      <section id="about" className="px-4 py-16 sm:px-6 lg:px-8">
         <div className="mx-auto grid max-w-7xl items-center gap-12 lg:grid-cols-2">
           <div className="space-y-4">
             <div className="h-7 w-40 animate-pulse rounded-full bg-muted" />
@@ -45,7 +45,7 @@ export function AboutSection() {
   const highlights = aboutBlock.highlights ?? [];
 
   return (
-    <section id="about" className="px-4 py-24 sm:px-6 lg:px-8">
+    <section id="about" className="px-4 py-16 sm:px-6 lg:px-8">
       <div className="mx-auto grid max-w-7xl items-center gap-12 lg:grid-cols-2">
         <Reveal>
           <Eyebrow>{aboutBlock.eyebrow}</Eyebrow>

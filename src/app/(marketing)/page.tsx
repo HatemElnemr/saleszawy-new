@@ -55,7 +55,7 @@ export default function Page() {
         <AboutSection />
         <Pricing />
         <ContactSection />
-        <FinalCta />
+        {/* <FinalCta /> */}
       </main>
     </div>
   );

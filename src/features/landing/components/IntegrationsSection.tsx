@@ -15,7 +15,7 @@ export function Integrations() {
   const { title, highlight } = splitTitleHighlight(integrationsBlock?.title, 2);
 
   return (
-    <section id="products" className="px-4 py-24 sm:px-6 lg:px-8">
+    <section id="products" className="px-4 py-16 sm:px-6 lg:px-8">
       {isLoading && !integrationsBlock ? (
         <div className="mx-auto flex max-w-3xl flex-col items-center gap-4">
           <div className="h-7 w-40 animate-pulse rounded-full bg-muted" />
@@ -30,7 +30,7 @@ export function Integrations() {
         />
       ) : null}
 
-      <div className="mx-auto mt-14 flex max-w-7xl snap-x snap-mandatory gap-5 overflow-x-auto overscroll-x-contain scroll-smooth pb-6 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden [&>*]:w-[78vw] [&>*]:max-w-sm [&>*]:shrink-0 [&>*]:snap-start sm:grid sm:grid-cols-1 sm:snap-none sm:overflow-visible sm:pb-0 sm:[&>*]:w-auto sm:[&>*]:max-w-none sm:[&>*]:shrink md:grid-cols-3">
+      <div className="mx-auto mt-10 flex max-w-7xl snap-x snap-mandatory gap-5 overflow-x-auto overscroll-x-contain scroll-smooth pb-6 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden [&>*]:w-[78vw] [&>*]:max-w-sm [&>*]:shrink-0 [&>*]:snap-start sm:grid sm:grid-cols-1 sm:snap-none sm:overflow-visible sm:pb-0 sm:[&>*]:w-auto sm:[&>*]:max-w-none sm:[&>*]:shrink md:grid-cols-3">
         {LANDING_INTEGRATIONS.map((integration, index) => (
           <Reveal key={integration.title} delay={index * 0.1}>
             <SpotlightCard className="group h-full p-8">

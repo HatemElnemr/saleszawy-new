@@ -1,13 +1,13 @@
 "use client";
 
 import {
-  LuArrowUpLeft,
-  LuCircleCheck,
+  LuArrowLeft,
+  LuCheck,
   LuMessageCircle,
+  LuRocket,
   LuShieldCheck,
   LuSparkles,
 } from "react-icons/lu";
-import { Eyebrow } from "@/components/shared/Eyebrow";
 import { Reveal } from "@/components/motion/Reveal.client";
 import { AboutForm } from "@/features/about/components/AboutForm.client";
 import { usePageBlock } from "@/features/landing/hooks/usePageBlock";
@@ -23,8 +23,8 @@ export function ContactSection() {
 
   if (isLoading && !contactBlock) {
     return (
-      <section id="contact" className="px-4 py-20 sm:px-6 lg:px-8">
-        <div className="mx-auto h-112 max-w-6xl animate-pulse rounded-[2.5rem] border bg-card" />
+      <section dir="rtl" id="contact" className="px-4 py-12 sm:px-6 lg:px-8">
+        <div className="mx-auto h-88 max-w-6xl animate-pulse rounded-[2.5rem] bg-gradient-brand opacity-75" />
       </section>
     );
   }
@@ -36,95 +36,83 @@ export function ContactSection() {
   const { title, highlight } = splitTitleHighlight(contactBlock.title, 3);
 
   return (
-    <section id="contact" className="px-4 py-20 sm:px-6 lg:px-8">
-      <Reveal className="relative mx-auto max-w-6xl overflow-hidden rounded-[2.5rem] border border-border bg-card shadow-float">
-        {/* Top subtle edge sheen */}
-        <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-primary/35 to-transparent" />
+    <section dir="rtl" id="contact" className="px-4 py-12 sm:px-6 lg:px-8">
+      <Reveal className="grain relative mx-auto max-w-6xl overflow-hidden rounded-[2.5rem] border border-primary-foreground/20 bg-gradient-brand p-7 shadow-glow-primary shadow-[inset_0_1px_1px_rgba(255,255,255,0.28)] sm:p-12 lg:p-16">
+        <div className="pointer-events-none absolute inset-0 bg-grid opacity-25 [mask-image:radial-gradient(ellipse_at_center,black_40%,transparent_80%)]" />
+        <div className="pointer-events-none absolute -top-28 right-1/4 size-80 rounded-full bg-primary-foreground/15 blur-3xl" />
+        <div className="pointer-events-none absolute -bottom-32 left-10 size-80 rounded-full bg-black/25 blur-3xl" />
 
-        {/* Ambient light-mode glows using repo tokens */}
-        <div className="pointer-events-none absolute -right-28 -top-28 size-80 rounded-full bg-primary-soft/80 blur-3xl" />
-        <div className="pointer-events-none absolute -bottom-28 -left-28 size-80 rounded-full bg-teal-soft/85 blur-3xl" />
-        <div className="pointer-events-none absolute inset-0 bg-lines opacity-45 [mask-image:radial-gradient(ellipse_at_top,black_35%,transparent_85%)]" />
+        <div className="relative z-10 grid items-center gap-10 lg:grid-cols-12 lg:gap-8">
+          <div className="text-center lg:col-span-7 lg:text-right">
+            <span className="inline-flex items-center gap-2 rounded-full border border-primary-foreground/25 bg-primary-foreground/10 px-4 py-1.5 text-xs font-bold text-primary-foreground shadow-sm backdrop-blur-md">
+              <span className="relative flex size-2">
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-300 opacity-75" />
+                <span className="relative inline-flex size-2 rounded-full bg-emerald-400" />
+              </span>
+              <LuSparkles className="size-3.5" />
+              {contactBlock.eyebrow}
+            </span>
 
-        <div className="relative z-10 grid gap-8 p-6 sm:p-10 lg:grid-cols-12 lg:items-stretch lg:gap-10 lg:p-12">
-          {/* Consultation & WhatsApp guidance card */}
-          <div className="flex flex-col justify-between rounded-3xl border border-border/90 bg-background/90 p-6 shadow-card backdrop-blur-md sm:p-8 lg:col-span-5">
-            <div>
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <Eyebrow tone="teal">{contactBlock.eyebrow}</Eyebrow>
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-teal/25 bg-teal-soft px-3 py-1 text-xs font-bold text-teal">
-                  <span className="relative flex size-2">
-                    <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-teal opacity-75" />
-                    <span className="relative inline-flex size-2 rounded-full bg-teal" />
+            <h2 className="mt-5 text-3xl leading-[1.2] font-black tracking-tight text-primary-foreground sm:text-4xl lg:text-5xl">
+              {title}{" "}
+              {highlight && (
+                <span className="relative inline-block">
+                  <span className="relative z-10 underline decoration-primary-foreground/40 decoration-wavy decoration-2 underline-offset-8">
+                    {highlight}
                   </span>
-                  <LuSparkles className="size-3.5" />
-                  رد سريع خلال دقائق
                 </span>
-              </div>
+              )}
+            </h2>
 
-              <h2 className="mt-5 text-2xl font-black leading-[1.28] tracking-tight text-heading sm:text-3xl">
-                {title}{" "}
-                {highlight && (
-                  <span className="text-gradient-brand">{highlight}</span>
-                )}
-              </h2>
+            <ul className="mx-auto mt-6 flex max-w-xl flex-col gap-3 text-start text-sm font-semibold text-primary-foreground/90 lg:mx-0">
+              {CONSULTATION_PERKS.map((perk) => (
+                <li key={perk} className="flex items-start gap-2.5">
+                  <LuCheck className="mt-1 size-4 shrink-0 text-emerald-300" />
+                  <span>{perk}</span>
+                </li>
+              ))}
+            </ul>
 
-              <ul className="mt-5 space-y-2.5 border-t border-border/70 pt-5">
-                {CONSULTATION_PERKS.map((perk) => (
-                  <li
-                    key={perk}
-                    className="flex items-start gap-2.5 text-xs font-semibold leading-6 text-heading/90 sm:text-sm"
-                  >
-                    <LuCircleCheck className="mt-1 size-4 shrink-0 text-teal" />
-                    <span>{perk}</span>
-                  </li>
-                ))}
-              </ul>
-
-              {/* WhatsApp instant action card */}
+            <div className="mt-8 flex flex-col items-center justify-center gap-3.5 sm:flex-row lg:justify-start">
               <a
                 href={contactBlock.whatsapp_url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group mt-6 flex w-full items-center gap-3.5 rounded-2xl border border-border bg-card p-4 shadow-card transition-all duration-300 hover:-translate-y-0.5 hover:border-teal/45 hover:shadow-float"
+                className="group inline-flex h-13 w-full items-center justify-center gap-2 rounded-full bg-primary-foreground px-7 text-base font-extrabold text-primary shadow-xl transition-all duration-300 hover:-translate-y-0.5 hover:shadow-2xl sm:w-auto"
               >
-                <span className="grid size-12 shrink-0 place-items-center rounded-xl bg-success text-primary-foreground shadow-sm transition-transform duration-300 group-hover:scale-105">
-                  <LuMessageCircle className="size-6" />
-                </span>
-
-                <span className="min-w-0 flex-1">
-                  <span className="block text-xs font-bold text-muted-foreground">
-                    {contactBlock.whatsapp_label}
-                  </span>
-                  <span
-                    className="mt-0.5 block truncate font-en text-base font-black text-heading sm:text-lg"
-                    dir="ltr"
-                  >
-                    {contactBlock.whatsapp_number}
-                  </span>
-                </span>
-
-                <span className="grid size-9 shrink-0 place-items-center rounded-full border border-border/80 bg-background text-muted-foreground transition-all duration-300 group-hover:border-teal/40 group-hover:bg-teal-soft group-hover:text-teal">
-                  <LuArrowUpLeft className="size-4 transition-transform duration-300 group-hover:-translate-x-0.5 group-hover:-translate-y-0.5" />
-                </span>
+                <LuRocket className="size-5 transition-transform duration-300 group-hover:rotate-12" />
+                <span>{contactBlock.whatsapp_label}</span>
+                <LuArrowLeft className="size-4 transition-transform duration-300 group-hover:-translate-x-1" />
               </a>
+
+              <span className="inline-flex h-13 w-full items-center justify-center gap-2 rounded-full border border-primary-foreground/30 bg-primary-foreground/10 px-6 text-base font-bold text-primary-foreground backdrop-blur-sm sm:w-auto">
+                <LuMessageCircle className="size-5" />
+                <span className="font-en" dir="ltr">
+                  {contactBlock.whatsapp_number}
+                </span>
+              </span>
             </div>
 
-            <p className="mt-6 flex items-center gap-2 border-t border-border pt-4 text-xs font-semibold text-muted-foreground">
-              <LuShieldCheck className="size-4 shrink-0 text-teal" />
+            <p className="mx-auto mt-6 flex max-w-xl items-center justify-center gap-2 text-xs font-medium text-primary-foreground/80 lg:mx-0 lg:justify-start">
+              <LuShieldCheck className="size-4 shrink-0 text-emerald-300" />
               {contactBlock.privacy_note}
             </p>
           </div>
 
-          {/* Lead form card */}
-          <div className="relative flex flex-col justify-center overflow-hidden rounded-3xl border border-border/90 bg-background/70 p-2 shadow-card backdrop-blur-sm sm:p-3 lg:col-span-7">
-            <div className="pointer-events-none absolute inset-x-8 top-0 h-0.5 rounded-full bg-gradient-brand opacity-70" />
-            <AboutForm
-              formTitle={contactBlock.form_title}
-              submitLabel={contactBlock.submit_label}
-              whatsappUrl={contactBlock.whatsapp_url}
-              message="أرغب في معرفة التفاصيل المناسبة لفريقي في منظومة سيلزواي."
-            />
+          <div className="relative mx-auto w-full max-w-md pt-4 lg:col-span-5">
+            <div className="absolute left-4 top-0 z-20 flex -translate-y-1/2 items-center gap-1.5 rounded-full border border-white/30 bg-white/95 px-3.5 py-1 text-xs font-extrabold text-slate-900 shadow-lg">
+              <LuSparkles className="size-3.5 text-amber-500" />
+              نموذج استشارة سريع
+            </div>
+            <div className="relative rounded-3xl border border-primary-foreground/25 bg-primary-foreground/10 p-2 shadow-2xl backdrop-blur-xl">
+              <AboutForm
+                formTitle={contactBlock.form_title}
+                submitLabel={contactBlock.submit_label}
+                whatsappUrl={contactBlock.whatsapp_url}
+                message="أرغب في معرفة التفاصيل المناسبة لفريقي في منظومة سيلزواي."
+                showMessageField
+              />
+            </div>
           </div>
         </div>
       </Reveal>

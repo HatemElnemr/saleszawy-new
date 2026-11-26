@@ -1,27 +1,8 @@
-'use client'
+"use client";
 import { AnimatePresence, LayoutGroup, motion } from "framer-motion";
 import { useMemo, useState } from "react";
-import { 
-  LuArrowLeft, 
-  LuChartColumn, 
-  LuBot, 
-  LuCalendarCheck, 
-  LuCheck, 
-  LuCrosshair, 
-  LuFileText, 
-  LuHandshake, 
-  LuInbox, 
-  LuPhoneCall, 
-  LuSearch, 
-  LuShieldCheck, 
-  LuSparkles, 
-  LuSquareKanban, 
-  LuTicket, 
-  LuTrophy, 
-  LuUserPlus, 
-  LuWebhook 
-} from "react-icons/lu";
-import type { IconType } from "react-icons"; // Equivalent for type LucideIcon
+import { LuArrowLeft, LuCheck, LuSearch, LuSparkles } from "react-icons/lu";
+import Link from "next/link";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { cn } from "@/lib/utils";
 import { Reveal, ease } from "@/components/motion/Reveal.client";
@@ -29,37 +10,33 @@ import { SectionHeading } from "@/components/shared/SectionHeading";
 import { usePageBlock } from "@/features/landing/hooks/usePageBlock";
 import { splitTitleHighlight } from "@/features/landing/utils/heading";
 import type { BlockCta, FeaturesExplorerBlockData } from "@/types/page-block";
-import { CATS, CAT_LABEL, LANDING_CAPABILITIES } from "@/features/landing/data/capabilities";
-import type { CapabilityCategory, CapabilityIconKey } from "@/features/landing/data/capabilities";
-import type { LandingCapability } from "@/features/landing/data/capabilities";
-
-type Cat = CapabilityCategory;
+import {
+  FEATURE_ICONS,
+  FEATURE_ICON_FALLBACK,
+} from "@/features/features/data/feature-icons";
+import { useFeatures } from "@/features/features/hooks/useFeatures";
+import type { FeatureDto } from "@/features/features/types";
 
 const pad = (n: number) => String(n).padStart(2, "0");
-
-const CAPABILITY_ICONS: Record<CapabilityIconKey, IconType> = {
-  leads: LuUserPlus,
-  pipeline: LuSquareKanban,
-  deals: LuHandshake,
-  commissions: LuTrophy,
-  hunter: LuCrosshair,
-  inbox: LuInbox,
-  pbx: LuPhoneCall,
-  booking: LuCalendarCheck,
-  tickets: LuTicket,
-  soli: LuBot,
-  proposals: LuFileText,
-  security: LuShieldCheck,
-  reports: LuChartColumn,
-  integrations: LuWebhook,
-};
-
-const CAPS = LANDING_CAPABILITIES;
+const EMPTY_FEATURES: FeatureDto[] = [];
 
 export function Capabilities() {
-  const [cat, setCat] = useState<Cat | "all">("all");
+  const [cat, setCat] = useState("all");
   const [q, setQ] = useState("");
-  const [open, setOpen] = useState<string>(CAPS[0]?.id ?? "");
+  const [open, setOpen] = useState("");
+  const {
+    data: featureCatalog,
+    isLoading: featuresLoading,
+    isError: featuresError,
+    refetch,
+  } = useFeatures("home");
+  const categories = featureCatalog?.categories ?? [];
+  const features = featureCatalog?.features ?? EMPTY_FEATURES;
+  const selectedCategory = categories.some(
+    (category) => category.slug === cat,
+  )
+    ? cat
+    : "all";
 
   const { data: explorerBlock } = usePageBlock<FeaturesExplorerBlockData>(
     "home",
@@ -71,20 +48,37 @@ export function Capabilities() {
 
   const list = useMemo(() => {
     const term = q.trim();
-    return CAPS.filter((c) => (cat === "all" || c.cat === cat) && (!term || [c.title, c.tagline, c.desc, ...c.points].some((t) => t.includes(term))));
-  }, [cat, q]);
+    return features.filter(
+      (feature) =>
+        (selectedCategory === "all" ||
+          feature.category.slug === selectedCategory) &&
+        (!term ||
+          [
+            feature.title,
+            feature.summary ?? "",
+            feature.badge ?? "",
+            feature.description,
+            ...feature.points,
+          ].some((value) => value.includes(term))),
+    );
+  }, [features, q, selectedCategory]);
 
-  const active = list.find((c) => c.id === open) ?? list[0];
-  const activeIndex = active ? CAPS.indexOf(active) + 1 : 0;
+  const active = list.find((feature) => feature.slug === open) ?? list[0];
+  const activeIndex = active
+    ? features.findIndex((feature) => feature.slug === active.slug) + 1
+    : 0;
 
-  const pickCat = (c: Cat | "all") => {
-    setCat(c);
-    const first = CAPS.find((x) => c === "all" || x.cat === c);
-    if (first) setOpen(first.id);
+  const pickCat = (categorySlug: string) => {
+    setCat(categorySlug);
+    const first = features.find(
+      (feature) =>
+        categorySlug === "all" || feature.category.slug === categorySlug,
+    );
+    if (first) setOpen(first.slug);
   };
 
   return (
-    <section id="capabilities" className="relative px-4 py-28 sm:px-6 lg:px-8">
+    <section id="capabilities" className="relative px-4 py-16 sm:px-6 lg:px-8">
       <div aria-hidden className="absolute inset-x-0 top-24 -z-10 mx-auto h-125 max-w-5xl rounded-full bg-gradient-brand-soft opacity-70 blur-3xl" />
       {explorerBlock ? (
         <SectionHeading
@@ -101,106 +95,255 @@ export function Capabilities() {
         </div>
       )}
 
-      <Reveal className="mx-auto mt-12 flex max-w-7xl flex-col items-center justify-between gap-4 md:flex-row">
-        <LayoutGroup id="cap-cats">
-          <div role="tablist" className="flex max-w-full flex-wrap justify-center gap-1.5 rounded-full border bg-card/80 p-1.5 shadow-card backdrop-blur">
-            {CATS.map((c) => {
-              const on = cat === c.id;
-              const count = c.id === "all" ? CAPS.length : CAPS.filter((x) => x.cat === c.id).length;
-              return (
-                <button key={c.id} role="tab" aria-selected={on} onClick={() => pickCat(c.id)} className={cn("relative cursor-pointer rounded-full px-4 py-2 text-sm font-extrabold transition-colors", on ? "text-primary-foreground" : "text-muted-foreground hover:text-heading")}>
-                  {on && <motion.span layoutId="cap-pill" transition={{ type: "spring", stiffness: 380, damping: 32 }} className="absolute inset-0 rounded-full bg-gradient-brand shadow-glow-primary" />}
-                  <span className="relative">{c.label}</span>
-                  <span className={cn("relative ms-1.5 font-en text-xs", on ? "opacity-80" : "opacity-60")}>{count}</span>
-                </button>
-              );
-            })}
-          </div>
-        </LayoutGroup>
-        <label className="relative w-full md:w-72">
-          <LuSearch className="pointer-events-none absolute inset-s-4 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
-          <input
-            value={q}
-            onChange={(e) => setQ(e.target.value)}
-            placeholder="ابحث عن قدرة… مثل: واتساب"
-            aria-label="ابحث في القدرات"
-            className="h-12 w-full rounded-full border bg-card ps-11 pe-4 text-sm font-semibold shadow-card outline-none transition focus:border-primary-soft focus:ring-4 focus:ring-primary-soft/60"
-          />
-        </label>
-      </Reveal>
+      {featuresLoading && !featureCatalog ? (
+        <div className="mx-auto mt-12 max-w-3xl animate-pulse rounded-2xl bg-muted/60 p-8 text-center text-sm text-muted-foreground">
+          جاري تحميل الإمكانيات...
+        </div>
+      ) : null}
 
-      <div className="mx-auto mt-10 grid max-w-7xl items-start gap-8 lg:grid-cols-[1.15fr_1fr]">
-        <div>
-          {list.length === 0 ? (
-            <div className="rounded-3xl border border-dashed bg-card/60 p-12 text-center text-muted-foreground">
-              لا توجد نتائج لـ &quot;<span className="font-bold text-heading">{q}</span>&quot; — جرّب كلمة أخرى.
-            </div>
-          ) : (
-            <Accordion type="single" collapsible value={active?.id ?? ""} onValueChange={(v) => v && setOpen(v)} className="flex flex-col gap-3">
-              <AnimatePresence initial={false} mode="popLayout">
-                {list.map((c) => {
-                  const Icon = CAPABILITY_ICONS[c.iconKey];
-                  const n = CAPS.indexOf(c) + 1;
+      {featuresError && !featureCatalog ? (
+        <div className="mx-auto mt-12 max-w-3xl rounded-2xl border border-dashed p-8 text-center">
+          <p className="text-sm text-muted-foreground">
+            تعذر تحميل الإمكانيات حالياً. يرجى المحاولة مرة أخرى.
+          </p>
+          <button
+            type="button"
+            onClick={() => void refetch()}
+            className="mt-4 rounded-full bg-primary px-5 py-2 text-sm font-bold text-primary-foreground"
+          >
+            إعادة المحاولة
+          </button>
+        </div>
+      ) : null}
+
+      {featureCatalog ? (
+        <>
+          <Reveal className="mx-auto mt-8 flex max-w-7xl flex-col items-center justify-between gap-4 md:flex-row">
+            <LayoutGroup id="cap-cats">
+              <div
+                role="tablist"
+                className="flex max-w-full flex-wrap justify-center gap-1.5 rounded-full border bg-card/80 p-1.5 shadow-card backdrop-blur"
+              >
+                {[
+                  { slug: "all", name: "الكل", count: features.length },
+                  ...categories.map((category) => ({
+                    slug: category.slug,
+                    name: category.name,
+                    count: category.features_count,
+                  })),
+                ].map((category) => {
+                  const on = selectedCategory === category.slug;
                   return (
-                    <motion.div key={c.id} layout initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, scale: 0.97 }} transition={{ duration: 0.4, ease }}>
-                      <AccordionItem value={c.id} className="group overflow-hidden rounded-2xl border bg-card px-4 shadow-card transition-all duration-300 hover:border-primary-soft data-[state=open]:border-primary-soft data-[state=open]:shadow-float sm:px-5">
-                        <AccordionTrigger className="gap-4 py-4 text-start hover:no-underline">
-                          <span className="flex min-w-0 flex-1 items-center gap-4">
-                            <span className="relative grid size-12 shrink-0 place-items-center rounded-2xl bg-primary-tint text-primary transition-all duration-300 group-data-[state=open]:bg-gradient-brand group-data-[state=open]:text-primary-foreground group-data-[state=open]:shadow-glow-primary">
-                              <Icon className="size-5" />
-                            </span>
-                            <span className="flex min-w-0 flex-col gap-1">
-                              <span className="flex flex-wrap items-center gap-2">
-                                <span className="font-en text-xs font-bold text-muted-foreground">{pad(n)}</span>
-                                <span className="text-base font-black text-heading sm:text-lg">{c.title}</span>
-                              </span>
-                              <span className="text-sm font-semibold text-muted-foreground">{c.tagline}</span>
-                            </span>
-                          </span>
-                          <span className="hidden shrink-0 rounded-full bg-teal-tint px-2.5 py-1 text-xs font-bold text-teal sm:inline md:text-[11px]">{CAT_LABEL[c.cat]}</span>
-                        </AccordionTrigger>
-                        <AccordionContent className="pb-5">
-                          <div className="border-t pt-5">
-                            <p className="text-[15px] leading-8 text-muted-foreground">{c.desc}</p>
-                            <ul className="mt-4 grid gap-2.5 sm:grid-cols-2">
-                              {c.points.map((p, i) => (
-                                <motion.li key={p} initial={{ opacity: 0, x: 12 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.08 * i, duration: 0.4, ease }} className="flex items-start gap-2.5 rounded-xl bg-background px-3 py-2.5 text-sm font-bold text-heading">
-                                  <span className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full bg-teal text-teal-foreground"><LuCheck className="size-3" strokeWidth={3} /></span>
-                                  {p}
-                                </motion.li>
-                              ))}
-                            </ul>
-                            <div className="mt-4 flex flex-wrap items-center gap-2 lg:hidden">
-                              {c.flow.map((f, i) => (
-                                <span key={f} className="flex items-center gap-2 text-xs font-bold text-primary">
-                                  <span className="rounded-full bg-primary-tint px-3 py-1.5">{f}</span>
-                                  {i < c.flow.length - 1 && <LuArrowLeft className="size-3.5 text-muted-foreground" />}
-                                </span>
-                              ))}
-                            </div>
-                          </div>
-                        </AccordionContent>
-                      </AccordionItem>
-                    </motion.div>
+                    <button
+                      key={category.slug}
+                      role="tab"
+                      aria-selected={on}
+                      onClick={() => pickCat(category.slug)}
+                      className={cn(
+                        "relative cursor-pointer rounded-full px-4 py-2 text-sm font-extrabold transition-colors",
+                        on
+                          ? "text-primary-foreground"
+                          : "text-muted-foreground hover:text-heading",
+                      )}
+                    >
+                      {on && (
+                        <motion.span
+                          layoutId="cap-pill"
+                          transition={{
+                            type: "spring",
+                            stiffness: 380,
+                            damping: 32,
+                          }}
+                          className="absolute inset-0 rounded-full bg-gradient-brand shadow-glow-primary"
+                        />
+                      )}
+                      <span className="relative">{category.name}</span>
+                      <span
+                        className={cn(
+                          "relative ms-1.5 font-en text-xs",
+                          on ? "opacity-80" : "opacity-60",
+                        )}
+                      >
+                        {category.count}
+                      </span>
+                    </button>
                   );
                 })}
-              </AnimatePresence>
-            </Accordion>
-          )}
-        </div>
+              </div>
+            </LayoutGroup>
+            <label className="relative w-full md:w-72">
+              <LuSearch className="pointer-events-none absolute inset-s-4 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
+              <input
+                value={q}
+                onChange={(event) => setQ(event.target.value)}
+                placeholder="ابحث عن قدرة… مثل: واتساب"
+                aria-label="ابحث في القدرات"
+                className="h-12 w-full rounded-full border bg-card ps-11 pe-4 text-sm font-semibold shadow-card outline-none transition focus:border-primary-soft focus:ring-4 focus:ring-primary-soft/60"
+              />
+            </label>
+          </Reveal>
 
-        <div className="hidden lg:sticky lg:top-28 lg:block">
-          <AnimatePresence mode="wait">
-            {active && <Preview key={active.id} cap={active} index={activeIndex} cta={explorerBlock?.cta} />}
-          </AnimatePresence>
-        </div>
-      </div>
+          <div className="mx-auto mt-8 grid max-w-7xl items-start gap-8 lg:grid-cols-[1.15fr_1fr]">
+            <div>
+              {list.length === 0 ? (
+                <div className="rounded-3xl border border-dashed bg-card/60 p-12 text-center text-muted-foreground">
+                  لا توجد نتائج لـ &quot;
+                  <span className="font-bold text-heading">{q}</span>&quot; —
+                  جرّب كلمة أخرى.
+                </div>
+              ) : (
+                <Accordion
+                  type="single"
+                  collapsible
+                  value={active?.slug ?? ""}
+                  onValueChange={(value) => value && setOpen(value)}
+                  className="flex flex-col gap-3"
+                >
+                  <AnimatePresence initial={false} mode="popLayout">
+                    {list.map((feature) => {
+                      const Icon =
+                        FEATURE_ICONS[feature.icon] ?? FEATURE_ICON_FALLBACK;
+                      const index =
+                        features.findIndex(
+                          (item) => item.slug === feature.slug,
+                        ) + 1;
+                      const tagline = feature.summary ?? feature.badge;
+                      const flow = feature.how_it_works.map(
+                        (step) => step.title,
+                      );
+
+                      return (
+                        <motion.div
+                          key={feature.slug}
+                          layout
+                          initial={{ opacity: 0, y: 16 }}
+                          animate={{ opacity: 1, y: 0 }}
+                          exit={{ opacity: 0, scale: 0.97 }}
+                          transition={{ duration: 0.4, ease }}
+                        >
+                          <AccordionItem
+                            value={feature.slug}
+                            className="group overflow-hidden rounded-2xl border bg-card px-4 shadow-card transition-all duration-300 hover:border-primary-soft data-[state=open]:border-primary-soft data-[state=open]:shadow-float sm:px-5"
+                          >
+                            <AccordionTrigger className="gap-4 py-4 text-start hover:no-underline">
+                              <span className="flex min-w-0 flex-1 items-center gap-4">
+                                <span className="relative grid size-12 shrink-0 place-items-center rounded-2xl bg-primary-tint text-primary transition-all duration-300 group-data-[state=open]:bg-gradient-brand group-data-[state=open]:text-primary-foreground group-data-[state=open]:shadow-glow-primary">
+                                  <Icon className="size-5" />
+                                </span>
+                                <span className="flex min-w-0 flex-col gap-1">
+                                  <span className="flex flex-wrap items-center gap-2">
+                                    <span className="font-en text-xs font-bold text-muted-foreground">
+                                      {pad(index)}
+                                    </span>
+                                    <span className="text-base font-black text-heading sm:text-lg">
+                                      {feature.title}
+                                    </span>
+                                  </span>
+                                  {tagline && (
+                                    <span className="text-sm font-semibold text-muted-foreground">
+                                      {tagline}
+                                    </span>
+                                  )}
+                                </span>
+                              </span>
+                              <span className="hidden shrink-0 rounded-full bg-teal-tint px-2.5 py-1 text-xs font-bold text-teal sm:inline md:text-[11px]">
+                                {feature.category.name}
+                              </span>
+                            </AccordionTrigger>
+                            <AccordionContent className="pb-5">
+                              <div className="border-t pt-5">
+                                <p className="text-[15px] leading-8 text-muted-foreground">
+                                  {feature.description}
+                                </p>
+                                {feature.points.length > 0 && (
+                                  <ul className="mt-4 grid gap-2.5 sm:grid-cols-2">
+                                    {feature.points.map((point, index) => (
+                                      <motion.li
+                                        key={point}
+                                        initial={{ opacity: 0, x: 12 }}
+                                        animate={{ opacity: 1, x: 0 }}
+                                        transition={{
+                                          delay: 0.08 * index,
+                                          duration: 0.4,
+                                          ease,
+                                        }}
+                                        className="flex items-start gap-2.5 rounded-xl bg-background px-3 py-2.5 text-sm font-bold text-heading"
+                                      >
+                                        <span className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full bg-teal text-teal-foreground">
+                                          <LuCheck
+                                            className="size-3"
+                                            strokeWidth={3}
+                                          />
+                                        </span>
+                                        {point}
+                                      </motion.li>
+                                    ))}
+                                  </ul>
+                                )}
+                                {flow.length > 0 && (
+                                  <div className="mt-4 flex flex-wrap items-center gap-2 lg:hidden">
+                                    {flow.map((step, index) => (
+                                      <span
+                                        key={step}
+                                        className="flex items-center gap-2 text-xs font-bold text-primary"
+                                      >
+                                        <span className="rounded-full bg-primary-tint px-3 py-1.5">
+                                          {step}
+                                        </span>
+                                        {index < flow.length - 1 && (
+                                          <LuArrowLeft className="size-3.5 text-muted-foreground" />
+                                        )}
+                                      </span>
+                                    ))}
+                                  </div>
+                                )}
+                              </div>
+                            </AccordionContent>
+                          </AccordionItem>
+                        </motion.div>
+                      );
+                    })}
+                  </AnimatePresence>
+                </Accordion>
+              )}
+            </div>
+
+            <div className="hidden lg:sticky lg:top-28 lg:block">
+              <AnimatePresence mode="wait">
+                {active && (
+                  <Preview
+                    key={active.slug}
+                    feature={active}
+                    index={activeIndex}
+                    total={features.length}
+                    cta={explorerBlock?.cta}
+                  />
+                )}
+              </AnimatePresence>
+            </div>
+          </div>
+        </>
+      ) : null}
     </section>
   );
 }
 
-function Preview({ cap, index, cta }: { cap: LandingCapability; index: number; cta?: BlockCta }) {
-  const Icon = CAPABILITY_ICONS[cap.iconKey];
+function Preview({
+  feature,
+  index,
+  total,
+  cta,
+}: {
+  feature: FeatureDto;
+  index: number;
+  total: number;
+  cta?: BlockCta;
+}) {
+  const Icon = FEATURE_ICONS[feature.icon] ?? FEATURE_ICON_FALLBACK;
+  const flow = feature.how_it_works.map((step) => step.title);
+  const ctaLabel = feature.cta.label || cta?.label;
+  const ctaUrl = feature.cta.url || cta?.url || "/register";
+
   return (
     <motion.div
       initial={{ opacity: 0, y: 20, filter: "blur(8px)" }}
@@ -214,8 +357,8 @@ function Preview({ cap, index, cta }: { cap: LandingCapability; index: number; c
       <div aria-hidden className="absolute -bottom-24 -right-24 size-72 rounded-full bg-primary-soft blur-3xl" />
 
       <div className="relative flex items-center justify-between">
-        <span className="rounded-full bg-teal-tint px-3 py-1 text-xs font-bold text-teal">{CAT_LABEL[cap.cat]}</span>
-        <span className="font-en text-sm font-bold text-muted-foreground"><span className="text-heading">{pad(index)}</span> / {pad(CAPS.length)}</span>
+        <span className="rounded-full bg-teal-tint px-3 py-1 text-xs font-bold text-teal">{feature.category.name}</span>
+        <span className="font-en text-sm font-bold text-muted-foreground"><span className="text-heading">{pad(index)}</span> / {pad(total)}</span>
       </div>
 
       <div className="relative mx-auto my-8 grid size-44 place-items-center">
@@ -233,22 +376,22 @@ function Preview({ cap, index, cta }: { cap: LandingCapability; index: number; c
       </div>
 
       <div className="relative text-center">
-        <h3 className="text-2xl font-black leading-snug">{cap.title}</h3>
-        <p className="mx-auto mt-3 max-w-md text-sm leading-7 text-muted-foreground">{cap.desc}</p>
+        <h3 className="text-2xl font-black leading-snug">{feature.title}</h3>
+        <p className="mx-auto mt-3 max-w-md text-sm leading-7 text-muted-foreground">{feature.description}</p>
       </div>
 
       <div className="relative mt-8 rounded-2xl border bg-background/80 p-5 backdrop-blur">
         <p className="flex items-center gap-2 text-xs font-extrabold text-muted-foreground"><LuSparkles className="size-3.5 text-teal" /> كيف تعمل</p>
         <div className="mt-4 flex items-center">
-          {cap.flow.map((f, i) => (
-            <div key={f} className="flex flex-1 items-center last:flex-none">
+          {flow.map((step, i) => (
+            <div key={`${step}-${i}`} className="flex flex-1 items-center last:flex-none">
               <motion.div initial={{ opacity: 0, scale: 0.6 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 0.25 + i * 0.35, type: "spring", stiffness: 300, damping: 18 }} className="flex flex-col items-center gap-2">
-                <span className={cn("grid size-10 place-items-center rounded-full font-en text-sm font-black", i === cap.flow.length - 1 ? "bg-teal text-teal-foreground shadow-glow-teal" : "border bg-card text-primary")}>
-                  {i === cap.flow.length - 1 ? <LuCheck className="size-4" strokeWidth={3} /> : i + 1}
+                <span className={cn("grid size-10 place-items-center rounded-full font-en text-sm font-black", i === flow.length - 1 ? "bg-teal text-teal-foreground shadow-glow-teal" : "border bg-card text-primary")}>
+                  {i === flow.length - 1 ? <LuCheck className="size-4" strokeWidth={3} /> : i + 1}
                 </span>
-                <span className="whitespace-nowrap text-xs font-bold text-heading">{f}</span>
+                <span className="whitespace-nowrap text-xs font-bold text-heading">{step}</span>
               </motion.div>
-              {i < cap.flow.length - 1 && (
+              {i < flow.length - 1 && (
                 <div className="relative mx-2 mb-6 h-0.5 flex-1 overflow-hidden rounded-full bg-border">
                   <motion.span initial={{ scaleX: 0 }} animate={{ scaleX: 1 }} transition={{ delay: 0.4 + i * 0.35, duration: 0.5, ease }} className="absolute inset-0 origin-right bg-gradient-brand" />
                 </div>
@@ -258,10 +401,10 @@ function Preview({ cap, index, cta }: { cap: LandingCapability; index: number; c
         </div>
       </div>
 
-      {cta?.label && (
-        <a href={cta.url || "/register"} className="group relative mt-6 flex items-center justify-center gap-2 text-sm font-extrabold text-primary">
-          {cta.label} <LuArrowLeft className="size-4 transition-transform group-hover:-translate-x-1" />
-        </a>
+      {ctaLabel && (
+        <Link href={ctaUrl} className="group relative mt-6 flex items-center justify-center gap-2 text-sm font-extrabold text-primary">
+          {ctaLabel} <LuArrowLeft className="size-4 transition-transform group-hover:-translate-x-1" />
+        </Link>
       )}
     </motion.div>
   );

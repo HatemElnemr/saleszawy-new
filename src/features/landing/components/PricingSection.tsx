@@ -16,7 +16,7 @@ export function Pricing() {
   const { title, highlight } = splitTitleHighlight(pricingBlock?.title, 2);
 
   return (
-    <section id="pricing" className="relative px-4 py-28 sm:px-6 lg:px-8">
+    <section id="pricing" className="relative px-4 py-16 sm:px-6 lg:px-8">
       <div className="absolute inset-x-0 top-20 -z-10 h-[500px] bg-sky" />
 
       {blockLoading && !pricingBlock ? (
@@ -35,7 +35,7 @@ export function Pricing() {
       ) : null}
 
       {plansLoading && plans.length === 0 ? (
-        <div className="mx-auto mt-14 grid max-w-6xl gap-6 md:grid-cols-2 lg:grid-cols-3">
+        <div className="mx-auto mt-10 grid max-w-6xl gap-6 md:grid-cols-2 lg:grid-cols-3">
           {[0, 1, 2].map((idx) => (
             <div
               key={idx}
@@ -44,7 +44,7 @@ export function Pricing() {
           ))}
         </div>
       ) : plansError ? (
-        <div role="alert" className="mx-auto mt-14 max-w-2xl rounded-3xl border border-destructive/20 bg-card p-10 text-center text-sm text-muted-foreground">
+        <div role="alert" className="mx-auto mt-10 max-w-2xl rounded-3xl border border-destructive/20 bg-card p-10 text-center text-sm text-muted-foreground">
           <p>تعذر تحميل الباقات حالياً. يرجى المحاولة مرة أخرى.</p>
           <button type="button" onClick={() => void refetch()} className="mt-4 font-bold text-primary hover:underline">
             إعادة المحاولة
@@ -60,7 +60,7 @@ export function Pricing() {
           yearlyBadge={pricingBlock?.yearly_badge}
         />
       ) : (
-        <div className="mx-auto mt-14 max-w-2xl rounded-3xl border border-dashed bg-card/60 p-10 text-center text-sm text-muted-foreground">
+        <div className="mx-auto mt-10 max-w-2xl rounded-3xl border border-dashed bg-card/60 p-10 text-center text-sm text-muted-foreground">
           لا توجد باقات متاحة للعرض حالياً.
         </div>
       )}

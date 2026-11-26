@@ -8,7 +8,6 @@ import {
 } from "@/components/ui/accordion";
 import { Reveal } from "@/components/motion/Reveal.client";
 import { SectionHeading } from "@/components/shared/SectionHeading";
-import { LANDING_FAQS } from "@/features/landing/data/faq";
 import { usePageBlock } from "@/features/landing/hooks/usePageBlock";
 import { splitTitleHighlight } from "@/features/landing/utils/heading";
 import type { FaqBlockData } from "@/types/page-block";
@@ -16,11 +15,12 @@ import type { FaqBlockData } from "@/types/page-block";
 export function FaqSection() {
   const { data: faqBlock, isLoading: blockLoading } =
     usePageBlock<FaqBlockData>("home", "faq");
+  const faqItems = faqBlock?.items ?? [];
 
   const { title, highlight } = splitTitleHighlight(faqBlock?.title, 2);
 
   return (
-    <section id="faq" className="px-4 py-24 sm:px-6 lg:px-8">
+    <section id="faq" className="px-4 py-16 sm:px-6 lg:px-8">
       {blockLoading && !faqBlock ? (
         <div className="mx-auto flex max-w-3xl flex-col items-center gap-4">
           <div className="h-7 w-32 animate-pulse rounded-full bg-muted" />
@@ -34,15 +34,15 @@ export function FaqSection() {
         />
       ) : null}
 
-      <Reveal className="mx-auto mt-12 max-w-3xl">
-        {LANDING_FAQS.length > 0 ? (
+      <Reveal className="mx-auto mt-8 max-w-3xl">
+        {faqItems.length > 0 ? (
           <Accordion
             type="single"
             collapsible
             defaultValue="0"
             className="flex flex-col gap-3"
           >
-            {LANDING_FAQS.map((faq, index) => (
+            {faqItems.map((faq, index) => (
               <AccordionItem
                 key={`${faq.question}-${index}`}
                 value={String(index)}

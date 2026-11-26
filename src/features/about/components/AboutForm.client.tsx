@@ -14,6 +14,7 @@ interface AboutFormProps {
   formTitle?: string;
   submitLabel?: string;
   whatsappUrl?: string;
+  showMessageField?: boolean;
 }
 
 export function AboutForm({
@@ -21,6 +22,7 @@ export function AboutForm({
   formTitle = "أرسل استفسارك وسنعاود الاتصال بك فوراً",
   submitLabel = "إرسال الاستفسار والتواصل عبر الواتساب",
   whatsappUrl = WHATSAPP_URL,
+  showMessageField = false,
 }: AboutFormProps) {
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
@@ -42,8 +44,9 @@ export function AboutForm({
     const formData = new FormData(event.currentTarget);
     const submittedName = String(formData.get("name") ?? "");
     const submittedPhone = String(formData.get("phone") ?? "");
+    const submittedMessage = String(formData.get("message") ?? "").trim();
     const text = encodeURIComponent(
-      `مرحباً سيلزواي 👋\nأنا: ${submittedName}\nرقمي: ${submittedPhone}\n${message}`,
+      `مرحباً سيلزواي 👋\nأنا: ${submittedName}\nرقمي: ${submittedPhone}\n${submittedMessage || message}`,
     );
     const separator = whatsappUrl.includes("?") ? "&" : "?";
     window.open(`${whatsappUrl}${separator}text=${text}`, "_blank");
@@ -86,6 +89,20 @@ export function AboutForm({
           className="h-12 rounded-xl bg-card text-end font-en"
         />
       </div>
+      {showMessageField && (
+        <div className="flex flex-col gap-2">
+          <Label htmlFor="cmessage" className="font-bold">
+            رسالتك (اختياري)
+          </Label>
+          <textarea
+            id="cmessage"
+            name="message"
+            rows={4}
+            placeholder="اكتب رسالتك أو تفاصيل استفسارك..."
+            className="w-full resize-y rounded-xl border border-input bg-card px-3 py-3 text-sm shadow-sm transition-colors placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
+          />
+        </div>
+      )}
       <Button
         type="submit"
         variant="hero"

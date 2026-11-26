@@ -13,6 +13,7 @@ export async function submitAboutLead(
 ): Promise<AboutLeadState> {
   const name = formData.get("name");
   const phone = formData.get("phone");
+  const notes = formData.get("message");
 
   if (
     typeof name !== "string" ||
@@ -30,6 +31,9 @@ export async function submitAboutLead(
     const result = await api.submitLead({
       name: name.trim(),
       phone: phone.trim(),
+      ...(typeof notes === "string" && notes.trim()
+        ? { notes: notes.trim() }
+        : {}),
     });
 
     return {

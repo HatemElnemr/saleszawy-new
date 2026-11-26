@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import { Cairo, Outfit } from "next/font/google";
 import { MotionConfig } from "framer-motion";
 import { Toaster } from "sonner";
@@ -39,7 +40,9 @@ export default function RootLayout({
       <body className="bg-background text-foreground font-sans antialiased selection:bg-primary-soft selection:text-primary-deep">
         <MotionConfig reducedMotion="user">
           <QueryProvider>
-            <PageTransition>{children}</PageTransition>
+            <Suspense fallback={<div className="page-transition" />}>
+              <PageTransition>{children}</PageTransition>
+            </Suspense>
             <Toaster position="top-center" richColors />
           </QueryProvider>
         </MotionConfig>

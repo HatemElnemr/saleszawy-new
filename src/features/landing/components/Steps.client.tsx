@@ -34,13 +34,13 @@ export function Steps() {
       <section
         ref={ref}
         id="how-it-works"
-        className="px-4 py-24 sm:px-6 lg:px-8"
+        className="px-4 py-16 sm:px-6 lg:px-8"
       >
         <div className="mx-auto flex max-w-3xl flex-col items-center gap-4">
           <div className="h-7 w-40 animate-pulse rounded-full bg-muted" />
           <div className="h-12 w-80 animate-pulse rounded-2xl bg-muted" />
         </div>
-        <div className="mx-auto mt-20 grid max-w-7xl gap-6 md:grid-cols-2 lg:grid-cols-4">
+        <div className="mx-auto mt-12 grid max-w-7xl gap-6 md:grid-cols-2 lg:grid-cols-4">
           {[0, 1, 2, 3].map((idx) => (
             <div
               key={idx}
@@ -57,7 +57,7 @@ export function Steps() {
       <section
         ref={ref}
         id="how-it-works"
-        className="px-4 py-24 sm:px-6 lg:px-8"
+        className="px-4 py-16 sm:px-6 lg:px-8"
       />
     );
   }
@@ -69,14 +69,14 @@ export function Steps() {
     <section
       ref={ref}
       id="how-it-works"
-      className="px-4 py-24 sm:px-6 lg:px-8"
+      className="px-4 py-16 sm:px-6 lg:px-8"
     >
       <SectionHeading
         eyebrow={stepsBlock.eyebrow}
         title={title}
         highlight={highlight}
       />
-      <div className="relative mx-auto mt-20 max-w-7xl">
+      <div className="relative mx-auto mt-12 max-w-7xl">
         <div className="absolute inset-x-[12%] top-10 hidden h-0.5 rounded-full bg-border lg:block">
           <motion.div
             style={{ width }}

@@ -28,7 +28,7 @@ export function FinalCta() {
 
   if (isLoading && !ctaBlock) {
     return (
-      <section dir="rtl" className="px-4 py-14 sm:px-6 lg:px-8">
+      <section dir="rtl" className="px-4 py-12 sm:px-6 lg:px-8">
         <div className="mx-auto h-88 max-w-6xl animate-pulse rounded-[2.5rem] bg-gradient-brand opacity-75" />
       </section>
     );
@@ -43,7 +43,7 @@ export function FinalCta() {
   const secondaryUrl = ctaBlock.secondary_cta?.url || "#contact";
 
   return (
-    <section dir="rtl" className="px-4 py-14 sm:px-6 lg:px-8">
+    <section dir="rtl" className="px-4 py-12 sm:px-6 lg:px-8">
       <Reveal className="grain relative mx-auto max-w-6xl overflow-hidden rounded-[2.5rem] border border-primary-foreground/20 bg-gradient-brand p-7 shadow-glow-primary shadow-[inset_0_1px_1px_rgba(255,255,255,0.28)] sm:p-12 lg:p-16">
         {/* Background Grid with Radial Fade */}
         <div className="pointer-events-none absolute inset-0 bg-grid opacity-25 [mask-image:radial-gradient(ellipse_at_center,black_40%,transparent_80%)]" />

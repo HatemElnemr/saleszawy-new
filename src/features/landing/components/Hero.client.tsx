@@ -216,7 +216,7 @@ export function Hero() {
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 1, delay: 1.25, ease }}
-          className="mt-14"
+          className="mt-10"
         >
           <SoliOrbit />
         </motion.div>
@@ -251,7 +251,7 @@ export function Hero() {
       <div
         id="preview"
         ref={ref}
-        className="relative mx-auto mt-20 max-w-6xl px-4 pb-24 [perspective:1600px] sm:px-6 lg:px-8"
+        className="relative mx-auto mt-12 max-w-6xl px-4 pb-16 [perspective:1600px] sm:px-6 lg:px-8"
       >
         <div className="absolute inset-x-10 top-20 -z-10 h-2/3 rounded-full bg-gradient-brand opacity-25 blur-[120px]" />
         <motion.div

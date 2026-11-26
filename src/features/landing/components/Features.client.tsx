@@ -397,14 +397,14 @@ export function Features() {
 
   if (isLoading && !showcaseBlock) {
     return (
-      <section id="features" className="relative px-4 py-28 sm:px-6 lg:px-8">
+      <section id="features" className="relative px-4 py-16 sm:px-6 lg:px-8">
         <div className="absolute inset-x-0 top-0 -z-10 h-150 bg-sky" />
         <div className="mx-auto flex max-w-3xl flex-col items-center gap-4">
           <div className="h-7 w-40 animate-pulse rounded-full bg-card" />
           <div className="h-12 w-80 animate-pulse rounded-2xl bg-card" />
           <div className="h-8 w-full max-w-xl animate-pulse rounded-xl bg-card/70" />
         </div>
-        <div className="mx-auto mt-12 grid max-w-7xl gap-5 md:grid-cols-2 xl:grid-cols-3">
+        <div className="mx-auto mt-8 grid max-w-7xl gap-5 md:grid-cols-2 xl:grid-cols-3">
           {[0, 1, 2, 3, 4, 5].map((idx) => (
             <div
               key={idx}
@@ -432,7 +432,7 @@ export function Features() {
   );
 
   return (
-    <section id="features" className="relative px-4 py-28 sm:px-6 lg:px-8">
+    <section id="features" className="relative px-4 py-16 sm:px-6 lg:px-8">
       <div className="absolute inset-x-0 top-0 -z-10 h-150 bg-sky" />
       <SectionHeading
         eyebrow={showcaseBlock.eyebrow}
@@ -441,7 +441,7 @@ export function Features() {
         subtitle={showcaseBlock.subtitle}
       />
 
-      <div className="mx-auto mt-12 flex max-w-7xl snap-x snap-mandatory gap-5 overflow-x-auto overscroll-x-contain scroll-smooth pb-6 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden [&>*]:w-[78vw] [&>*]:max-w-sm [&>*]:shrink-0 [&>*]:snap-start sm:grid sm:grid-cols-1 sm:snap-none sm:overflow-visible sm:pb-0 sm:[&>*]:w-auto sm:[&>*]:max-w-none sm:[&>*]:shrink md:grid-cols-2 xl:grid-cols-3 [&>*]:min-w-0">
+      <div className="mx-auto mt-8 flex max-w-7xl snap-x snap-mandatory gap-5 overflow-x-auto overscroll-x-contain scroll-smooth pb-6 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden [&>*]:w-[78vw] [&>*]:max-w-sm [&>*]:shrink-0 [&>*]:snap-start sm:grid sm:grid-cols-1 sm:snap-none sm:overflow-visible sm:pb-0 sm:[&>*]:w-auto sm:[&>*]:max-w-none sm:[&>*]:shrink md:grid-cols-2 xl:grid-cols-3 [&>*]:min-w-0">
         {beforePhoneItems.map((item, idx) => {
           const slot = SHOWCASE_SLOTS[idx % SHOWCASE_SLOTS.length];
           return (

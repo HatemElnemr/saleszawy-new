@@ -1,0 +1,45 @@
+import {
+  LuBot,
+  LuCalendarCheck,
+  LuCheck,
+  LuChartColumn,
+  LuCrosshair,
+  LuFileText,
+  LuInbox,
+  LuMessageSquare,
+  LuPhoneCall,
+  LuShieldCheck,
+  LuSparkles,
+  LuSquareKanban,
+  LuTicket,
+  LuTrophy,
+  LuUserPlus,
+  LuWebhook,
+  LuZap,
+} from "react-icons/lu";
+import type { IconType } from "react-icons";
+
+export const FEATURE_ICON_FALLBACK = LuSparkles;
+
+export const FEATURE_ICONS: Record<string, IconType> = {
+  "user-plus": LuUserPlus,
+  kanban: LuSquareKanban,
+  "file-signature": LuFileText,
+  trophy: LuTrophy,
+  crosshair: LuCrosshair,
+  inbox: LuInbox,
+  "phone-call": LuPhoneCall,
+  phone: LuPhoneCall,
+  calendar: LuCalendarCheck,
+  ticket: LuTicket,
+  bot: LuBot,
+  cpu: LuBot,
+  "file-text": LuFileText,
+  "shield-check": LuShieldCheck,
+  shield: LuShieldCheck,
+  "bar-chart-3": LuChartColumn,
+  plug: LuWebhook,
+  "message-square": LuMessageSquare,
+  zap: LuZap,
+  "check-circle": LuCheck,
+};

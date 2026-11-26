@@ -27,4 +27,13 @@ export const queryKeys = {
     block: (slug: string, blockKey: string) =>
       ["pages", slug, "blocks", blockKey] as const,
   },
+  docs: {
+    all: ["docs"] as const,
+    tree: ["docs", "tree"] as const,
+    search: (query: string) => ["docs", "search", query] as const,
+  },
+  features: {
+    all: ["features"] as const,
+    byGroup: (group: string) => ["features", { group }] as const,
+  },
 } as const;

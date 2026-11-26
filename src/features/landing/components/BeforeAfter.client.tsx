@@ -21,13 +21,13 @@ export function BeforeAfter() {
 
   if (isLoading && !block) {
     return (
-      <section className="relative px-4 py-28 sm:px-6 lg:px-8">
+      <section className="relative px-4 py-16 sm:px-6 lg:px-8">
         <div className="mx-auto flex max-w-3xl flex-col items-center gap-4">
           <div className="h-7 w-32 animate-pulse rounded-full bg-muted" />
           <div className="h-12 w-80 animate-pulse rounded-2xl bg-muted" />
           <div className="h-8 w-full max-w-xl animate-pulse rounded-xl bg-muted/70" />
         </div>
-        <div className="mx-auto mt-14 grid max-w-6xl gap-8 lg:grid-cols-2">
+        <div className="mx-auto mt-10 grid max-w-6xl gap-8 lg:grid-cols-2">
           <div className="h-95 animate-pulse rounded-[2rem] bg-card border" />
           <div className="h-80 animate-pulse rounded-[2rem] bg-card/70 border" />
         </div>
@@ -44,7 +44,7 @@ export function BeforeAfter() {
   const activePoints = after ? afterPoints : BEFORE_POINTS;
 
   return (
-    <section className="relative px-4 py-28 sm:px-6 lg:px-8">
+    <section className="relative px-4 py-16 sm:px-6 lg:px-8">
       <SectionHeading
         eyebrow={block.eyebrow}
         title={title}
@@ -52,7 +52,7 @@ export function BeforeAfter() {
         subtitle={block.subtitle}
       />
 
-      <div className="mx-auto mt-12 flex justify-center">
+      <div className="mx-auto mt-8 flex justify-center">
         <div className="relative flex rounded-full border bg-card p-1.5 shadow-card">
           {[
             { v: false, l: block.before_label },
@@ -87,7 +87,7 @@ export function BeforeAfter() {
         </div>
       </div>
 
-      <div className="mx-auto mt-10 grid max-w-6xl items-center gap-8 lg:grid-cols-2">
+      <div className="mx-auto mt-8 grid max-w-6xl items-center gap-8 lg:grid-cols-2">
         {/* Visual */}
         <div
           className={cn(

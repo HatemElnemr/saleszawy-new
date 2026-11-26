@@ -19,10 +19,18 @@ export interface HeroBlockData {
   stats: StatItem[];
 }
 
+export interface PartnersItems {
+  id: number;
+  name: string;
+  url: string | null;
+  logo: string | null;
+}
+
 export interface PartnersBlockData {
   eyebrow: string;
   title: string;
   subtitle: string;
+  items: PartnersItems[];
 }
 
 export interface ProblemSolutionBlockData {
@@ -108,10 +116,17 @@ export interface IntegrationsBlockData {
   title: string;
 }
 
+export interface FaqItem {
+  question: string;
+  answer: string;
+  group?: string;
+}
+
 export interface FaqBlockData {
   eyebrow: string;
   title: string;
   group?: string;
+  items: FaqItem[];
 }
 
 export interface BlogBlockData {
@@ -130,6 +145,18 @@ export interface AboutBlockData {
   title: string;
   description: string;
   highlights: AboutHighlight[];
+}
+
+export interface AboutPageBlockData extends AboutBlockData {
+  highlights: Array<AboutHighlight & { icon: string }>;
+  mission: {
+    title: string;
+    description: string;
+  };
+  vision: {
+    title: string;
+    description: string;
+  };
 }
 
 export interface ContactBlockData {

@@ -183,7 +183,9 @@ export default async function BlogPage({ searchParams }: BlogPageProps) {
                 ضاعف مبيعات شركتك مع صائد العملاء B2B ومساعد الواتساب الذكي Soli AI.
               </p>
               <Button asChild variant="brand" size="lg" className="w-full">
-                <Link href="/register">ابدأ تجربتك المجانية (3 أيام)</Link>
+                <Link href="https://saleszawy.com/register_company" target="_blank" rel="noreferrer">
+                  ابدأ تجربتك المجانية (3 أيام)
+                </Link>
               </Button>
             </div>
 
@@ -266,7 +268,7 @@ export default async function BlogPage({ searchParams }: BlogPageProps) {
               size="xl"
               className="h-auto min-h-14 w-full whitespace-normal px-3 py-3 text-sm leading-5 sm:h-14 sm:w-auto sm:whitespace-nowrap sm:px-8 sm:py-0 sm:text-base"
             >
-              <Link href="/register">
+              <Link href="https://saleszawy.com/register_company" target="_blank" rel="noreferrer">
                 <LuRocket /> ابدأ تجربتك المجانية الآن (3 أيام مجاناً)
               </Link>
             </Button>

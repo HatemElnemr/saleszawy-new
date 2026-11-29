@@ -27,6 +27,17 @@ interface AboutFormProps {
   messageLabel?: string;
   messagePlaceholder?: string;
   showMessageField?: boolean;
+  openInNewTab?: boolean;
+}
+
+function isSafeWhatsappUrl(url?: string): url is string {
+  if (!url) return false;
+  try {
+    const parsed = new URL(url);
+    return parsed.protocol === "https:" || parsed.protocol === "http:";
+  } catch {
+    return false;
+  }
 }
 
 export function AboutForm({
@@ -40,84 +51,69 @@ export function AboutForm({
   messageLabel = "رسالتك (اختياري)",
   messagePlaceholder = "اكتب رسالتك أو تفاصيل استفسارك...",
   showMessageField = false,
+  openInNewTab = false,
 }: AboutFormProps) {
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
+  const [message, setMessage] = useState("");
   const whatsappTab = useRef<Window | null>(null);
+  const handledSuccessRef = useRef<string | null>(null);
+
   const [state, formAction, isPending] = useActionState<
     ContactRequestState,
     FormData
-  >(
-    submitContactRequestAction,
-    { success: null, message: "" },
-  );
+  >(submitContactRequestAction, { success: null, message: "" });
 
   useEffect(() => {
     if (state.success === null) return;
 
-    if (state.success) {
-      if (source === "home") {
-        const tab = whatsappTab.current;
-        whatsappTab.current = null;
+    const tab = whatsappTab.current;
+    whatsappTab.current = null;
 
-        if (state.whatsappUrl && tab && !tab.closed) {
-          tab.location.replace(state.whatsappUrl);
+    if (state.success) {
+      const targetUrl = isSafeWhatsappUrl(state.whatsappUrl)
+        ? state.whatsappUrl
+        : null;
+
+      // Prevent duplicate redirects if React re-renders with the same state
+      const guardKey = `${state.message}::${targetUrl ?? ""}`;
+      if (handledSuccessRef.current === guardKey) {
+        if (tab && !tab.closed) tab.close();
+        return;
+      }
+      handledSuccessRef.current = guardKey;
+
+      if (targetUrl) {
+        if (openInNewTab && tab && !tab.closed) {
+          tab.location.assign(targetUrl);
           return;
         }
 
-        if (tab && !tab.closed) tab.close();
-
-        if (state.whatsappUrl) {
-          toast.error("تعذر فتح واتساب تلقائياً. اضغط للمتابعة.", {
-            position: "bottom-left",
-            action: {
-              label: "فتح واتساب",
-              onClick: () => {
-                window.open(
-                  state.whatsappUrl,
-                  "_blank",
-                  "noopener,noreferrer",
-                );
-              },
-            },
-          });
-        } else {
-          toast.error("تم استلام طلبك، لكن تعذر فتح رابط واتساب.", {
-            position: "bottom-left",
-          });
+        if (tab && !tab.closed) {
+          tab.close();
         }
 
-        return;
+        window.location.assign(targetUrl);
+      } else if (tab && !tab.closed) {
+        tab.close();
+      }
+    } else {
+      handledSuccessRef.current = null;
+      if (tab && !tab.closed) {
+        tab.close();
       }
 
-      toast.success(state.message, {
-        ...(state.whatsappUrl
-          ? {
-              action: {
-                label: "التواصل عبر واتساب",
-                onClick: () => {
-                  window.open(
-                    state.whatsappUrl,
-                    "_blank",
-                    "noopener,noreferrer",
-                  );
-                },
-              },
-            }
-          : {}),
-      });
-    } else {
-      toast.error(state.message, {
+      toast.error(state.message || "حدث خطأ أثناء إرسال الطلب.", {
         position: source === "home" ? "bottom-left" : undefined,
       });
     }
-  }, [source, state]);
+  }, [openInNewTab, source, state]);
 
   function onSubmit() {
-    if (source !== "home") return;
+    handledSuccessRef.current = null;
+    if (!openInNewTab) return;
 
-    const tab = window.open("about:blank", "_blank");
-    if (tab) tab.opener = null;
+    const tab = window.open("", "_blank");
     whatsappTab.current = tab;
   }
 
@@ -130,6 +126,7 @@ export function AboutForm({
       <input type="hidden" name="source" value={source} />
       <input type="hidden" name="website" value="" />
       <h3 className="text-xl font-black">{formTitle}</h3>
+
       <div className="flex flex-col gap-2">
         <Label htmlFor="cname" className="font-bold">
           {nameLabel} *
@@ -144,6 +141,7 @@ export function AboutForm({
           className="h-12 rounded-xl bg-card"
         />
       </div>
+
       <div className="flex flex-col gap-2">
         <Label htmlFor="cphone" className="font-bold">
           {phoneLabel} *
@@ -160,6 +158,7 @@ export function AboutForm({
           className="h-12 rounded-xl bg-card text-end font-en"
         />
       </div>
+
       {showMessageField && (
         <div className="flex flex-col gap-2">
           <Label htmlFor="cmessage" className="font-bold">
@@ -169,11 +168,14 @@ export function AboutForm({
             id="cmessage"
             name="message"
             rows={4}
+            value={message}
+            onChange={(event) => setMessage(event.target.value)}
             placeholder={messagePlaceholder}
             className="w-full resize-y rounded-xl border border-input bg-card px-3 py-3 text-sm shadow-sm transition-colors placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
           />
         </div>
       )}
+
       <Button
         type="submit"
         variant="hero"
@@ -181,7 +183,7 @@ export function AboutForm({
         className="mt-2 h-auto min-h-14 w-full whitespace-normal px-3 py-3 text-sm leading-5 xl:h-14 xl:whitespace-nowrap xl:px-8 xl:py-0 xl:text-base"
         disabled={isPending}
       >
-        <LuSend /> {submitLabel}
+        <LuSend /> {isPending ? "جاري الإرسال..." : submitLabel}
       </Button>
     </form>
   );

@@ -46,9 +46,7 @@ const SoliOrbit = dynamic(
 );
 const DashboardMockup = dynamic(
   () =>
-    import("./DashboardMockup.client").then(
-      (module) => module.DashboardMockup,
-    ),
+    import("./DashboardMockup.client").then((module) => module.DashboardMockup),
   { loading: DashboardPlaceholder },
 );
 
@@ -206,11 +204,25 @@ export function Hero() {
               className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row"
             >
               {heroBlock.primary_cta?.label && (
-                <Button asChild variant="hero" size="xl" className="w-full sm:w-auto">
-                  <a href={heroBlock.primary_cta.url || "/register"}>
+                <Button
+                  asChild
+                  variant="hero"
+                  size="xl"
+                  className="w-full sm:w-auto"
+                >
+                  <a
+                    href={
+                      
+                      "https://saleszawy.com/register_company"
+                    }
+                    target="_blank"
+                    rel="noreferrer"
+                  >
                     <span className="shine absolute inset-0" />
                     <LuRocket className="relative" />
-                    <span className="relative">{heroBlock.primary_cta.label}</span>
+                    <span className="relative">
+                      {heroBlock.primary_cta.label}
+                    </span>
                   </a>
                 </Button>
               )}
@@ -270,7 +282,9 @@ export function Hero() {
                   key={`${stat.label}-${index}`}
                   className="bg-card/80 px-4 py-6 backdrop-blur"
                 >
-                  <dd className={`text-3xl font-black sm:text-4xl ${colorClass}`}>
+                  <dd
+                    className={`text-3xl font-black sm:text-4xl ${colorClass}`}
+                  >
                     {renderStatValue(stat.value)}
                   </dd>
                   <dt className="mt-1 text-xs font-bold text-muted-foreground sm:text-sm">

@@ -28,7 +28,7 @@ export function mapPlanDtoToPricingPlan(
     seats: `حتى ${salesUsers} ${salesUsers === 1 ? "موظف مبيعات" : "موظفي مبيعات"}`,
     leads: `حتى ${leads.toLocaleString("en-US")} عميل محتمل`,
     cta: dto.cta?.label || "اشترك الآن",
-    href: dto.cta?.url || `/register?plan=${dto.id}`,
+    href: dto.cta?.url || `https://saleszawy.com/register_company?plan=${dto.id}`,
     featured: Boolean(dto.is_featured),
     badge: dto.badge,
     features: dto.features ?? [],

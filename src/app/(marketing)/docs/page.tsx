@@ -121,7 +121,7 @@ export default function DocsHubPage() {
           </div>
           <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
             <Button asChild variant="soft" className="w-full sm:w-auto">
-              <Link href="/contact">تواصل معنا</Link>
+              <Link href="/about">تواصل معنا</Link>
             </Button>
             <Button asChild variant="brand" className="w-full sm:w-auto">
               <Link className="flex items-center gap-2" href="/docs/faq">

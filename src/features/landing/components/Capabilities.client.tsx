@@ -343,7 +343,7 @@ function Preview({
   const Icon = FEATURE_ICONS[feature.icon] ?? FEATURE_ICON_FALLBACK;
   const flow = feature.how_it_works.map((step) => step.title);
   const ctaLabel = feature.cta.label || cta?.label;
-  const ctaUrl = feature.cta.url || cta?.url || "/register";
+  const ctaUrl = "https://saleszawy.com/register_company";
 
   return (
     <motion.div

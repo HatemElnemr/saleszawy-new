@@ -124,7 +124,9 @@ export function FeatureTabs() {
                     </p>
                   </div>
                   <Link
-                    href={feature.cta.url || "/register"}
+                    href="https://saleszawy.com/register_company"
+                    target="_blank"
+                    rel="noreferrer"
                     className="flex items-center gap-2 border-t border-border pt-4 text-sm font-bold text-primary"
                   >
                     <span>{feature.cta.label || "اكتشف المزيد"}</span>
@@ -148,7 +150,7 @@ export function FeatureTabs() {
           ابدأ الآن تجربتك المجانية واكتشف كيف يغير سيلزواي طريقة عمل فريقك بالكامل.
         </p>
         <Link
-          href="/contact"
+          href="/about"
           className="inline-flex items-center justify-center rounded-xl bg-primary px-7 py-3 font-bold text-primary-foreground shadow-glow-primary transition-all hover:opacity-95"
         >
           احجز استشارة مجانية الآن

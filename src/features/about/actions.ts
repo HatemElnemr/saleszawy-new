@@ -2,18 +2,19 @@
 
 import { api } from "@/lib/api";
 
-export interface AboutLeadState {
+export interface ContactRequestState {
   success: boolean | null;
   message: string;
+  whatsappUrl?: string;
 }
 
-export async function submitAboutLead(
-  _previousState: AboutLeadState,
+export async function submitContactRequestAction(
+  _previousState: ContactRequestState,
   formData: FormData,
-): Promise<AboutLeadState> {
+): Promise<ContactRequestState> {
   const name = formData.get("name");
   const phone = formData.get("phone");
-  const notes = formData.get("message");
+  const message = formData.get("message");
   const source = formData.get("source");
   const website = formData.get("website");
 
@@ -21,47 +22,32 @@ export async function submitAboutLead(
     typeof name !== "string" ||
     !name.trim() ||
     typeof phone !== "string" ||
-    !phone.trim()
+    !phone.trim() ||
+    (source !== "home" && source !== "about")
   ) {
     return {
       success: false,
-      message: "يرجى إدخال الاسم ورقم الهاتف.",
+      message: "يرجى إدخال الاسم ورقم الهاتف والمحاولة مرة أخرى.",
     };
   }
 
   try {
-    if (source === "home") {
-      const result = await api.submitContactRequest({
-        name: name.trim(),
-        phone: phone.trim(),
-        message: typeof notes === "string" ? notes.trim() : "",
-        source: "home",
-        website: typeof website === "string" ? website : "",
-      });
-
-      return {
-        success: result.success,
-        message: result.message,
-      };
-    }
-
-    const result = await api.submitLead({
+    const result = await api.submitContactRequest({
       name: name.trim(),
       phone: phone.trim(),
-      ...(typeof notes === "string" && notes.trim()
-        ? { notes: notes.trim() }
-        : {}),
+      message: typeof message === "string" ? message.trim() : "",
+      source,
+      website: typeof website === "string" ? website : "",
     });
 
     return {
       success: result.success,
       message: result.message,
+      whatsappUrl: result.data?.whatsapp_url,
     };
   } catch (error) {
     console.error(
-      source === "home"
-        ? "Failed to submit the home-page contact request."
-        : "Failed to submit the about-page lead.",
+      `Failed to submit the ${source}-page contact request.`,
       error,
     );
     return {

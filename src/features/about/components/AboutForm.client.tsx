@@ -3,23 +3,23 @@
 import {
   useActionState,
   useEffect,
+  useRef,
   useState,
-  type FormEvent,
 } from "react";
 import { LuSend } from "react-icons/lu";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { WHATSAPP_URL } from "@/config/site";
-import { submitAboutLead, type AboutLeadState } from "../actions";
+import {
+  submitContactRequestAction,
+  type ContactRequestState,
+} from "../actions";
 
 interface AboutFormProps {
-  message?: string;
   formTitle?: string;
   submitLabel?: string;
-  source?: string;
-  whatsappUrl?: string;
+  source?: "home" | "about";
   nameLabel?: string;
   namePlaceholder?: string;
   phoneLabel?: string;
@@ -30,11 +30,9 @@ interface AboutFormProps {
 }
 
 export function AboutForm({
-  message = "أود التعرف أكثر على خدماتكم وطلب استشارة.",
   formTitle = "أرسل استفسارك وسنعاود الاتصال بك فوراً",
   submitLabel = "إرسال الاستفسار والتواصل عبر الواتساب",
   source = "about",
-  whatsappUrl = WHATSAPP_URL,
   nameLabel = "الاسم الكريم",
   namePlaceholder = "مثال: أحمد محمد",
   phoneLabel = "رقم الهاتف / الواتساب",
@@ -45,16 +43,68 @@ export function AboutForm({
 }: AboutFormProps) {
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
-  const [state, formAction, isPending] = useActionState<AboutLeadState, FormData>(
-    submitAboutLead,
+  const whatsappTab = useRef<Window | null>(null);
+  const [state, formAction, isPending] = useActionState<
+    ContactRequestState,
+    FormData
+  >(
+    submitContactRequestAction,
     { success: null, message: "" },
   );
 
   useEffect(() => {
     if (state.success === null) return;
+
     if (state.success) {
+      if (source === "home") {
+        const tab = whatsappTab.current;
+        whatsappTab.current = null;
+
+        if (state.whatsappUrl && tab && !tab.closed) {
+          tab.location.replace(state.whatsappUrl);
+          return;
+        }
+
+        if (tab && !tab.closed) tab.close();
+
+        if (state.whatsappUrl) {
+          toast.error("تعذر فتح واتساب تلقائياً. اضغط للمتابعة.", {
+            position: "bottom-left",
+            action: {
+              label: "فتح واتساب",
+              onClick: () => {
+                window.open(
+                  state.whatsappUrl,
+                  "_blank",
+                  "noopener,noreferrer",
+                );
+              },
+            },
+          });
+        } else {
+          toast.error("تم استلام طلبك، لكن تعذر فتح رابط واتساب.", {
+            position: "bottom-left",
+          });
+        }
+
+        return;
+      }
+
       toast.success(state.message, {
-        position: source === "home" ? "bottom-left" : undefined,
+        ...(state.whatsappUrl
+          ? {
+              action: {
+                label: "التواصل عبر واتساب",
+                onClick: () => {
+                  window.open(
+                    state.whatsappUrl,
+                    "_blank",
+                    "noopener,noreferrer",
+                  );
+                },
+              },
+            }
+          : {}),
       });
     } else {
       toast.error(state.message, {
@@ -63,20 +113,12 @@ export function AboutForm({
     }
   }, [source, state]);
 
-  function onSubmit(event: FormEvent<HTMLFormElement>) {
-    if (source === "home") {
-      return;
-    }
+  function onSubmit() {
+    if (source !== "home") return;
 
-    const formData = new FormData(event.currentTarget);
-    const submittedName = String(formData.get("name") ?? "");
-    const submittedPhone = String(formData.get("phone") ?? "");
-    const submittedMessage = String(formData.get("message") ?? "").trim();
-    const text = encodeURIComponent(
-      `مرحباً سيلزواي 👋\nأنا: ${submittedName}\nرقمي: ${submittedPhone}\n${submittedMessage || message}`,
-    );
-    const separator = whatsappUrl.includes("?") ? "&" : "?";
-    window.open(`${whatsappUrl}${separator}text=${text}`, "_blank");
+    const tab = window.open("about:blank", "_blank");
+    if (tab) tab.opener = null;
+    whatsappTab.current = tab;
   }
 
   return (

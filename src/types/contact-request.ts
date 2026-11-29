@@ -9,4 +9,8 @@ export interface SubmitContactRequestPayload {
 export interface ContactRequestResponse {
   success: boolean;
   message: string;
+  data?: {
+    whatsapp_url?: string;
+  };
+  meta?: Record<string, unknown>;
 }

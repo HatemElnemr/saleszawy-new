@@ -6,7 +6,7 @@ import { Features } from "@/features/landing/components/Features";
 import { Capabilities } from "@/features/landing/components/Capabilities.client";
 import { Pbx } from "@/features/landing/components/PbxSection";
 import { Steps } from "@/features/landing/components/Steps.client";
-import { StatsBand } from "@/features/landing/components/StatsBandSection";
+// import { StatsBand } from "@/features/landing/components/StatsBandSection";
 import { Comparison } from "@/features/landing/components/ComparisonSection";
 import { Pricing } from "@/features/landing/components/PricingSection";
 import { Integrations } from "@/features/landing/components/IntegrationsSection";
@@ -14,7 +14,7 @@ import { FaqSection } from "@/features/landing/components/FaqSection";
 import { BlogPreviewSection } from "@/features/landing/components/BlogPreviewSection";
 import { AboutSection } from "@/features/landing/components/AboutSection";
 import { ContactSection } from "@/features/landing/components/ContactSection";
-import { FinalCta } from "@/features/landing/components/FinalCta.client";
+// import { FinalCta } from "@/features/landing/components/FinalCta.client";
 
 
 const TITLE = "سيلزواي Saleszawy - نظام تشغيل المبيعات الأذكى للشركات";
@@ -52,14 +52,16 @@ export default function Page() {
         <Pbx />
         <Integrations />
         <Steps />
-        <StatsBand />
+        {/*not needed right now but we left it just in case we needed it in the future*/}
+        {/* <StatsBand /> */}
         <Logos />
         <BlogPreviewSection />
         <FaqSection />
         <AboutSection />
         <Pricing />
         <ContactSection />
-        <FinalCta />
+        {/*not needed right now but we left it just in case we needed it in the future*/}
+        {/* <FinalCta /> */}
       </main>
     </div>
   );

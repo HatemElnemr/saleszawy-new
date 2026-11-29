@@ -14,7 +14,11 @@ import { usePageBlock } from "@/features/landing/hooks/usePageBlock";
 import { splitTitleHighlight } from "@/features/landing/utils/heading";
 import type { ContactBlockData } from "@/types/page-block";
 
-export function ContactSection() {
+interface ContactSectionProps {
+  source?: "home" | "about";
+}
+
+export function ContactSection({ source = "home" }: ContactSectionProps) {
   const { data: contactBlock, isLoading } = usePageBlock<ContactBlockData>(
     "home",
     "contact",
@@ -107,7 +111,7 @@ export function ContactSection() {
               <AboutForm
                 formTitle={contactBlock.form_title}
                 submitLabel={contactBlock.submit_label}
-                source="home"
+                source={source}
                 nameLabel={contactBlock.name_label}
                 namePlaceholder={contactBlock.name_placeholder}
                 phoneLabel={contactBlock.phone_label}

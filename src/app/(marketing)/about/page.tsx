@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { AboutPageContent } from "@/features/about/components/AboutPageContent.client";
+import { ContactSection } from "@/features/landing/components/ContactSection";
 
 export const metadata: Metadata = {
   title: "عن سيلزواي | خبرة في الاتصالات وبرمجيات الأعمال",
@@ -11,5 +12,10 @@ export const metadata: Metadata = {
 };
 
 export default function AboutPage() {
-  return <AboutPageContent />;
+  return (
+    <>
+      <AboutPageContent />
+      <ContactSection source="about" />
+    </>
+  );
 }

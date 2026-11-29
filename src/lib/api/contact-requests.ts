@@ -35,8 +35,25 @@ function isContactRequestResponse(
   return (
     isRecord(value) &&
     typeof value.success === "boolean" &&
-    typeof value.message === "string"
+    typeof value.message === "string" &&
+    (value.data === undefined ||
+      (isRecord(value.data) &&
+        (value.data.whatsapp_url === undefined ||
+          isWhatsAppUrl(value.data.whatsapp_url))))
   );
+}
+
+function isWhatsAppUrl(value: unknown): value is string {
+  if (typeof value !== "string") {
+    return false;
+  }
+
+  try {
+    const url = new URL(value);
+    return url.protocol === "https:" && url.hostname === "wa.me";
+  } catch {
+    return false;
+  }
 }
 
 function isRecord(value: unknown): value is Record<string, unknown> {

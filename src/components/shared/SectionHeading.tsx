@@ -11,6 +11,7 @@ export interface SectionHeadingProps {
   tone?: "primary" | "teal";
   align?: "center" | "start";
   className?: string;
+  titleClassName?: string;
 }
 
 export function SectionHeading({
@@ -21,6 +22,7 @@ export function SectionHeading({
   tone,
   align = "center",
   className,
+  titleClassName,
 }: SectionHeadingProps) {
   return (
     <Reveal
@@ -33,7 +35,12 @@ export function SectionHeading({
       )}
     >
       <Eyebrow tone={tone}>{eyebrow}</Eyebrow>
-      <h2 className="text-3xl font-black leading-[1.3] sm:text-4xl md:text-5xl md:leading-tight">
+      <h2
+        className={cn(
+          "text-3xl font-black leading-[1.3] sm:text-4xl md:text-5xl md:leading-tight",
+          titleClassName,
+        )}
+      >
         {title} {highlight && <span className="text-gradient-brand">{highlight}</span>}
       </h2>
       {subtitle && (

@@ -1,5 +1,6 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { useRef } from "react";
 import {
@@ -12,6 +13,7 @@ import {
 } from "react-icons/lu";
 import { Button } from "@/components/ui/button";
 import { CountUp } from "@/components/motion/CountUp.client";
+import { LazyViewport } from "@/components/motion/LazyViewport.client";
 import { ease } from "@/components/motion/Reveal.client";
 import { usePageBlock } from "@/features/landing/hooks/usePageBlock";
 import {
@@ -19,8 +21,36 @@ import {
   splitTitleHighlight,
 } from "@/features/landing/utils/heading";
 import type { HeroBlockData } from "@/types/page-block";
-import { DashboardMockup } from "./DashboardMockup.client";
-import { SoliOrbit } from "./SoliOrbit.client";
+
+function SoliOrbitPlaceholder() {
+  return (
+    <div
+      aria-hidden="true"
+      className="min-h-60 rounded-3xl border bg-card/50 animate-pulse lg:min-h-[27.5rem]"
+    />
+  );
+}
+
+function DashboardPlaceholder() {
+  return (
+    <div
+      aria-hidden="true"
+      className="min-h-[33rem] rounded-[28px] border bg-card/60 animate-pulse lg:min-h-[30rem]"
+    />
+  );
+}
+
+const SoliOrbit = dynamic(
+  () => import("./SoliOrbit.client").then((module) => module.SoliOrbit),
+  { loading: SoliOrbitPlaceholder },
+);
+const DashboardMockup = dynamic(
+  () =>
+    import("./DashboardMockup.client").then(
+      (module) => module.DashboardMockup,
+    ),
+  { loading: DashboardPlaceholder },
+);
 
 function renderStatValue(rawValue: string | undefined) {
   const parsed = parseStatMetric(rawValue);
@@ -218,7 +248,12 @@ export function Hero() {
           transition={{ duration: 1, delay: 1.25, ease }}
           className="mt-10"
         >
-          <SoliOrbit />
+          <LazyViewport
+            className="mx-auto min-h-60 w-full max-w-[1040px] lg:min-h-[27.5rem]"
+            fallback={<SoliOrbitPlaceholder />}
+          >
+            <SoliOrbit />
+          </LazyViewport>
         </motion.div>
 
         {stats.length > 0 && (
@@ -258,7 +293,13 @@ export function Hero() {
           style={{ rotateX, scale, y }}
           className="relative origin-top [transform-style:preserve-3d]"
         >
-          <DashboardMockup />
+          <LazyViewport
+            className="min-h-[33rem] lg:min-h-[30rem]"
+            rootMargin="400px 0px"
+            fallback={<DashboardPlaceholder />}
+          >
+            <DashboardMockup />
+          </LazyViewport>
 
           <motion.div
             initial={{ opacity: 0, x: 30 }}

@@ -205,7 +205,8 @@ export default async function BlogPage({ searchParams }: BlogPageProps) {
                         alt={post.title}
                         width={56}
                         height={56}
-                        unoptimized
+                        sizes="56px"
+                        loading="lazy"
                         className="size-full object-cover transition-transform group-hover:scale-110"
                       />
                     </div>

@@ -165,7 +165,8 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
             alt={post.title}
             width={1200}
             height={675}
-            unoptimized
+            sizes="(min-width: 1024px) 960px, 100vw"
+            preload
             className="size-full object-cover"
           />
         </div>

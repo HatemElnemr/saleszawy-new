@@ -80,7 +80,8 @@ function LogoContent({ logo }: { logo: LogoItem }) {
           alt=""
           width={32}
           height={32}
-          unoptimized
+          sizes="32px"
+          loading="lazy"
           className="size-8 shrink-0 object-contain"
         />
       ) : (

@@ -17,7 +17,8 @@ export function ArticleCard({ article }: ArticleCardProps) {
           alt={article.title}
           width={800}
           height={500}
-          unoptimized
+          sizes="(min-width: 1024px) 28vw, (min-width: 640px) 45vw, calc(100vw - 2rem)"
+          loading="lazy"
           className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
         />
         <div className="absolute inset-0 bg-linear-to-t from-background/70 via-transparent to-transparent pointer-events-none" />

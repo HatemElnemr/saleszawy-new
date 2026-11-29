@@ -55,6 +55,7 @@ export function BeforeAfter() {
         title={title}
         highlight={highlight}
         subtitle={block.subtitle}
+        titleClassName="text-2xl sm:text-3xl md:text-4xl"
       />
 
       <div className="mx-auto mt-8 flex justify-center">
@@ -199,7 +200,7 @@ export function BeforeAfter() {
             >
               {after ? `✅ ${block.after_label}` : `❌ ${block.before_label}`}
             </span>
-            <h3 className="mt-4 text-3xl font-black sm:text-4xl">
+            <h3 className="mt-4 text-2xl font-black sm:text-3xl">
               {after ? block.after_title : block.before_title}
             </h3>
             <ul className="mt-8 flex flex-col gap-4">

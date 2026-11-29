@@ -20,7 +20,8 @@ export function FeaturedPostCard({ post }: FeaturedPostCardProps) {
             alt={post.title}
             width={1200}
             height={675}
-            unoptimized
+            sizes="(min-width: 1024px) 58vw, calc(100vw - 3rem)"
+            preload
             className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
           />
           <div className="absolute inset-0 bg-linear-to-t from-background/80 via-transparent to-transparent pointer-events-none" />

@@ -6,7 +6,9 @@ import type {
 } from "@/types/api";
 
 const DEFAULT_BASE_URL = "https://saleszawy-production.up.railway.app/api/v1";
-const MAX_CONCURRENT_GETS = 4;
+// Home preloads several independent page blocks at once. Keep enough slots
+// warm so lazy sections don't queue behind a small global limit.
+const MAX_CONCURRENT_GETS = 12;
 
 let activeGetRequests = 0;
 const pendingGetRequests: Array<() => void> = [];

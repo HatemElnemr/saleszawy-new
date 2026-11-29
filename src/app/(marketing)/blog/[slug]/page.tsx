@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
-import { cache } from "react";
+import { Suspense, cache } from "react";
 import ReactMarkdown from "react-markdown";
 import { notFound } from "next/navigation";
 import {
@@ -69,7 +69,41 @@ export async function generateMetadata({
   };
 }
 
-export default async function ArticlePage({ params }: ArticlePageProps) {
+function ArticlePageSkeleton() {
+  return (
+    <div className="relative min-h-screen overflow-hidden bg-background pt-24 pb-20">
+      <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+        <div className="mb-6 h-4 w-64 animate-pulse rounded bg-muted" />
+        <div className="mb-8 space-y-4">
+          <div className="h-6 w-32 animate-pulse rounded-full bg-muted" />
+          <div className="h-12 w-3/4 animate-pulse rounded-xl bg-muted" />
+          <div className="h-4 w-full max-w-2xl animate-pulse rounded bg-muted/70" />
+        </div>
+        <div className="mb-10 aspect-[16/9] animate-pulse rounded-3xl bg-muted" />
+        <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
+          <div className="space-y-4 lg:col-span-8">
+            {Array.from({ length: 5 }).map((_, index) => (
+              <div
+                key={index}
+                className="h-5 w-full animate-pulse rounded bg-muted/70"
+              />
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export default function ArticlePage({ params }: ArticlePageProps) {
+  return (
+    <Suspense fallback={<ArticlePageSkeleton />}>
+      <ArticlePageContent params={params} />
+    </Suspense>
+  );
+}
+
+async function ArticlePageContent({ params }: ArticlePageProps) {
   const { slug } = await params;
   const postData = await loadPost(slug);
 

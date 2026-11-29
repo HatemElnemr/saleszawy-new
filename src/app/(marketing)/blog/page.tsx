@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import {
@@ -37,7 +38,38 @@ export interface BlogPageProps {
   }>;
 }
 
-export default async function BlogPage({ searchParams }: BlogPageProps) {
+function BlogPageSkeleton() {
+  return (
+    <div className="relative min-h-screen overflow-hidden bg-background pt-24 pb-20 text-foreground">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="mb-10 border-b border-border pb-8">
+          <div className="h-6 w-40 animate-pulse rounded-full bg-muted" />
+          <div className="mt-4 h-12 w-2/3 max-w-lg animate-pulse rounded-xl bg-muted" />
+          <div className="mt-3 h-4 w-full max-w-xl animate-pulse rounded bg-muted/70" />
+        </div>
+        <div className="h-10 w-full max-w-md animate-pulse rounded-full bg-muted/70" />
+        <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+          {Array.from({ length: 6 }).map((_, index) => (
+            <div
+              key={index}
+              className="h-80 animate-pulse rounded-3xl border bg-card/60"
+            />
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export default function BlogPage({ searchParams }: BlogPageProps) {
+  return (
+    <Suspense fallback={<BlogPageSkeleton />}>
+      <BlogPageContent searchParams={searchParams} />
+    </Suspense>
+  );
+}
+
+async function BlogPageContent({ searchParams }: BlogPageProps) {
   const resolved = await searchParams;
   const currentCategory = resolved["filter[category]"] || "all";
   const searchQuery = resolved.q?.trim() || "";
@@ -68,14 +100,15 @@ export default async function BlogPage({ searchParams }: BlogPageProps) {
   const matchesSearch = (post: (typeof posts)[number]) =>
     !searchQuery ||
     post.title.toLocaleLowerCase().includes(searchQuery.toLocaleLowerCase()) ||
-    post.excerpt.toLocaleLowerCase().includes(searchQuery.toLocaleLowerCase()) ||
+    post.excerpt
+      .toLocaleLowerCase()
+      .includes(searchQuery.toLocaleLowerCase()) ||
     post.tags?.some((tag) =>
       tag.toLocaleLowerCase().includes(searchQuery.toLocaleLowerCase()),
     );
   const showFeatured = Boolean(featuredPost && matchesSearch(featuredPost));
   const filteredArticles = posts.filter(
-    (post) =>
-      post.slug !== featuredPost?.slug && matchesSearch(post),
+    (post) => post.slug !== featuredPost?.slug && matchesSearch(post),
   );
   const recentPosts = posts.slice(0, 4);
 
@@ -91,11 +124,14 @@ export default async function BlogPage({ searchParams }: BlogPageProps) {
               بنك المعرفة واستراتيجيات المبيعات
             </span>
             <h1 className="text-3xl font-black tracking-tight text-heading sm:text-4xl lg:text-5xl">
-              مدونة <span className="text-gradient-brand">سيلزواي للمبيعات الحديثة</span>
+              مدونة{" "}
+              <span className="text-gradient-brand">
+                سيلزواي للمبيعات الحديثة
+              </span>
             </h1>
             <p className="mt-2.5 max-w-2xl text-sm leading-relaxed text-muted-foreground sm:text-base">
-              أحدث المقالات، دراسات الحالة، وتكتيكات أتمتة المبيعات والذكاء الاصطناعي
-              لمساعدتك في بناء منظومة بيع لا تتوقف.
+              أحدث المقالات، دراسات الحالة، وتكتيكات أتمتة المبيعات والذكاء
+              الاصطناعي لمساعدتك في بناء منظومة بيع لا تتوقف.
             </p>
           </div>
 
@@ -119,7 +155,9 @@ export default async function BlogPage({ searchParams }: BlogPageProps) {
           currentCategory={currentCategory}
         />
 
-        {showFeatured && featuredPost && <FeaturedPostCard post={featuredPost} />}
+        {showFeatured && featuredPost && (
+          <FeaturedPostCard post={featuredPost} />
+        )}
 
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
           <div className="space-y-8 lg:col-span-8">
@@ -137,10 +175,7 @@ export default async function BlogPage({ searchParams }: BlogPageProps) {
           </div>
 
           <aside className="space-y-6 lg:col-span-4">
-            <BlogSearchWidget
-              key={searchQuery}
-              currentQuery={searchQuery}
-            />
+            <BlogSearchWidget key={searchQuery} currentQuery={searchQuery} />
 
             <div className="rounded-2xl border border-border bg-card p-5 shadow-card">
               <h3 className="mb-4 flex items-center gap-2 text-sm font-bold text-heading">
@@ -180,10 +215,15 @@ export default async function BlogPage({ searchParams }: BlogPageProps) {
                 جرب سيلزواي مجاناً
               </h3>
               <p className="mb-4 text-xs leading-relaxed text-muted-foreground">
-                ضاعف مبيعات شركتك مع صائد العملاء B2B ومساعد الواتساب الذكي Soli AI.
+                ضاعف مبيعات شركتك مع صائد العملاء B2B ومساعد الواتساب الذكي Soli
+                AI.
               </p>
               <Button asChild variant="brand" size="lg" className="w-full">
-                <Link href="https://saleszawy.com/register_company" target="_blank" rel="noreferrer">
+                <Link
+                  href="https://saleszawy.com/register-company"
+                  target="_blank"
+                  rel="noreferrer"
+                >
                   ابدأ تجربتك المجانية (3 أيام)
                 </Link>
               </Button>
@@ -208,7 +248,7 @@ export default async function BlogPage({ searchParams }: BlogPageProps) {
                         width={56}
                         height={56}
                         sizes="56px"
-                        loading="lazy"
+                        loading="eager"
                         className="size-full object-cover transition-transform group-hover:scale-110"
                       />
                     </div>
@@ -268,11 +308,20 @@ export default async function BlogPage({ searchParams }: BlogPageProps) {
               size="xl"
               className="h-auto min-h-14 w-full whitespace-normal px-3 py-3 text-sm leading-5 sm:h-14 sm:w-auto sm:whitespace-nowrap sm:px-8 sm:py-0 sm:text-base"
             >
-              <Link href="https://saleszawy.com/register_company" target="_blank" rel="noreferrer">
+              <Link
+                href="https://saleszawy.com/register-company"
+                target="_blank"
+                rel="noreferrer"
+              >
                 <LuRocket /> ابدأ تجربتك المجانية الآن (3 أيام مجاناً)
               </Link>
             </Button>
-            <Button asChild variant="soft" size="xl" className="w-full sm:w-auto">
+            <Button
+              asChild
+              variant="soft"
+              size="xl"
+              className="w-full sm:w-auto"
+            >
               <a href={WHATSAPP_URL} target="_blank" rel="noreferrer">
                 تحدث مع مستشار مبيعات
               </a>

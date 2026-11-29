@@ -51,5 +51,5 @@ export const PLANS: PricingPlan[] = [
 
 export const LANDING_PLANS: PricingPlan[] = PLANS.map((plan) => ({
   ...plan,
-  href: `https://saleszawy.com/register_company?plan=${plan.id}`,
+  href: `https://saleszawy.com/register-company?plan=${plan.id}`,
 }));

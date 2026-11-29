@@ -3,24 +3,23 @@ import { AnimatePresence, LayoutGroup, motion } from "framer-motion";
 import { useMemo, useState } from "react";
 import { LuArrowLeft, LuCheck, LuSearch, LuSparkles } from "react-icons/lu";
 import Link from "next/link";
-import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@/components/ui/accordion";
 import { cn } from "@/lib/utils";
 import { Reveal, ease } from "@/components/motion/Reveal.client";
 import { SectionHeading } from "@/components/shared/SectionHeading";
 import { usePageBlock } from "@/features/landing/hooks/usePageBlock";
 import { splitTitleHighlight } from "@/features/landing/utils/heading";
-import type {
-  BlockCta,
-  FeaturesExplorerBlockData,
-} from "@/types/page-block";
+import type { BlockCta, FeaturesExplorerBlockData } from "@/types/page-block";
 import {
   FEATURE_ICONS,
   FEATURE_ICON_FALLBACK,
 } from "@/features/features/data/feature-icons";
-import type {
-  FeatureCategoryDto,
-  FeatureDto,
-} from "@/features/features/types";
+import type { FeatureCategoryDto, FeatureDto } from "@/features/features/types";
 
 const pad = (n: number) => String(n).padStart(2, "0");
 const EMPTY_FEATURES: FeatureDto[] = [];
@@ -38,9 +37,7 @@ export function Capabilities() {
   } = usePageBlock<FeaturesExplorerBlockData>("home", "features_explorer");
   const categories = explorerBlock?.categories ?? EMPTY_CATEGORIES;
   const features = explorerBlock?.items ?? EMPTY_FEATURES;
-  const selectedCategory = categories.some(
-    (category) => category.slug === cat,
-  )
+  const selectedCategory = categories.some((category) => category.slug === cat)
     ? cat
     : "all";
 
@@ -80,7 +77,10 @@ export function Capabilities() {
 
   return (
     <section id="capabilities" className="relative px-4 py-16 sm:px-6 lg:px-8">
-      <div aria-hidden className="absolute inset-x-0 top-24 -z-10 mx-auto h-125 max-w-5xl rounded-full bg-gradient-brand-soft opacity-70 blur-3xl" />
+      <div
+        aria-hidden
+        className="absolute inset-x-0 top-24 -z-10 mx-auto h-125 max-w-5xl rounded-full bg-gradient-brand-soft opacity-70 blur-3xl"
+      />
       {explorerBlock ? (
         <SectionHeading
           eyebrow={explorerBlock.eyebrow}
@@ -343,7 +343,7 @@ function Preview({
   const Icon = FEATURE_ICONS[feature.icon] ?? FEATURE_ICON_FALLBACK;
   const flow = feature.how_it_works.map((step) => step.title);
   const ctaLabel = feature.cta.label || cta?.label;
-  const ctaUrl = "https://saleszawy.com/register_company";
+  const ctaUrl = "https://saleszawy.com/register-company";
 
   return (
     <motion.div
@@ -353,48 +353,113 @@ function Preview({
       transition={{ duration: 0.45, ease }}
       className="beam-border relative overflow-hidden rounded-[2rem] border bg-card p-8 shadow-float"
     >
-      <div aria-hidden className="absolute inset-0 bg-grid opacity-60 mask-fade-b" />
-      <div aria-hidden className="absolute -top-24 -left-24 size-72 rounded-full bg-teal-soft blur-3xl" />
-      <div aria-hidden className="absolute -bottom-24 -right-24 size-72 rounded-full bg-primary-soft blur-3xl" />
+      <div
+        aria-hidden
+        className="absolute inset-0 bg-grid opacity-60 mask-fade-b"
+      />
+      <div
+        aria-hidden
+        className="absolute -top-24 -left-24 size-72 rounded-full bg-teal-soft blur-3xl"
+      />
+      <div
+        aria-hidden
+        className="absolute -bottom-24 -right-24 size-72 rounded-full bg-primary-soft blur-3xl"
+      />
 
       <div className="relative flex items-center justify-between">
-        <span className="rounded-full bg-teal-tint px-3 py-1 text-xs font-bold text-teal">{feature.category.name}</span>
-        <span className="font-en text-sm font-bold text-muted-foreground"><span className="text-heading">{pad(index)}</span> / {pad(total)}</span>
+        <span className="rounded-full bg-teal-tint px-3 py-1 text-xs font-bold text-teal">
+          {feature.category.name}
+        </span>
+        <span className="font-en text-sm font-bold text-muted-foreground">
+          <span className="text-heading">{pad(index)}</span> / {pad(total)}
+        </span>
       </div>
 
       <div className="relative mx-auto my-8 grid size-44 place-items-center">
-        <motion.div animate={{ rotate: 360 }} transition={{ duration: 24, repeat: Infinity, ease: "linear" }} className="absolute inset-0 rounded-full border border-dashed border-primary-soft">
+        <motion.div
+          animate={{ rotate: 360 }}
+          transition={{ duration: 24, repeat: Infinity, ease: "linear" }}
+          className="absolute inset-0 rounded-full border border-dashed border-primary-soft"
+        >
           <span className="absolute -top-1 left-1/2 size-2.5 -translate-x-1/2 rounded-full bg-teal" />
           <span className="absolute top-1/2 -right-1 size-2 -translate-y-1/2 rounded-full bg-primary" />
         </motion.div>
-        <motion.div animate={{ rotate: -360 }} transition={{ duration: 16, repeat: Infinity, ease: "linear" }} className="absolute inset-5 rounded-full border border-teal-soft">
+        <motion.div
+          animate={{ rotate: -360 }}
+          transition={{ duration: 16, repeat: Infinity, ease: "linear" }}
+          className="absolute inset-5 rounded-full border border-teal-soft"
+        >
           <span className="absolute -bottom-1 left-1/2 size-2 -translate-x-1/2 rounded-full bg-primary-light" />
         </motion.div>
-        <motion.span animate={{ scale: [1, 1.5], opacity: [0.45, 0] }} transition={{ duration: 2.2, repeat: Infinity, ease: "easeOut" }} className="absolute size-24 rounded-3xl bg-primary-soft" />
-        <motion.div initial={{ scale: 0.6, rotate: -12 }} animate={{ scale: 1, rotate: 0 }} transition={{ type: "spring", stiffness: 220, damping: 14 }} className="relative grid size-24 place-items-center rounded-3xl bg-gradient-brand text-primary-foreground shadow-glow-primary">
+        <motion.span
+          animate={{ scale: [1, 1.5], opacity: [0.45, 0] }}
+          transition={{ duration: 2.2, repeat: Infinity, ease: "easeOut" }}
+          className="absolute size-24 rounded-3xl bg-primary-soft"
+        />
+        <motion.div
+          initial={{ scale: 0.6, rotate: -12 }}
+          animate={{ scale: 1, rotate: 0 }}
+          transition={{ type: "spring", stiffness: 220, damping: 14 }}
+          className="relative grid size-24 place-items-center rounded-3xl bg-gradient-brand text-primary-foreground shadow-glow-primary"
+        >
           <Icon className="size-11" strokeWidth={1.8} />
         </motion.div>
       </div>
 
       <div className="relative text-center">
         <h3 className="text-2xl font-black leading-snug">{feature.title}</h3>
-        <p className="mx-auto mt-3 max-w-md text-sm leading-7 text-muted-foreground">{feature.description}</p>
+        <p className="mx-auto mt-3 max-w-md text-sm leading-7 text-muted-foreground">
+          {feature.description}
+        </p>
       </div>
 
       <div className="relative mt-8 rounded-2xl border bg-background/80 p-5 backdrop-blur">
-        <p className="flex items-center gap-2 text-xs font-extrabold text-muted-foreground"><LuSparkles className="size-3.5 text-teal" /> كيف تعمل</p>
+        <p className="flex items-center gap-2 text-xs font-extrabold text-muted-foreground">
+          <LuSparkles className="size-3.5 text-teal" /> كيف تعمل
+        </p>
         <div className="mt-4 flex items-center">
           {flow.map((step, i) => (
-            <div key={`${step}-${i}`} className="flex flex-1 items-center last:flex-none">
-              <motion.div initial={{ opacity: 0, scale: 0.6 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 0.25 + i * 0.35, type: "spring", stiffness: 300, damping: 18 }} className="flex flex-col items-center gap-2">
-                <span className={cn("grid size-10 place-items-center rounded-full font-en text-sm font-black", i === flow.length - 1 ? "bg-teal text-teal-foreground shadow-glow-teal" : "border bg-card text-primary")}>
-                  {i === flow.length - 1 ? <LuCheck className="size-4" strokeWidth={3} /> : i + 1}
+            <div
+              key={`${step}-${i}`}
+              className="flex flex-1 items-center last:flex-none"
+            >
+              <motion.div
+                initial={{ opacity: 0, scale: 0.6 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{
+                  delay: 0.25 + i * 0.35,
+                  type: "spring",
+                  stiffness: 300,
+                  damping: 18,
+                }}
+                className="flex flex-col items-center gap-2"
+              >
+                <span
+                  className={cn(
+                    "grid size-10 place-items-center rounded-full font-en text-sm font-black",
+                    i === flow.length - 1
+                      ? "bg-teal text-teal-foreground shadow-glow-teal"
+                      : "border bg-card text-primary",
+                  )}
+                >
+                  {i === flow.length - 1 ? (
+                    <LuCheck className="size-4" strokeWidth={3} />
+                  ) : (
+                    i + 1
+                  )}
                 </span>
-                <span className="whitespace-nowrap text-xs font-bold text-heading">{step}</span>
+                <span className="whitespace-nowrap text-xs font-bold text-heading">
+                  {step}
+                </span>
               </motion.div>
               {i < flow.length - 1 && (
                 <div className="relative mx-2 mb-6 h-0.5 flex-1 overflow-hidden rounded-full bg-border">
-                  <motion.span initial={{ scaleX: 0 }} animate={{ scaleX: 1 }} transition={{ delay: 0.4 + i * 0.35, duration: 0.5, ease }} className="absolute inset-0 origin-right bg-gradient-brand" />
+                  <motion.span
+                    initial={{ scaleX: 0 }}
+                    animate={{ scaleX: 1 }}
+                    transition={{ delay: 0.4 + i * 0.35, duration: 0.5, ease }}
+                    className="absolute inset-0 origin-right bg-gradient-brand"
+                  />
                 </div>
               )}
             </div>
@@ -403,8 +468,12 @@ function Preview({
       </div>
 
       {ctaLabel && (
-        <Link href={ctaUrl} className="group relative mt-6 flex items-center justify-center gap-2 text-sm font-extrabold text-primary">
-          {ctaLabel} <LuArrowLeft className="size-4 transition-transform group-hover:-translate-x-1" />
+        <Link
+          href={ctaUrl}
+          className="group relative mt-6 flex items-center justify-center gap-2 text-sm font-extrabold text-primary"
+        >
+          {ctaLabel}{" "}
+          <LuArrowLeft className="size-4 transition-transform group-hover:-translate-x-1" />
         </Link>
       )}
     </motion.div>

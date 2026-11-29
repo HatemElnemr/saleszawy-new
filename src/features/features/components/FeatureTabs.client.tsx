@@ -97,8 +97,7 @@ export function FeatureTabs() {
               />
             ))
           : filteredFeatures.map((feature, index) => {
-              const Icon =
-                FEATURE_ICONS[feature.icon] ?? FEATURE_ICON_FALLBACK;
+              const Icon = FEATURE_ICONS[feature.icon] ?? FEATURE_ICON_FALLBACK;
               return (
                 <motion.article
                   key={feature.id}
@@ -124,7 +123,7 @@ export function FeatureTabs() {
                     </p>
                   </div>
                   <Link
-                    href="https://saleszawy.com/register_company"
+                    href="https://saleszawy.com/register-company"
                     target="_blank"
                     rel="noreferrer"
                     className="flex items-center gap-2 border-t border-border pt-4 text-sm font-bold text-primary"
@@ -147,7 +146,8 @@ export function FeatureTabs() {
           جاهز لنقل مبيعاتك إلى المستوى التالي؟
         </h2>
         <p className="mx-auto mb-6 max-w-xl text-muted-foreground">
-          ابدأ الآن تجربتك المجانية واكتشف كيف يغير سيلزواي طريقة عمل فريقك بالكامل.
+          ابدأ الآن تجربتك المجانية واكتشف كيف يغير سيلزواي طريقة عمل فريقك
+          بالكامل.
         </p>
         <Link
           href="/about"

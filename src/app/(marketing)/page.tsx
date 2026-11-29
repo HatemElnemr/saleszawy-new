@@ -3,6 +3,7 @@ import { Hero } from "@/features/landing/components/Hero.client";
 import { Features } from "@/features/landing/components/Features";
 import { Pbx } from "@/features/landing/components/PbxSection";
 import { HomeDeferredSection } from "@/features/landing/components/HomeDeferredSections.client";
+import { HomeBlockPrefetcher } from "@/features/landing/components/HomeBlockPrefetcher.client";
 // import { StatsBand } from "@/features/landing/components/StatsBandSection";
 // import { FinalCta } from "@/features/landing/components/FinalCta.client";
 
@@ -34,6 +35,7 @@ export default function Page() {
   return (
     <div className="relative">
       <main>
+        <HomeBlockPrefetcher />
         <Hero />
         <HomeDeferredSection section="beforeAfter" />
         <HomeDeferredSection section="comparison" />

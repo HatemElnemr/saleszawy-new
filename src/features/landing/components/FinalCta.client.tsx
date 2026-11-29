@@ -20,11 +20,28 @@ function isExternalUrl(url: string): boolean {
   return /^https?:\/\//i.test(url);
 }
 
+// The CTA block is not available on the API yet. Keep a local fallback so
+// this section can be enabled later without depending on a missing endpoint.
+const FALLBACK_CTA_BLOCK: CtaBlockData = {
+  title: "ابدأ اليوم وحوّل محادثاتك إلى صفقات مغلقة",
+  subtitle:
+    "جرّب سيلزواي مجاناً لمدة 3 أيام بكامل الميزات، ودع Soli AI يتولى متابعة عملائك.",
+  primary_cta: {
+    label: "ابدأ تجربتك المجانية",
+    url: "/register",
+  },
+  secondary_cta: {
+    label: "تحدث مع مستشار مبيعات",
+    url: "#contact",
+  },
+};
+
 export function FinalCta() {
-  const { data: ctaBlock, isLoading } = usePageBlock<CtaBlockData>(
+  const { data: apiCtaBlock, isLoading } = usePageBlock<CtaBlockData>(
     "home",
     "cta",
   );
+  const ctaBlock = apiCtaBlock ?? FALLBACK_CTA_BLOCK;
 
   if (isLoading && !ctaBlock) {
     return (

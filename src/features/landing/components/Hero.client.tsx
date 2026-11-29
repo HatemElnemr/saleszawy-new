@@ -211,10 +211,7 @@ export function Hero() {
                   className="w-full sm:w-auto"
                 >
                   <a
-                    href={
-                      
-                      "https://saleszawy.com/register_company"
-                    }
+                    href={"https://saleszawy.com/register-company"}
                     target="_blank"
                     rel="noreferrer"
                   >

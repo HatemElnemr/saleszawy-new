@@ -45,7 +45,10 @@ export interface ProblemSolutionBlockData {
   before_label: string;
   after_label: string;
   after_title: string;
+  before_title: string;
   points: string[];
+  before_points: string[];
+  before_bubbles: string[];
 }
 
 export interface ShowcaseItem {

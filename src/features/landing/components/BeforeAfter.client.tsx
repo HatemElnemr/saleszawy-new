@@ -8,7 +8,10 @@ import { SectionHeading } from "@/components/shared/SectionHeading";
 import { ease } from "@/components/motion/Reveal.client";
 import { usePageBlock } from "@/features/landing/hooks/usePageBlock";
 import { splitTitleHighlight } from "@/features/landing/utils/heading";
-import { BEFORE_POINTS, CHAOS_MESSAGES, UNIFIED_INBOX_ROWS } from "@/features/landing/data/mock";
+import {
+  CHAOS_MESSAGE_POSITIONS,
+  UNIFIED_INBOX_ROWS,
+} from "@/features/landing/data/mock";
 import type { ProblemSolutionBlockData } from "@/types/page-block";
 
 export function BeforeAfter() {
@@ -41,7 +44,9 @@ export function BeforeAfter() {
 
   const { title, highlight } = splitTitleHighlight(block.title);
   const afterPoints = block.points ?? [];
-  const activePoints = after ? afterPoints : BEFORE_POINTS;
+  const beforePoints = block.before_points ?? [];
+  const beforeBubbles = block.before_bubbles ?? [];
+  const activePoints = after ? afterPoints : beforePoints;
 
   return (
     <section className="relative px-4 py-16 sm:px-6 lg:px-8">
@@ -103,28 +108,35 @@ export function BeforeAfter() {
                 className="absolute inset-0"
                 exit={{ opacity: 0 }}
               >
-                {CHAOS_MESSAGES.map((c, i) => (
-                  <motion.div
-                    key={c.t}
-                    initial={{ opacity: 0, scale: 0.6, rotate: 0 }}
-                    animate={{
-                      opacity: 1,
-                      scale: 1,
-                      rotate: c.r,
-                      y: [0, -6, 0],
-                    }}
-                    transition={{
-                      delay: i * 0.08,
-                      duration: 0.5,
-                      y: { repeat: Infinity, duration: 3 + i * 0.4 },
-                    }}
-                    style={{ right: c.x, top: c.y }}
-                    className="absolute flex items-center gap-2 rounded-2xl border border-destructive/20 bg-card px-4 py-2.5 text-sm font-bold text-heading shadow-card"
-                  >
-                    <span className="size-2 rounded-full bg-destructive" />
-                    {c.t}
-                  </motion.div>
-                ))}
+                {beforeBubbles.map((message, i) => {
+                  const position =
+                    CHAOS_MESSAGE_POSITIONS[
+                      i % CHAOS_MESSAGE_POSITIONS.length
+                    ];
+
+                  return (
+                    <motion.div
+                      key={`${message}-${i}`}
+                      initial={{ opacity: 0, scale: 0.6, rotate: 0 }}
+                      animate={{
+                        opacity: 1,
+                        scale: 1,
+                        rotate: position.r,
+                        y: [0, -6, 0],
+                      }}
+                      transition={{
+                        delay: i * 0.08,
+                        duration: 0.5,
+                        y: { repeat: Infinity, duration: 3 + i * 0.4 },
+                      }}
+                      style={{ right: position.x, top: position.y }}
+                      className="absolute flex items-center gap-2 rounded-2xl border border-destructive/20 bg-card px-4 py-2.5 text-sm font-bold text-heading shadow-card"
+                    >
+                      <span className="size-2 rounded-full bg-destructive" />
+                      {message}
+                    </motion.div>
+                  );
+                })}
               </motion.div>
             ) : (
               <motion.div
@@ -188,7 +200,7 @@ export function BeforeAfter() {
               {after ? `✅ ${block.after_label}` : `❌ ${block.before_label}`}
             </span>
             <h3 className="mt-4 text-3xl font-black sm:text-4xl">
-              {after ? block.after_title : block.before_label}
+              {after ? block.after_title : block.before_title}
             </h3>
             <ul className="mt-8 flex flex-col gap-4">
               {activePoints.map((t, idx) => (

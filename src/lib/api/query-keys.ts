@@ -5,7 +5,11 @@ export const queryKeys = {
   },
   posts: {
     all: ["posts"] as const,
-    list: (params?: { category?: string; page?: number; limit?: number }) =>
+    list: (params?: {
+      category?: string;
+      page?: number;
+      limit?: number;
+    }) =>
       ["posts", "list", params ?? {}] as const,
     detail: (slug: string) => ["posts", "detail", slug] as const,
   },

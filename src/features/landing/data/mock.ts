@@ -69,12 +69,6 @@ export const SOLI_CHIPS: Array<{ x: number; y: number; r: number; w: number; ico
   { x: 748, y: 361, r: -3, w: 205, icon: LuBot, title: "Soli رد تلقائياً", sub: "خلال 1.2 ثانية", tone: "teal", delay: 0.65 },
 ];
 
-export const CONSULTATION_PERKS = [
-  "عرض توضيحي مخصص لطبيعة نشاطك وفروعك",
-  "ترشيح الباقة الأنسب لحجم فريق المبيعات",
-  "إجابة فورية حول الربط والعمولات والذكاء الاصطناعي",
-];
-
 export const FEATURE_INBOX_ROWS = [
   { n: "سارة أحمد", m: "مرحبًا، أبحث عن خدمة لتنظيم تواصل فريقنا مع العملاء.", t: "09:41", tag: "جديدة" },
   { n: "متجر الريان", m: "هل الطلب جاهز للتوصيل؟", t: "09:20" },

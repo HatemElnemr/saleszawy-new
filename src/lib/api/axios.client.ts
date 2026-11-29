@@ -255,3 +255,22 @@ export async function postApi<TResponse, TBody = unknown>(
     throw normalizeError(error);
   }
 }
+
+export async function postApiRaw<TResponse, TBody = unknown>(
+  endpoint: string,
+  body?: TBody,
+  options: AxiosRequestOptions = {}
+): Promise<TResponse> {
+  try {
+    const response = await axiosInstance.post<unknown>(endpoint, body, {
+      params: options.params,
+      signal: options.signal,
+      timeout: options.timeoutMs,
+      headers: options.headers,
+    });
+
+    return response.data as TResponse;
+  } catch (error) {
+    throw normalizeError(error);
+  }
+}

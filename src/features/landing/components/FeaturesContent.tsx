@@ -1,5 +1,3 @@
-"use client";
-import { motion } from "framer-motion";
 import { MockFrame } from "react-mockframe";
 import "react-mockframe/styles/mockframe.css";
 import type { ReactNode } from "react";
@@ -10,20 +8,21 @@ import {
   LuCheck,
   LuFileSpreadsheet,
   LuInbox,
+  LuMessageCircle,
   LuMessageSquareText,
   LuPhone,
   LuPhoneOff,
   LuSearch,
+  LuSend,
   LuSparkles,
   LuStar,
   LuTicket,
   LuWebhook,
 } from "react-icons/lu";
 import { cn } from "@/lib/utils";
-import { Reveal, ease } from "@/components/motion/Reveal.client";
+import { Reveal } from "@/components/motion/Reveal.client";
 import { SectionHeading } from "@/components/shared/SectionHeading";
 import { SpotlightCard } from "@/components/motion/SpotlightCard.client";
-import { usePageBlock } from "@/features/landing/hooks/usePageBlock";
 import { splitTitleHighlight } from "@/features/landing/utils/heading";
 import type { ShowcaseBlockData } from "@/types/page-block";
 import {
@@ -84,12 +83,6 @@ function Feature({
   );
 }
 
-const inView = {
-  initial: { opacity: 0, y: 14 },
-  whileInView: { opacity: 1, y: 0 },
-  viewport: { once: true },
-};
-
 function InboxVisual() {
   const rows = FEATURE_INBOX_ROWS;
   return (
@@ -101,10 +94,8 @@ function InboxVisual() {
         <LuSearch className="size-3.5 text-muted-foreground" />
       </div>
       {rows.map((r, i) => (
-        <motion.div
+        <div
           key={r.n}
-          {...inView}
-          transition={{ delay: i * 0.12, ease }}
           className={cn(
             "flex items-center gap-2.5 rounded-xl p-2",
             i === 0 && "bg-primary-tint",
@@ -116,7 +107,9 @@ function InboxVisual() {
           </span>
           <div className="min-w-0 flex-1">
             <p className="text-xs font-bold text-heading">{r.n}</p>
-            <p className="truncate text-xs text-muted-foreground md:text-[11px]">{r.m}</p>
+            <p className="truncate text-xs text-muted-foreground md:text-[11px]">
+              {r.m}
+            </p>
           </div>
           <div className="flex flex-col items-end gap-1">
             <span className="font-en text-[10px] text-muted-foreground">
@@ -128,7 +121,7 @@ function InboxVisual() {
               </span>
             )}
           </div>
-        </motion.div>
+        </div>
       ))}
       <div className="mt-auto flex items-center justify-between rounded-xl border border-dashed bg-background px-3 py-2 text-xs md:text-[11px]">
         <span className="text-muted-foreground">
@@ -148,44 +141,37 @@ function AiVisual() {
   };
   return (
     <div className="flex h-full flex-col justify-center gap-2.5">
-      <motion.div
-        {...inView}
+      <div
         className="self-start rounded-2xl rounded-ss-sm bg-card px-3 py-2 text-xs font-semibold text-heading shadow-card"
       >
         هل يتوفر موعد يوم الخميس مساءً؟
-      </motion.div>
-      <motion.div
-        {...inView}
-        transition={{ delay: 0.2 }}
+      </div>
+      <div
         className="flex items-center gap-1.5 text-xs font-bold text-muted-foreground md:text-[11px]"
       >
         <LuSparkles className="size-3.5 animate-pulse text-primary" /> يبحث في
         مصادر مؤسستك…
-      </motion.div>
-      <motion.div
-        {...inView}
-        transition={{ delay: 0.35 }}
+      </div>
+      <div
         className="flex flex-wrap gap-1.5"
       >
         {FEATURE_AI_SOURCES.map((source) => {
           const Icon = sourceIcons[source.icon as keyof typeof sourceIcons];
           return (
-          <span
-            key={source.label}
-            className="flex items-center gap-1 rounded-lg border bg-card px-2 py-1 text-xs font-bold text-muted-foreground md:text-[10px]"
-          >
-            <Icon className="size-3" /> {source.label}
-          </span>
+            <span
+              key={source.label}
+              className="flex items-center gap-1 rounded-lg border bg-card px-2 py-1 text-xs font-bold text-muted-foreground md:text-[10px]"
+            >
+              <Icon className="size-3" /> {source.label}
+            </span>
           );
         })}
-      </motion.div>
-      <motion.div
-        {...inView}
-        transition={{ delay: 0.55 }}
+      </div>
+      <div
         className="self-end rounded-2xl rounded-se-sm bg-primary px-3 py-2 text-xs font-semibold leading-6 text-primary-foreground shadow-glow-primary"
       >
         نعم، يتوفر موعد الخميس الساعة 6:00 م. هل أؤكده لك؟
-      </motion.div>
+      </div>
     </div>
   );
 }
@@ -211,13 +197,11 @@ function BookingVisual() {
           </span>
         ))}
       </div>
-      <motion.div
-        {...inView}
-        transition={{ delay: 0.3 }}
+      <div
         className="mt-3 flex items-center justify-center gap-1.5 rounded-lg bg-teal-tint py-2 text-xs font-bold text-teal"
       >
         <LuCheck className="size-3.5" /> تم تأكيد الحجز
-      </motion.div>
+      </div>
     </div>
   );
 }
@@ -233,24 +217,17 @@ function PipelineVisual() {
           </span>
           <div className="h-8 rounded-lg border border-dashed" />
           {i === 1 && (
-            <motion.div
-              initial={{ x: 0 }}
-              whileInView={{ x: [0, 0, -110, -110] }}
-              viewport={{ once: true }}
-              transition={{
-                duration: 2.4,
-                delay: 0.6,
-                times: [0, 0.3, 0.7, 1],
-                ease,
-              }}
+            <div
               className="relative z-10 rounded-lg border border-primary-soft bg-card p-2 shadow-float"
             >
-              <p className="text-xs font-bold text-heading md:text-[10px]">اشتراك سنوي</p>
+              <p className="text-xs font-bold text-heading md:text-[10px]">
+                اشتراك سنوي
+              </p>
               <p className="font-en text-xs font-black text-primary">$1,200</p>
               <p className="mt-1 flex items-center gap-1 text-xs text-muted-foreground md:text-[9px]">
                 <LuSparkles className="size-2.5 text-primary" /> أنشأه AI · أحمد
               </p>
-            </motion.div>
+            </div>
           )}
           <div className="h-8 rounded-lg border border-dashed" />
         </div>
@@ -276,15 +253,11 @@ function TicketVisual() {
           قيد المعالجة
         </span>
         <LuArrowLeft className="size-3 text-muted-foreground" />
-        <motion.span
-          initial={{ opacity: 0.3, scale: 0.9 }}
-          whileInView={{ opacity: 1, scale: 1 }}
-          viewport={{ once: true }}
-          transition={{ delay: 0.6 }}
+        <span
           className="rounded-full bg-teal px-2 py-1 text-xs font-bold text-teal-foreground md:text-[10px]"
         >
           تم الحل ✓
-        </motion.span>
+        </span>
       </div>
     </div>
   );
@@ -301,7 +274,7 @@ function IntegrationsVisual() {
         aria-hidden
       >
         {[30, 70, 130, 170].map((y, i) => (
-          <motion.path
+          <path
             key={i}
             d={`M200 100 C ${i % 2 ? 260 : 140} 100, ${i % 2 ? 300 : 100} ${y}, ${i % 2 ? 360 : 40} ${y}`}
             fill="none"
@@ -309,10 +282,6 @@ function IntegrationsVisual() {
             strokeOpacity="0.35"
             strokeWidth="1.5"
             strokeDasharray="4 4"
-            initial={{ pathLength: 0 }}
-            whileInView={{ pathLength: 1 }}
-            viewport={{ once: true }}
-            transition={{ duration: 1.2, delay: i * 0.15 }}
           />
         ))}
       </svg>
@@ -321,10 +290,8 @@ function IntegrationsVisual() {
       </div>
       <div className="absolute inset-0 grid grid-cols-2 content-between gap-y-3 py-1 sm:grid-cols-3">
         {items.map((t, i) => (
-          <motion.span
+          <span
             key={t}
-            {...inView}
-            transition={{ delay: 0.2 + i * 0.08 }}
             className={cn(
               "w-fit rounded-xl border bg-card px-3 py-1.5 text-xs font-extrabold text-heading shadow-card",
               i % 2 ? "justify-self-start" : "justify-self-end",
@@ -332,7 +299,7 @@ function IntegrationsVisual() {
             )}
           >
             {t}
-          </motion.span>
+          </span>
         ))}
       </div>
     </div>
@@ -345,15 +312,9 @@ function RatingVisual() {
       <p className="text-sm font-extrabold text-heading">قيّم خدمتنا</p>
       <div className="mt-3 flex gap-1" dir="ltr">
         {[0, 1, 2, 3, 4].map((i) => (
-          <motion.span
-            key={i}
-            initial={{ scale: 0, rotate: -40 }}
-            whileInView={{ scale: 1, rotate: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.2 + i * 0.1, type: "spring" }}
-          >
+          <span key={i}>
             <LuStar className="size-7 fill-amber text-amber" />
-          </motion.span>
+          </span>
         ))}
       </div>
       <span className="mt-3 rounded-full bg-teal-tint px-3 py-1 text-xs font-bold text-teal">
@@ -371,16 +332,32 @@ interface ShowcaseSlot {
 }
 
 const SHOWCASE_SLOTS: ShowcaseSlot[] = [
-  { icon: LuInbox, renderVisual: () => <InboxVisual />, wrapperClass: "md:col-span-2" },
+  {
+    icon: LuInbox,
+    renderVisual: () => <InboxVisual />,
+    wrapperClass: "md:col-span-2",
+  },
   { icon: LuSparkles, renderVisual: () => <AiVisual />, delay: 0.1 },
   { icon: LuCalendarCheck, renderVisual: () => <BookingVisual /> },
-  { icon: LuMessageSquareText, renderVisual: () => <PipelineVisual />, delay: 0.1 },
+  {
+    icon: LuMessageSquareText,
+    renderVisual: () => <PipelineVisual />,
+    delay: 0.1,
+  },
   { icon: LuTicket, renderVisual: () => <TicketVisual />, delay: 0.2 },
-  { icon: LuWebhook, renderVisual: () => <IntegrationsVisual />, wrapperClass: "md:col-span-2", delay: 0.1 },
+  {
+    icon: LuWebhook,
+    renderVisual: () => <IntegrationsVisual />,
+    wrapperClass: "md:col-span-2",
+    delay: 0.1,
+  },
   { icon: LuStar, renderVisual: () => <RatingVisual />, delay: 0.1 },
 ];
 
-function splitFooterText(footerText: string): { headline: string; body: string } {
+function splitFooterText(footerText: string): {
+  headline: string;
+  body: string;
+} {
   const dotIdx = footerText.indexOf(". ");
   if (dotIdx !== -1) {
     return {
@@ -391,34 +368,69 @@ function splitFooterText(footerText: string): { headline: string; body: string }
   return { headline: footerText, body: "" };
 }
 
-export function Features() {
-  const { data: showcaseBlock, isLoading } =
-    usePageBlock<ShowcaseBlockData>("home", "showcase");
-
-  if (isLoading && !showcaseBlock) {
-    return (
-      <section id="features" className="relative px-4 py-16 sm:px-6 lg:px-8">
-        <div className="absolute inset-x-0 top-0 -z-10 h-150 bg-sky" />
-        <div className="mx-auto flex max-w-3xl flex-col items-center gap-4">
-          <div className="h-7 w-40 animate-pulse rounded-full bg-card" />
-          <div className="h-12 w-80 animate-pulse rounded-2xl bg-card" />
-          <div className="h-8 w-full max-w-xl animate-pulse rounded-xl bg-card/70" />
+function WhatsAppPreviewScreen() {
+  return (
+    <div
+      className="flex h-full flex-col overflow-hidden bg-[#eaf1e9] text-right font-sans"
+      dir="rtl"
+    >
+      <div className="flex items-center gap-2 bg-success px-2.5 py-3 text-primary-foreground">
+        <span className="grid size-7 shrink-0 place-items-center rounded-full bg-primary-foreground/20 text-xs font-black">
+          س
+        </span>
+        <div className="min-w-0 flex-1">
+          <p className="truncate text-[10px] font-extrabold">سارة أحمد</p>
+          <p className="text-[8px] opacity-80">متصلة الآن</p>
         </div>
-        <div className="mx-auto mt-8 grid max-w-7xl gap-5 md:grid-cols-2 xl:grid-cols-3">
-          {[0, 1, 2, 3, 4, 5].map((idx) => (
-            <div
-              key={idx}
-              className={cn(
-                "h-96 animate-pulse rounded-3xl border bg-card/70",
-                idx === 0 && "md:col-span-2",
-              )}
-            />
-          ))}
-        </div>
-      </section>
-    );
-  }
+        <LuPhone className="size-3.5" />
+      </div>
 
+      <div className="flex flex-1 flex-col gap-2 p-2">
+        <p className="mx-auto rounded-full bg-card/80 px-2.5 py-1 text-[8px] font-bold text-muted-foreground shadow-sm">
+          اليوم
+        </p>
+        <div className="max-w-[88%] self-start rounded-xl rounded-ss-sm bg-card px-2.5 py-2 text-[9px] leading-4 text-heading shadow-sm">
+          مرحباً، أود معرفة تفاصيل العرض المناسب لفريقي.
+          <span className="mt-1 block text-left font-en text-[7px] text-muted-foreground">
+            10:24
+          </span>
+        </div>
+        <div className="max-w-[88%] self-end rounded-xl rounded-se-sm bg-success/15 px-2.5 py-2 text-[9px] leading-4 text-heading shadow-sm">
+          أهلاً سارة! يسعدني مساعدتك. كم عدد أفراد فريق المبيعات؟
+          <span className="mt-1 block text-left font-en text-[7px] text-muted-foreground">
+            10:25
+          </span>
+        </div>
+        <div className="max-w-[88%] self-start rounded-xl rounded-ss-sm bg-card px-2.5 py-2 text-[9px] leading-4 text-heading shadow-sm">
+          لدينا 8 موظفين ونحتاج إلى متابعة المكالمات والرسائل.
+          <span className="mt-1 block text-left font-en text-[7px] text-muted-foreground">
+            10:26
+          </span>
+        </div>
+        <div className="max-w-[88%] self-end rounded-xl rounded-se-sm bg-success/15 px-2.5 py-2 text-[9px] leading-4 text-heading shadow-sm">
+          تمام، أرسلت لك التفاصيل وسأتابع معك هنا.
+          <span className="mt-1 block text-left font-en text-[7px] text-muted-foreground">
+            10:26
+          </span>
+        </div>
+      </div>
+
+      <div className="flex items-center gap-2 border-t border-border/60 bg-card p-2">
+        <LuMessageCircle className="size-3.5 shrink-0 text-success" />
+        <span className="flex-1 rounded-full bg-muted px-2.5 py-1.5 text-[8px] text-muted-foreground">
+          اكتب رسالة...
+        </span>
+        <LuSend className="size-3.5 shrink-0 text-success" />
+      </div>
+    </div>
+  );
+}
+
+export function FeaturesContent({
+  showcaseBlock,
+}: {
+  showcaseBlock: ShowcaseBlockData | null;
+}) {
   if (!showcaseBlock) {
     return null;
   }
@@ -462,13 +474,18 @@ export function Features() {
           );
         })}
 
-        <div className="hidden min-w-0 max-w-xl xl:row-span-2 xl:block">
-          <div className="w-full max-w-65 transform-gpu">
+        <div className="hidden min-w-0 max-w-xl h-[930px] flex-col items-center gap-4 xl:row-span-2 xl:flex">
+          <div className="flex w-full max-w-[220px] h-[485px] flex-col items-center justify-start transform-gpu">
+            {/* <span className="mb-2 flex items-center justify-center gap-1 rounded-full border bg-card px-2.5 py-1 text-[9px] font-extrabold text-heading shadow-card">
+              <LuPhone className="size-3 text-success" />
+              مكالمة هاتفية
+            </span> */}
             <MockFrame
               device="iPhone 17"
               color="black"
-              width={385}
-              height={920}
+              width={402 / 1.5}
+              height={874 / 1.8}
+              zoom={0.78}
               hideNotch
             >
               <div
@@ -483,7 +500,7 @@ export function Features() {
                       <span className="relative size-2 rounded-full bg-success" />
                     </span>
                     <span className="text-xs font-extrabold text-success md:text-[11px]">
-                      مكالمة واردة · واتساب
+                      مكالمة واردة
                     </span>
                   </div>
                   <span className="font-en text-xs text-muted-foreground md:text-[10px]">
@@ -574,6 +591,22 @@ export function Features() {
                   </div>
                 </div>
               </div>
+            </MockFrame>
+          </div>
+          <div className="flex w-full max-w-[220px] h-[485px] flex-col items-center transform-gpu">
+            {/* <span className="mb-2 flex items-center justify-center gap-1 rounded-full border bg-card px-2.5 py-1 text-[9px] font-extrabold text-heading shadow-card">
+              <LuMessageCircle className="size-3 text-success" />
+              واتساب
+            </span> */}
+            <MockFrame
+              device="iPhone 17"
+              color="black"
+              width={402 / 1.5}
+              height={874 / 1.8}
+              zoom={0.78}
+              hideNotch
+            >
+              <WhatsAppPreviewScreen />
             </MockFrame>
           </div>
         </div>

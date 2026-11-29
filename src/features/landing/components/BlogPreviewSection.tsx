@@ -5,21 +5,28 @@ import Link from "next/link";
 import { LuArrowLeft, LuClock } from "react-icons/lu";
 import { Reveal } from "@/components/motion/Reveal.client";
 import { SectionHeading } from "@/components/shared/SectionHeading";
-import { getAllPosts } from "@/features/blog/data/articles";
+import { usePosts } from "@/features/blog/hooks/usePosts";
 import { usePageBlock } from "@/features/landing/hooks/usePageBlock";
 import { splitTitleHighlight } from "@/features/landing/utils/heading";
 import type { BlogBlockData } from "@/types/page-block";
+import { toBlogPost } from "@/features/blog/utils/post-mappers";
 
 export function BlogPreviewSection() {
   const { data: blogBlock, isLoading: blockLoading } =
     usePageBlock<BlogBlockData>("home", "blog");
+  const {
+    data: postsResponse,
+    isLoading: postsLoading,
+    isError: postsError,
+    refetch,
+  } = usePosts();
 
   const configuredLimit = blogBlock?.limit;
   const limit =
     typeof configuredLimit === "number" && configuredLimit > 0
       ? Math.min(Math.max(1, Math.floor(configuredLimit)), 3)
       : 3;
-  const posts = getAllPosts();
+  const posts = (postsResponse?.posts ?? []).map(toBlogPost);
   const visiblePosts = posts.slice(0, limit);
   const { title, highlight } = splitTitleHighlight(blogBlock?.title, 2);
   const gridLayout =
@@ -46,7 +53,20 @@ export function BlogPreviewSection() {
       ) : null}
 
       <Reveal className="mx-auto mt-8">
-        {visiblePosts.length ? (
+        {postsLoading && !postsResponse ? (
+          <div className="mx-auto h-72 max-w-5xl animate-pulse rounded-3xl border bg-card/70" />
+        ) : postsError && !postsResponse ? (
+          <div className="mx-auto max-w-5xl rounded-2xl border border-dashed bg-card/60 p-8 text-center text-sm text-muted-foreground">
+            تعذر تحميل المقالات حالياً.{" "}
+            <button
+              type="button"
+              onClick={() => void refetch()}
+              className="font-bold text-primary hover:underline"
+            >
+              أعد المحاولة
+            </button>
+          </div>
+        ) : visiblePosts.length ? (
           <div className={`mx-auto grid gap-4 ${gridLayout}`}>
             {visiblePosts.map((post) => (
               <Link
@@ -56,16 +76,14 @@ export function BlogPreviewSection() {
               >
                 <article className="flex h-full flex-col overflow-hidden rounded-2xl border bg-card shadow-card transition-shadow hover:shadow-float">
                   <div className="relative aspect-video overflow-hidden bg-muted">
-                    {post.image && (
-                      <Image
-                        src={post.image}
-                        alt={post.title}
-                        width={800}
-                        height={450}
-                        unoptimized
-                        className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                      />
-                    )}
+                    <Image
+                      src={post.image}
+                      alt={post.title}
+                      width={800}
+                      height={450}
+                      unoptimized
+                      className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                    />
                   </div>
                   <div className="flex flex-1 flex-col p-4">
                     <div className="flex flex-wrap items-center gap-2 text-[11px] font-bold">

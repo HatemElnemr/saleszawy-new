@@ -7,6 +7,9 @@ import { PLANS } from "@/features/pricing/data/plans";
 export const metadata: Metadata = {
   title: "خطط الأسعار",
   description: "تعرف على خطط وأسعار سيلزواي ومميزات كل باقة.",
+  alternates: {
+    canonical: "/docs/pricing",
+  },
 };
 
 export default function PricingDocsPage() {

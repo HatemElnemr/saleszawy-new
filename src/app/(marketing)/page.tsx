@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Hero } from "@/features/landing/components/Hero.client";
 import { Logos } from "@/features/landing/components/LogosSection";
 import { BeforeAfter } from "@/features/landing/components/BeforeAfter.client";
-import { Features } from "@/features/landing/components/Features.client";
+import { Features } from "@/features/landing/components/Features";
 import { Capabilities } from "@/features/landing/components/Capabilities.client";
 import { Pbx } from "@/features/landing/components/PbxSection";
 import { Steps } from "@/features/landing/components/Steps.client";
@@ -24,10 +24,14 @@ const DESC =
 export const metadata: Metadata = {
   title: TITLE,
   description: DESC,
+  alternates: {
+    canonical: "/",
+  },
   openGraph: {
     title: TITLE,
     description: DESC,
     type: "website",
+    url: "/",
   },
   twitter: {
     card: "summary_large_image",
@@ -55,7 +59,7 @@ export default function Page() {
         <AboutSection />
         <Pricing />
         <ContactSection />
-        {/* <FinalCta /> */}
+        <FinalCta />
       </main>
     </div>
   );

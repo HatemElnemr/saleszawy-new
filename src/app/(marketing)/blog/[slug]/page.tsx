@@ -1,32 +1,40 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
+import { cache } from "react";
+import ReactMarkdown from "react-markdown";
 import { notFound } from "next/navigation";
 import {
-  LuClock,
   LuCalendar,
-  LuEye,
-  LuUser,
-  LuListOrdered,
+  LuClock,
   LuChevronLeft,
+  LuUser,
 } from "react-icons/lu";
+import { ApiClientError, getPostBySlug } from "@/lib/api";
 import { CopyLinkButton } from "@/features/blog/components/CopyLinkButton.client";
-import { getAllPosts, getPostBySlug } from "@/features/blog/data/articles";
+import { toBlogPost, resolvePostCover } from "@/features/blog/utils/post-mappers";
 
 export interface ArticlePageProps {
   params: Promise<{ slug: string }>;
 }
 
-export async function generateStaticParams() {
-  const posts = getAllPosts();
-  return posts.map((post) => ({
-    slug: post.slug,
-  }));
-}
+const loadPost = cache(async (slug: string) => {
+  try {
+    return await getPostBySlug(slug);
+  } catch (error) {
+    if (error instanceof ApiClientError && error.status === 404) {
+      return null;
+    }
 
-export async function generateMetadata({ params }: ArticlePageProps): Promise<Metadata> {
+    throw error;
+  }
+});
+
+export async function generateMetadata({
+  params,
+}: ArticlePageProps): Promise<Metadata> {
   const { slug } = await params;
-  const post = getPostBySlug(slug);
+  const post = await loadPost(slug);
 
   if (!post) {
     return {
@@ -34,178 +42,216 @@ export async function generateMetadata({ params }: ArticlePageProps): Promise<Me
     };
   }
 
+  const description = post.seo?.description || post.excerpt;
+  const image = resolvePostCover(post.cover);
+  const title = post.seo?.title || `${post.title} | مدونة سيلزواي`;
+  const canonical = `/blog/${encodeURIComponent(slug)}`;
+
   return {
-    title: `${post.title} | مدونة سيلزواي`,
-    description: post.excerpt,
+    title,
+    description,
+    alternates: {
+      canonical,
+    },
     openGraph: {
-      title: post.title,
-      description: post.excerpt,
-      images: [post.image],
+      title,
+      description,
+      type: "article",
+      url: canonical,
+      ...(post.cover ? { images: [image] } : {}),
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+      ...(post.cover ? { images: [image] } : {}),
     },
   };
 }
 
 export default async function ArticlePage({ params }: ArticlePageProps) {
   const { slug } = await params;
-  const post = getPostBySlug(slug);
+  const postData = await loadPost(slug);
 
-  if (!post) {
+  if (!postData) {
     notFound();
   }
 
-  return (
-    <div className="min-h-screen bg-background text-foreground pt-24 pb-20 relative overflow-hidden">
-      <div className="absolute inset-x-0 top-16 -z-10 h-[500px] bg-sky pointer-events-none" />
+  const post = toBlogPost(postData);
+  const tags = postData.tags ?? [];
+  const categoryParams = new URLSearchParams({
+    "filter[category]": postData.category.slug,
+  });
 
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Breadcrumb UI */}
+  return (
+    <div className="relative min-h-screen overflow-hidden bg-background pt-24 pb-20 text-foreground">
+      <div className="pointer-events-none absolute inset-x-0 top-16 -z-10 h-[500px] bg-sky" />
+
+      <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
         <nav
           aria-label="breadcrumb"
-          className="mb-6 flex items-center gap-2 text-xs text-muted-foreground overflow-x-auto whitespace-nowrap pb-1"
+          className="mb-6 flex items-center gap-2 overflow-x-auto whitespace-nowrap pb-1 text-xs text-muted-foreground"
         >
-          <Link href="/" className="hover:text-heading transition-colors">
+          <Link href="/" className="transition-colors hover:text-heading">
             الرئيسية
           </Link>
           <LuChevronLeft className="text-[10px] rtl:rotate-180" />
-          <Link href="/blog" className="hover:text-heading transition-colors">
+          <Link href="/blog" className="transition-colors hover:text-heading">
             المدونة
           </Link>
           <LuChevronLeft className="text-[10px] rtl:rotate-180" />
           <Link
-            href={`/blog?category=${post.categorySlug || "all"}`}
-            className="hover:text-heading transition-colors"
+            href={`/blog?${categoryParams.toString()}`}
+            className="transition-colors hover:text-heading"
           >
             {post.category}
           </Link>
           <LuChevronLeft className="text-[10px] rtl:rotate-180" />
-          <span className="text-primary font-bold truncate max-w-xs">{post.title}</span>
+          <span className="max-w-xs truncate font-bold text-primary">
+            {post.title}
+          </span>
         </nav>
 
-        {/* Article Header */}
         <header className="mb-8 space-y-4">
           <div className="flex flex-wrap items-center gap-3 text-xs">
             <Link
-              href={`/blog?category=${post.categorySlug || "all"}`}
-              className="px-3.5 py-1 rounded-full font-bold bg-primary-soft text-primary border border-primary/20 hover:opacity-80 transition-colors"
+              href={`/blog?${categoryParams.toString()}`}
+              className="rounded-full border border-primary/20 bg-primary-soft px-3.5 py-1 font-bold text-primary transition-colors hover:opacity-80"
             >
               {post.category}
             </Link>
-            <span className="text-muted-foreground flex items-center gap-1.5">
+            <span className="flex items-center gap-1.5 text-muted-foreground">
               <LuClock className="text-xs text-primary" />
               {post.readTime}
             </span>
             <span className="text-muted-foreground">•</span>
-            <span className="text-muted-foreground flex items-center gap-1.5">
+            <span className="flex items-center gap-1.5 text-muted-foreground">
               <LuCalendar className="text-xs" />
               {post.date}
             </span>
-            {post.views !== undefined && (
-              <>
-                <span className="text-muted-foreground">•</span>
-                <span className="text-muted-foreground flex items-center gap-1.5">
-                  <LuEye className="text-xs" />
-                  {post.views} مشاهدة
-                </span>
-              </>
-            )}
           </div>
 
-          <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-black text-heading leading-tight">
+          <h1 className="text-2xl leading-tight font-black text-heading sm:text-3xl md:text-4xl lg:text-5xl">
             {post.title}
           </h1>
 
-          <p className="text-muted-foreground text-base sm:text-lg leading-relaxed pt-2 font-medium">
+          <p className="pt-2 text-base leading-relaxed font-medium text-muted-foreground sm:text-lg">
             {post.excerpt}
           </p>
 
-          {/* Author Pill */}
-          <div className="pt-4 border-t border-border flex items-center justify-between gap-4">
+          <div className="flex items-center justify-between gap-4 border-t border-border pt-4">
             <div className="flex items-center gap-3">
-              <div className="w-12 h-12 rounded-full bg-gradient-brand flex items-center justify-center text-primary-foreground font-bold text-base shadow-glow-primary">
+              <div className="flex size-12 items-center justify-center rounded-full bg-gradient-brand text-base font-bold text-primary-foreground shadow-glow-primary">
                 <LuUser />
               </div>
               <div>
-                <div className="text-sm font-bold text-heading">{post.author}</div>
-                {post.authorTitle && (
-                  <div className="text-xs text-muted-foreground">{post.authorTitle}</div>
+                <div className="text-sm font-bold text-heading">
+                  {postData.author.name}
+                </div>
+                {postData.author.title && (
+                  <div className="text-xs text-muted-foreground">
+                    {postData.author.title}
+                  </div>
                 )}
               </div>
             </div>
-
-            <div className="flex items-center gap-2">
-              <CopyLinkButton />
-            </div>
+            <CopyLinkButton />
           </div>
         </header>
 
-        {/* Featured Image */}
-        <div className="mb-10 rounded-3xl overflow-hidden aspect-[16/9] bg-muted border border-border shadow-float relative">
+        <div className="relative mb-10 aspect-[16/9] overflow-hidden rounded-3xl border border-border bg-muted shadow-float">
           <Image
             src={post.image}
             alt={post.title}
             width={1200}
             height={675}
             unoptimized
-            className="w-full h-full object-cover"
+            className="size-full object-cover"
           />
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
-          <div className="lg:col-span-8">
-            <div className="space-y-6 text-muted-foreground leading-relaxed text-base article-content">
-              {post.sections && post.sections.length > 0 ? (
-                post.sections.map((sec) => (
-                  <section key={sec.id} id={sec.id} className="space-y-3">
-                    <h2 className="text-2xl font-black text-heading pt-4 pb-2 border-b border-border">
-                      {sec.title}
-                    </h2>
-                    <p>{sec.body}</p>
-                  </section>
-                ))
-              ) : (
-                <div className="space-y-4">
-                  <h2 className="text-2xl font-black text-heading pt-4 pb-2 border-b border-border">
-                    لماذا أصبح الواتساب القناة البيعية الأولى للشركات في 2026؟
-                  </h2>
-                  <p>
-                    تشير دراسات السوق الحديثة في منطقة الشرق الأوسط وشمال أفريقيا إلى أن نسبة فتح
-                    رسائل الواتساب تتجاوز <strong className="text-heading">98%</strong>،
-                    مقارنة بـ 18% فقط للبريد الإلكتروني التقليدي.
-                  </p>
-                </div>
-              )}
-            </div>
-          </div>
-
-          <aside className="lg:col-span-4 space-y-6">
-            <div className="sticky top-28 space-y-6">
-              <div className="bg-card rounded-2xl p-5 border border-border shadow-card">
-                <h3 className="text-sm font-bold text-heading mb-3 flex items-center gap-2 pb-2 border-b border-border">
-                  <LuListOrdered className="text-primary" />
-                  فهرس محتويات المقال
-                </h3>
-                <nav className="space-y-2 text-xs text-muted-foreground">
-                  {post.sections && post.sections.length > 0 ? (
-                    post.sections.map((sec) => (
+        <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
+          <article className="lg:col-span-8">
+            {postData.content ? (
+              <div className="article-content space-y-5 text-base leading-8 text-muted-foreground">
+                <ReactMarkdown
+                  components={{
+                    h1: ({ children }) => (
+                      <h1 className="pt-4 text-3xl font-black text-heading">
+                        {children}
+                      </h1>
+                    ),
+                    h2: ({ children }) => (
+                      <h2 className="border-b border-border pt-4 pb-2 text-2xl font-black text-heading">
+                        {children}
+                      </h2>
+                    ),
+                    h3: ({ children }) => (
+                      <h3 className="pt-3 text-xl font-black text-heading">
+                        {children}
+                      </h3>
+                    ),
+                    p: ({ children }) => (
+                      <p className="leading-8">{children}</p>
+                    ),
+                    ul: ({ children }) => (
+                      <ul className="list-disc space-y-2 pe-6">{children}</ul>
+                    ),
+                    ol: ({ children }) => (
+                      <ol className="list-decimal space-y-2 pe-6">{children}</ol>
+                    ),
+                    li: ({ children }) => <li className="ps-1">{children}</li>,
+                    a: ({ children, href }) => (
                       <a
-                        key={sec.id}
-                        href={`#${sec.id}`}
-                        className="block py-1 hover:text-primary transition-colors"
+                        href={href}
+                        target={href?.startsWith("http") ? "_blank" : undefined}
+                        rel={href?.startsWith("http") ? "noreferrer" : undefined}
+                        className="font-bold text-primary underline"
                       >
-                        {sec.title}
+                        {children}
                       </a>
-                    ))
-                  ) : (
-                    <a
-                      href="#section-1"
-                      className="block py-1 hover:text-primary transition-colors"
-                    >
-                      لماذا أصبح الواتساب القناة البيعية الأولى؟
-                    </a>
-                  )}
-                </nav>
+                    ),
+                    strong: ({ children }) => (
+                      <strong className="font-black text-heading">
+                        {children}
+                      </strong>
+                    ),
+                    code: ({ children }) => (
+                      <code className="rounded bg-muted px-1.5 py-0.5 font-en text-sm text-heading">
+                        {children}
+                      </code>
+                    ),
+                  }}
+                >
+                  {postData.content}
+                </ReactMarkdown>
               </div>
-            </div>
+            ) : (
+              <p className="rounded-2xl border border-dashed bg-card/60 p-8 text-center text-muted-foreground">
+                محتوى هذا المقال غير متاح حالياً.
+              </p>
+            )}
+          </article>
+
+          <aside className="space-y-6 lg:col-span-4">
+            {tags.length > 0 && (
+              <div className="sticky top-28 rounded-2xl border border-border bg-card p-5 shadow-card">
+                <h2 className="mb-3 text-sm font-bold text-heading">
+                  وسوم المقال
+                </h2>
+                <div className="flex flex-wrap gap-2">
+                  {tags.map((tag) => (
+                    <Link
+                      key={tag}
+                      href={`/blog?q=${encodeURIComponent(tag)}`}
+                      className="rounded-lg border border-border bg-muted px-2.5 py-1 text-xs font-bold text-muted-foreground transition-colors hover:bg-primary-soft hover:text-primary"
+                    >
+                      {tag}
+                    </Link>
+                  ))}
+                </div>
+              </div>
+            )}
           </aside>
         </div>
       </div>

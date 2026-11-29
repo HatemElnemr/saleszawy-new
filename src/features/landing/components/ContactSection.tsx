@@ -12,7 +12,6 @@ import { Reveal } from "@/components/motion/Reveal.client";
 import { AboutForm } from "@/features/about/components/AboutForm.client";
 import { usePageBlock } from "@/features/landing/hooks/usePageBlock";
 import { splitTitleHighlight } from "@/features/landing/utils/heading";
-import { CONSULTATION_PERKS } from "@/features/landing/data/mock";
 import type { ContactBlockData } from "@/types/page-block";
 
 export function ContactSection() {
@@ -65,8 +64,8 @@ export function ContactSection() {
             </h2>
 
             <ul className="mx-auto mt-6 flex max-w-xl flex-col gap-3 text-start text-sm font-semibold text-primary-foreground/90 lg:mx-0">
-              {CONSULTATION_PERKS.map((perk) => (
-                <li key={perk} className="flex items-start gap-2.5">
+              {contactBlock.points.map((perk, index) => (
+                <li key={`${perk}-${index}`} className="flex items-start gap-2.5">
                   <LuCheck className="mt-1 size-4 shrink-0 text-emerald-300" />
                   <span>{perk}</span>
                 </li>
@@ -102,14 +101,19 @@ export function ContactSection() {
           <div className="relative mx-auto w-full max-w-md pt-4 lg:col-span-5">
             <div className="absolute left-4 top-0 z-20 flex -translate-y-1/2 items-center gap-1.5 rounded-full border border-white/30 bg-white/95 px-3.5 py-1 text-xs font-extrabold text-slate-900 shadow-lg">
               <LuSparkles className="size-3.5 text-amber-500" />
-              نموذج استشارة سريع
+              {contactBlock.form_badge}
             </div>
             <div className="relative rounded-3xl border border-primary-foreground/25 bg-primary-foreground/10 p-2 shadow-2xl backdrop-blur-xl">
               <AboutForm
                 formTitle={contactBlock.form_title}
                 submitLabel={contactBlock.submit_label}
-                whatsappUrl={contactBlock.whatsapp_url}
-                message="أرغب في معرفة التفاصيل المناسبة لفريقي في منظومة سيلزواي."
+                source="home"
+                nameLabel={contactBlock.name_label}
+                namePlaceholder={contactBlock.name_placeholder}
+                phoneLabel={contactBlock.phone_label}
+                phonePlaceholder={contactBlock.phone_placeholder}
+                messageLabel={contactBlock.message_label}
+                messagePlaceholder={contactBlock.message_placeholder}
                 showMessageField
               />
             </div>

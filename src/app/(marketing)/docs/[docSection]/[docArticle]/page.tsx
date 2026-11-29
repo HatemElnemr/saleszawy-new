@@ -1,3 +1,5 @@
+import type { Metadata } from "next";
+import { cache } from "react";
 import { Suspense } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -10,6 +12,58 @@ type ArticleParams = Promise<{
   docSection: string;
   docArticle: string;
 }>;
+
+const loadArticle = cache(
+  async (section: string, articleSlug: string): Promise<DocsArticle | null> => {
+    try {
+      return await getDocsArticle(section, articleSlug);
+    } catch (error) {
+      if (error instanceof ApiClientError && error.status === 404) {
+        return null;
+      }
+
+      throw error;
+    }
+  },
+);
+
+export async function generateMetadata({
+  params,
+}: {
+  params: ArticleParams;
+}): Promise<Metadata> {
+  const { docSection, docArticle } = await params;
+  const article = await loadArticle(docSection, docArticle);
+
+  if (!article) {
+    return {
+      title: "صفحة التوثيق غير موجودة",
+      robots: {
+        index: false,
+        follow: true,
+      },
+    };
+  }
+
+  const canonical = `/docs/${encodeURIComponent(docSection)}/${encodeURIComponent(docArticle)}`;
+  const description =
+    article.excerpt ||
+    `تعرف على ${article.title} ضمن توثيق منصة سيلزواي.`;
+
+  return {
+    title: article.title,
+    description,
+    alternates: {
+      canonical,
+    },
+    openGraph: {
+      type: "article",
+      title: article.title,
+      description,
+      url: canonical,
+    },
+  };
+}
 
 function getArticleBody(article: DocsArticle) {
   const lines = article.content.replace(/\r\n/g, "\n").split("\n");
@@ -35,18 +89,7 @@ function getArticleBody(article: DocsArticle) {
 
 async function DocsArticleContent({ params }: { params: ArticleParams }) {
   const { docSection, docArticle } = await params;
-  let article: DocsArticle;
-
-  try {
-    article = await getDocsArticle(docSection, docArticle);
-  } catch (error) {
-    if (error instanceof ApiClientError && error.status === 404) {
-      notFound();
-    }
-
-    throw error;
-  }
-
+  const article = await loadArticle(docSection, docArticle);
   if (!article) {
     notFound();
   }

@@ -1,3 +1,8 @@
+import type {
+  FeatureCategoryDto,
+  FeatureDto,
+} from "@/features/features/types";
+
 export interface BlockCta {
   label: string;
   url: string;
@@ -63,6 +68,8 @@ export interface FeaturesExplorerBlockData {
   title: string;
   subtitle: string;
   cta: BlockCta;
+  categories: FeatureCategoryDto[];
+  items: FeatureDto[];
 }
 
 export interface PbxBlockData {
@@ -114,6 +121,14 @@ export interface PricingBlockData {
 export interface IntegrationsBlockData {
   eyebrow: string;
   title: string;
+  items: Array<{
+    id: number;
+    title: string;
+    slug: string;
+    description: string;
+    tags: string[];
+    icon: string;
+  }>;
 }
 
 export interface FaqItem {
@@ -168,6 +183,14 @@ export interface ContactBlockData {
   privacy_note: string;
   form_title: string;
   submit_label: string;
+  points: string[];
+  form_badge: string;
+  name_label: string;
+  name_placeholder: string;
+  phone_label: string;
+  phone_placeholder: string;
+  message_label: string;
+  message_placeholder: string;
 }
 
 export interface CtaBlockData {

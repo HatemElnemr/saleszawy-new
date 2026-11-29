@@ -6,6 +6,9 @@ export const metadata: Metadata = {
   title: "مميزات منصة سيلزواي | أدوات متكاملة لنمو المبيعات",
   description:
     "اكتشف أدوات سيلزواي لإدارة واتساب والمبيعات، مساعد Soli AI، السنترال السحابي، وإدارة العملاء المحتملين.",
+  alternates: {
+    canonical: "/features",
+  },
 };
 
 export default function SolutionsPage() {

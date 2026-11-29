@@ -7,6 +7,10 @@ export const metadata: Metadata = {
   title: "إنشاء مساحة عمل جديدة | تجربة مجانية 3 أيام - سيلزواي",
   description:
     "ابدأ مساحة عمل شركتك الخاصة على سيلزواي. نظام CRM سحابي متكامل يجمع صائد العملاء B2B وروبوت واتساب ذكي وحماية ضد الحظر.",
+  robots: {
+    index: false,
+    follow: true,
+  },
 };
 
 export interface RegisterPageProps {

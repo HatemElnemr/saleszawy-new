@@ -2,7 +2,7 @@
 
 import { motion, useScroll, useSpring, useMotionValueEvent } from "framer-motion";
 import { useState } from "react";
-import { LuLogIn, LuMenu, LuRocket } from "react-icons/lu";
+import { LuMenu } from "react-icons/lu";
 import { Button } from "@/components/ui/button";
 import {
   Sheet,
@@ -12,7 +12,7 @@ import {
 } from "@/components/ui/sheet";
 import { cn } from "@/lib/utils";
 import { Logo } from "@/components/shared/Logo";
-import { LOGIN_URL, NAV_LINKS, REGISTER_URL } from "@/config/site";
+import { NAV_LINKS } from "@/config/site";
 import {
   useLayoutConfig,
 } from "@/features/landing/hooks/useLayoutConfig";
@@ -34,22 +34,6 @@ export function Nav() {
   const { data: layout } = useLayoutConfig();
 
   const navLinks = normalizeNavItems(layout?.header.links, NAV_LINKS);
-  // const actions = layout?.header.actions ?? [];
-
-  // const loginAction =
-  //   actions.find((item) => item.variant === "ghost" && item.url) ??
-  //   actions[0];
-  // const registerAction =
-  //   actions.find((item) => item.variant === "primary" && item.url) ??
-  //   actions[1];
-
-  // const loginHref = loginAction?.url || LOGIN_URL;
-  // const loginLabel = loginAction?.label || "تسجيل الدخول";
-  // const loginNewTab = Boolean(loginAction?.new_tab);
-
-  // const registerHref = registerAction?.url || REGISTER_URL;
-  // const registerLabel = registerAction?.label || "ابدأ مجاناً";
-  // const registerNewTab = Boolean(registerAction?.new_tab);
 
   return (
     <>
@@ -94,37 +78,6 @@ export function Nav() {
           </ul>
 
           <div className="flex shrink-0 items-center gap-2">
-            {/* <Button
-              asChild
-              variant="glass"
-              size="pill"
-              className="hidden sm:inline-flex"
-            >
-              <Link
-                href={loginHref}
-                target={loginNewTab ? "_blank" : undefined}
-                rel={loginNewTab ? "noopener noreferrer" : undefined}
-              >
-                <LuLogIn /> {loginLabel}
-              </Link>
-            </Button>
-
-            <Button
-              asChild
-              variant="hero"
-              size="pill"
-              className="max-[380px]:w-11 max-[380px]:px-0"
-            >
-              <Link
-                href={registerHref}
-                target={registerNewTab ? "_blank" : undefined}
-                rel={registerNewTab ? "noopener noreferrer" : undefined}
-              >
-                <LuRocket />
-                <span className="max-[380px]:sr-only">{registerLabel}</span>
-              </Link>
-            </Button> */}
-
             <Sheet open={open} onOpenChange={setOpen}>
               <SheetTrigger asChild>
                 <Button
@@ -158,26 +111,6 @@ export function Nav() {
                     </li>
                   ))}
                 </ul>
-                {/* <div className="mt-8 flex flex-col gap-3">
-                  <Button asChild variant="hero" size="xl">
-                    <Link
-                      href={registerHref}
-                      target={registerNewTab ? "_blank" : undefined}
-                      rel={registerNewTab ? "noopener noreferrer" : undefined}
-                    >
-                      🚀 {registerLabel} (تجربة مجانية)
-                    </Link>
-                  </Button>
-                  <Button asChild variant="glass" size="xl">
-                    <Link
-                      href={loginHref}
-                      target={loginNewTab ? "_blank" : undefined}
-                      rel={loginNewTab ? "noopener noreferrer" : undefined}
-                    >
-                      {loginLabel}
-                    </Link>
-                  </Button>
-                </div> */}
               </SheetContent>
             </Sheet>
           </div>

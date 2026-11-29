@@ -1,4 +1,5 @@
 // Site-wide configuration and external contact links
+export const SITE_URL = "https://saleszawy.com";
 export const WHATSAPP_NUMBER = "201212020075";
 export const WHATSAPP_DISPLAY = "+20 121 202 0075";
 export const WHATSAPP_URL = `https://wa.me/${WHATSAPP_NUMBER}`;

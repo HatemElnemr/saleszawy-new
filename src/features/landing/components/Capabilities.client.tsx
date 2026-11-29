@@ -9,39 +9,40 @@ import { Reveal, ease } from "@/components/motion/Reveal.client";
 import { SectionHeading } from "@/components/shared/SectionHeading";
 import { usePageBlock } from "@/features/landing/hooks/usePageBlock";
 import { splitTitleHighlight } from "@/features/landing/utils/heading";
-import type { BlockCta, FeaturesExplorerBlockData } from "@/types/page-block";
+import type {
+  BlockCta,
+  FeaturesExplorerBlockData,
+} from "@/types/page-block";
 import {
   FEATURE_ICONS,
   FEATURE_ICON_FALLBACK,
 } from "@/features/features/data/feature-icons";
-import { useFeatures } from "@/features/features/hooks/useFeatures";
-import type { FeatureDto } from "@/features/features/types";
+import type {
+  FeatureCategoryDto,
+  FeatureDto,
+} from "@/features/features/types";
 
 const pad = (n: number) => String(n).padStart(2, "0");
 const EMPTY_FEATURES: FeatureDto[] = [];
+const EMPTY_CATEGORIES: FeatureCategoryDto[] = [];
 
 export function Capabilities() {
   const [cat, setCat] = useState("all");
   const [q, setQ] = useState("");
   const [open, setOpen] = useState("");
   const {
-    data: featureCatalog,
-    isLoading: featuresLoading,
-    isError: featuresError,
+    data: explorerBlock,
+    isLoading: blockLoading,
+    isError: blockError,
     refetch,
-  } = useFeatures("home");
-  const categories = featureCatalog?.categories ?? [];
-  const features = featureCatalog?.features ?? EMPTY_FEATURES;
+  } = usePageBlock<FeaturesExplorerBlockData>("home", "features_explorer");
+  const categories = explorerBlock?.categories ?? EMPTY_CATEGORIES;
+  const features = explorerBlock?.items ?? EMPTY_FEATURES;
   const selectedCategory = categories.some(
     (category) => category.slug === cat,
   )
     ? cat
     : "all";
-
-  const { data: explorerBlock } = usePageBlock<FeaturesExplorerBlockData>(
-    "home",
-    "features_explorer",
-  );
 
   const { title: explorerTitle, highlight: explorerHighlight } =
     splitTitleHighlight(explorerBlock?.title);
@@ -95,13 +96,13 @@ export function Capabilities() {
         </div>
       )}
 
-      {featuresLoading && !featureCatalog ? (
+      {blockLoading && !explorerBlock ? (
         <div className="mx-auto mt-12 max-w-3xl animate-pulse rounded-2xl bg-muted/60 p-8 text-center text-sm text-muted-foreground">
           جاري تحميل الإمكانيات...
         </div>
       ) : null}
 
-      {featuresError && !featureCatalog ? (
+      {blockError && !explorerBlock ? (
         <div className="mx-auto mt-12 max-w-3xl rounded-2xl border border-dashed p-8 text-center">
           <p className="text-sm text-muted-foreground">
             تعذر تحميل الإمكانيات حالياً. يرجى المحاولة مرة أخرى.
@@ -116,7 +117,7 @@ export function Capabilities() {
         </div>
       ) : null}
 
-      {featureCatalog ? (
+      {explorerBlock ? (
         <>
           <Reveal className="mx-auto mt-8 flex max-w-7xl flex-col items-center justify-between gap-4 md:flex-row">
             <LayoutGroup id="cap-cats">

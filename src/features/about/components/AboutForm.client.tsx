@@ -1,6 +1,11 @@
 "use client";
 
-import { useActionState, useEffect, useState, type FormEvent } from "react";
+import {
+  useActionState,
+  useEffect,
+  useState,
+  type FormEvent,
+} from "react";
 import { LuSend } from "react-icons/lu";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
@@ -13,7 +18,14 @@ interface AboutFormProps {
   message?: string;
   formTitle?: string;
   submitLabel?: string;
+  source?: string;
   whatsappUrl?: string;
+  nameLabel?: string;
+  namePlaceholder?: string;
+  phoneLabel?: string;
+  phonePlaceholder?: string;
+  messageLabel?: string;
+  messagePlaceholder?: string;
   showMessageField?: boolean;
 }
 
@@ -21,7 +33,14 @@ export function AboutForm({
   message = "أود التعرف أكثر على خدماتكم وطلب استشارة.",
   formTitle = "أرسل استفسارك وسنعاود الاتصال بك فوراً",
   submitLabel = "إرسال الاستفسار والتواصل عبر الواتساب",
+  source = "about",
   whatsappUrl = WHATSAPP_URL,
+  nameLabel = "الاسم الكريم",
+  namePlaceholder = "مثال: أحمد محمد",
+  phoneLabel = "رقم الهاتف / الواتساب",
+  phonePlaceholder = "+20 1xx xxx xxxx",
+  messageLabel = "رسالتك (اختياري)",
+  messagePlaceholder = "اكتب رسالتك أو تفاصيل استفسارك...",
   showMessageField = false,
 }: AboutFormProps) {
   const [name, setName] = useState("");
@@ -34,13 +53,21 @@ export function AboutForm({
   useEffect(() => {
     if (state.success === null) return;
     if (state.success) {
-      toast.success(state.message);
+      toast.success(state.message, {
+        position: source === "home" ? "bottom-left" : undefined,
+      });
     } else {
-      toast.error(state.message);
+      toast.error(state.message, {
+        position: source === "home" ? "bottom-left" : undefined,
+      });
     }
-  }, [state]);
+  }, [source, state]);
 
   function onSubmit(event: FormEvent<HTMLFormElement>) {
+    if (source === "home") {
+      return;
+    }
+
     const formData = new FormData(event.currentTarget);
     const submittedName = String(formData.get("name") ?? "");
     const submittedPhone = String(formData.get("phone") ?? "");
@@ -58,10 +85,12 @@ export function AboutForm({
       onSubmit={onSubmit}
       className="flex flex-col gap-5 rounded-3xl border bg-background/70 p-6 backdrop-blur sm:p-8"
     >
+      <input type="hidden" name="source" value={source} />
+      <input type="hidden" name="website" value="" />
       <h3 className="text-xl font-black">{formTitle}</h3>
       <div className="flex flex-col gap-2">
         <Label htmlFor="cname" className="font-bold">
-          الاسم الكريم *
+          {nameLabel} *
         </Label>
         <Input
           id="cname"
@@ -69,13 +98,13 @@ export function AboutForm({
           required
           value={name}
           onChange={(event) => setName(event.target.value)}
-          placeholder="مثال: أحمد محمد"
+          placeholder={namePlaceholder}
           className="h-12 rounded-xl bg-card"
         />
       </div>
       <div className="flex flex-col gap-2">
         <Label htmlFor="cphone" className="font-bold">
-          رقم الهاتف / الواتساب *
+          {phoneLabel} *
         </Label>
         <Input
           id="cphone"
@@ -85,20 +114,20 @@ export function AboutForm({
           dir="ltr"
           value={phone}
           onChange={(event) => setPhone(event.target.value)}
-          placeholder="+20 1xx xxx xxxx"
+          placeholder={phonePlaceholder}
           className="h-12 rounded-xl bg-card text-end font-en"
         />
       </div>
       {showMessageField && (
         <div className="flex flex-col gap-2">
           <Label htmlFor="cmessage" className="font-bold">
-            رسالتك (اختياري)
+            {messageLabel}
           </Label>
           <textarea
             id="cmessage"
             name="message"
             rows={4}
-            placeholder="اكتب رسالتك أو تفاصيل استفسارك..."
+            placeholder={messagePlaceholder}
             className="w-full resize-y rounded-xl border border-input bg-card px-3 py-3 text-sm shadow-sm transition-colors placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
           />
         </div>

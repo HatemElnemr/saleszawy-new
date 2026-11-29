@@ -1,11 +1,9 @@
 import type { Metadata } from "next";
-import { Suspense } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import {
   LuBookOpen,
   LuNewspaper,
-  LuUsers,
   LuFolderOpen,
   LuClock3,
   LuTags,
@@ -15,12 +13,9 @@ import {
 } from "react-icons/lu";
 import { Button } from "@/components/ui/button";
 import { WHATSAPP_URL } from "@/config/site";
-import {
-  CATEGORIES,
-  FEATURED_POST,
-  ARTICLES,
-  POPULAR_TAGS,
-} from "@/features/blog/data/articles";
+import { getPosts } from "@/lib/api";
+import { toBlogPost } from "@/features/blog/utils/post-mappers";
+import type { BlogCategory } from "@/features/blog/types";
 import { BlogFilters } from "@/features/blog/components/BlogFilters.client";
 import { BlogSearchWidget } from "@/features/blog/components/BlogSearchWidget.client";
 import { FeaturedPostCard } from "@/features/blog/components/FeaturedPostCard";
@@ -30,235 +25,240 @@ export const metadata: Metadata = {
   title: "مدونة سيلزواي للمبيعات الحديثة | بنك المعرفة وأتمتة المبيعات",
   description:
     "أحدث المقالات، دراسات الحالة، وتكتيكات أتمتة المبيعات والذكاء الاصطناعي لمساعدتك في بناء منظومة بيع لا تتوقف.",
+  alternates: {
+    canonical: "/blog",
+  },
 };
 
 export interface BlogPageProps {
-  searchParams: Promise<{ category?: string; q?: string }>;
+  searchParams: Promise<{
+    "filter[category]"?: string;
+    q?: string;
+  }>;
 }
 
-async function BlogListContent({ searchParams }: BlogPageProps) {
+export default async function BlogPage({ searchParams }: BlogPageProps) {
   const resolved = await searchParams;
-  const currentCategory = resolved.category || "all";
-  const searchQuery = resolved.q || "";
-
-  const filteredArticles = ARTICLES.filter((art) => {
-    const matchesCategory =
-      currentCategory === "all" ||
-      art.categorySlug === currentCategory ||
-      art.category.includes(currentCategory);
-
-    const matchesSearch =
-      !searchQuery ||
-      art.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      art.excerpt.toLowerCase().includes(searchQuery.toLowerCase());
-
-    return matchesCategory && matchesSearch;
+  const currentCategory = resolved["filter[category]"] || "all";
+  const searchQuery = resolved.q?.trim() || "";
+  const postsResponse = await getPosts({
+    category: currentCategory === "all" ? undefined : currentCategory,
   });
-
-  return (
-    <>
-      {/* Category Tabs Navigation */}
-      <BlogFilters
-        categories={CATEGORIES}
-        currentCategory={currentCategory}
-      />
-
-      {/* 1. HERO FEATURED POST (Spotlight) */}
-      {(!searchQuery ||
-        FEATURED_POST.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        FEATURED_POST.excerpt.toLowerCase().includes(searchQuery.toLowerCase())) && (
-        <FeaturedPostCard post={FEATURED_POST} />
-      )}
-
-      {/* 2. MAIN ARTICLES GRID & SIDEBAR */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
-        {/* Articles Grid (8 cols) */}
-        <div className="lg:col-span-8 space-y-8">
-          {filteredArticles.length === 0 ? (
-            <div className="rounded-3xl border border-dashed bg-card/60 p-12 text-center text-muted-foreground">
-              لا توجد مقالات مطابقة لبحثك في هذا القسم.
-            </div>
-          ) : (
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              {filteredArticles.map((art) => (
-                <ArticleCard key={art.slug} article={art} />
-              ))}
-            </div>
-          )}
-        </div>
-
-        {/* Sidebar (4 cols) */}
-        <aside className="lg:col-span-4 space-y-6">
-          {/* Search Widget */}
-          <BlogSearchWidget currentQuery={searchQuery} />
-
-          {/* Categories Widget */}
-          <div className="bg-card rounded-2xl p-5 border border-border shadow-card">
-            <h3 className="text-sm font-bold text-heading mb-4 flex items-center gap-2">
-              <LuFolderOpen className="text-primary" />
-              أقسام وتصنيفات المدونة
-            </h3>
-            <div className="space-y-1.5">
-              {CATEGORIES.slice(1).map((cat, idx) => (
-                <Link
-                  key={idx}
-                  href={`/blog?category=${cat.slug}`}
-                  className="flex items-center justify-between p-2.5 rounded-xl hover:bg-muted transition-colors text-xs text-muted-foreground hover:text-heading group"
-                >
-                  <span className="flex items-center gap-2">
-                    <LuChevronLeft className="text-[9px] text-muted-foreground group-hover:text-primary transition-colors rtl:rotate-180" />
-                    <span>{cat.name}</span>
-                  </span>
-                  <span className="px-2 py-0.5 rounded-full bg-muted group-hover:bg-primary-soft text-muted-foreground group-hover:text-primary text-[10px] font-bold">
-                    {cat.count}
-                  </span>
-                </Link>
-              ))}
-            </div>
-          </div>
-
-          {/* Free Trial SaaS CTA Widget */}
-          <div className="bg-card rounded-2xl p-6 border border-primary/30 bg-gradient-brand-soft text-center relative overflow-hidden shadow-card">
-            <div className="w-12 h-12 rounded-2xl bg-gradient-brand text-primary-foreground flex items-center justify-center text-xl mx-auto mb-3 shadow-glow-primary">
-              <LuRocket />
-            </div>
-            <h3 className="text-base font-black text-heading mb-2">جرب سيلزواي مجاناً</h3>
-            <p className="text-xs text-muted-foreground leading-relaxed mb-4">
-              ضاعف مبيعات شركتك مع صائد العملاء B2B ومساعد الواتساب الذكي Soli AI.
-            </p>
-            <Button asChild variant="brand" size="lg" className="w-full">
-              <Link href="/register">ابدأ تجربتك المجانية (3 أيام)</Link>
-            </Button>
-          </div>
-
-          {/* Recent Posts Widget */}
-          <div className="bg-card rounded-2xl p-5 border border-border shadow-card">
-            <h3 className="text-sm font-bold text-heading mb-4 flex items-center gap-2">
-              <LuClock3 className="text-primary" />
-              أحدث المقالات
-            </h3>
-            <div className="space-y-3">
-              {ARTICLES.slice(0, 4).map((art, idx) => (
-                <Link
-                  key={idx}
-                  href={`/blog/${art.slug}`}
-                  className="flex items-center gap-3 group"
-                >
-                  <div className="w-14 h-14 rounded-xl overflow-hidden shrink-0 bg-muted border border-border relative">
-                    <Image
-                      src={art.image}
-                      alt={art.title}
-                      width={56}
-                      height={56}
-                      unoptimized
-                      className="w-full h-full object-cover group-hover:scale-110 transition-transform"
-                    />
-                  </div>
-                  <div className="grow">
-                    <h4 className="text-xs font-bold text-heading group-hover:text-primary line-clamp-2 leading-relaxed transition-colors">
-                      {art.title}
-                    </h4>
-                    <div className="text-[10px] text-muted-foreground mt-1">{art.date}</div>
-                  </div>
-                </Link>
-              ))}
-            </div>
-          </div>
-
-          {/* Popular Tags Widget */}
-          <div className="bg-card rounded-2xl p-5 border border-border shadow-card">
-            <h3 className="text-sm font-bold text-heading mb-3 flex items-center gap-2">
-              <LuTags className="text-primary" />
-              الوسوم الأكثر بحثاً
-            </h3>
-            <div className="flex flex-wrap gap-1.5">
-              {POPULAR_TAGS.map((tag, idx) => (
-                <Link
-                  key={idx}
-                  href={`/blog?q=${encodeURIComponent(tag.replace("#", ""))}`}
-                  className="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-muted hover:bg-primary-soft text-muted-foreground hover:text-primary border border-border transition-colors"
-                >
-                  {tag}
-                </Link>
-              ))}
-            </div>
-          </div>
-        </aside>
-      </div>
-    </>
+  const posts = postsResponse.posts.map(toBlogPost);
+  const categories: BlogCategory[] = [
+    {
+      name: "جميع المقالات",
+      slug: "all",
+      count:
+        postsResponse.categories.reduce(
+          (total, category) => total + category.posts_count,
+          0,
+        ) || posts.length,
+    },
+    ...postsResponse.categories.map((category) => ({
+      name: category.name,
+      slug: category.slug,
+      count: category.posts_count,
+    })),
+  ];
+  const featuredPostDto = postsResponse.posts.find((post) => post.is_featured);
+  const featuredPost = featuredPostDto
+    ? toBlogPost(featuredPostDto)
+    : undefined;
+  const matchesSearch = (post: (typeof posts)[number]) =>
+    !searchQuery ||
+    post.title.toLocaleLowerCase().includes(searchQuery.toLocaleLowerCase()) ||
+    post.excerpt.toLocaleLowerCase().includes(searchQuery.toLocaleLowerCase()) ||
+    post.tags?.some((tag) =>
+      tag.toLocaleLowerCase().includes(searchQuery.toLocaleLowerCase()),
+    );
+  const showFeatured = Boolean(featuredPost && matchesSearch(featuredPost));
+  const filteredArticles = posts.filter(
+    (post) =>
+      post.slug !== featuredPost?.slug && matchesSearch(post),
   );
-}
+  const recentPosts = posts.slice(0, 4);
 
-export default function BlogPage({ searchParams }: BlogPageProps) {
   return (
-    <div className="min-h-screen bg-background text-foreground selection:bg-primary selection:text-primary-foreground pt-24 pb-20 relative overflow-hidden">
-      {/* Background glow decoration */}
-      <div className="absolute inset-x-0 top-16 -z-10 h-125 bg-sky pointer-events-none" />
+    <div className="relative min-h-screen overflow-hidden bg-background pt-24 pb-20 text-foreground selection:bg-primary selection:text-primary-foreground">
+      <div className="pointer-events-none absolute inset-x-0 top-16 -z-10 h-125 bg-sky" />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Header Section */}
-        <div className="mb-10 text-center md:text-right flex flex-col md:flex-row md:items-end justify-between gap-6 pb-8 border-b border-border">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <header className="mb-10 flex flex-col justify-between gap-6 border-b border-border pb-8 text-center md:flex-row md:items-end md:text-right">
           <div>
-            <span className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-xs font-bold bg-primary-soft text-primary border border-primary/20 mb-3">
+            <span className="mb-3 inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary-soft px-3.5 py-1 text-xs font-bold text-primary">
               <LuBookOpen className="text-teal" />
               بنك المعرفة واستراتيجيات المبيعات
             </span>
-            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black text-heading tracking-tight">
+            <h1 className="text-3xl font-black tracking-tight text-heading sm:text-4xl lg:text-5xl">
               مدونة <span className="text-gradient-brand">سيلزواي للمبيعات الحديثة</span>
             </h1>
-            <p className="text-muted-foreground text-sm sm:text-base mt-2.5 max-w-2xl leading-relaxed">
+            <p className="mt-2.5 max-w-2xl text-sm leading-relaxed text-muted-foreground sm:text-base">
               أحدث المقالات، دراسات الحالة، وتكتيكات أتمتة المبيعات والذكاء الاصطناعي
               لمساعدتك في بناء منظومة بيع لا تتوقف.
             </p>
           </div>
 
-          {/* Quick Stats Badge */}
-          <div className="flex items-center justify-center md:justify-end gap-3 text-xs">
-            <div className="bg-card border border-border px-4 py-2.5 rounded-2xl flex items-center gap-2.5 shadow-card">
-              <LuNewspaper className="text-primary text-base" />
+          <div className="flex items-center justify-center gap-3 text-xs md:justify-end">
+            <div className="flex items-center gap-2.5 rounded-2xl border border-border bg-card px-4 py-2.5 shadow-card">
+              <LuNewspaper className="text-base text-primary" />
               <div>
-                <div className="font-black text-heading text-sm">6</div>
-                <div className="text-[10px] text-muted-foreground">مقال متخصص</div>
-              </div>
-            </div>
-            <div className="bg-card border border-border px-4 py-2.5 rounded-2xl flex items-center gap-2.5 shadow-card">
-              <LuUsers className="text-teal text-base" />
-              <div>
-                <div className="font-black text-heading text-sm">+25,000</div>
-                <div className="text-[10px] text-muted-foreground">قارئ شهرياً</div>
+                <div className="text-sm font-black text-heading">
+                  {categories[0].count}
+                </div>
+                <div className="text-[10px] text-muted-foreground">
+                  مقال متخصص
+                </div>
               </div>
             </div>
           </div>
-        </div>
+        </header>
 
-        {/* Dynamic content wrapped in Suspense for Next.js 16 Partial Prerendering */}
-        <Suspense
-          fallback={
-            <div className="h-96 rounded-3xl bg-card/60 animate-pulse border border-border" />
-          }
-        >
-          <BlogListContent searchParams={searchParams} />
-        </Suspense>
+        <BlogFilters
+          categories={categories}
+          currentCategory={currentCategory}
+        />
+
+        {showFeatured && featuredPost && <FeaturedPostCard post={featuredPost} />}
+
+        <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
+          <div className="space-y-8 lg:col-span-8">
+            {filteredArticles.length === 0 && !showFeatured ? (
+              <div className="rounded-3xl border border-dashed bg-card/60 p-12 text-center text-muted-foreground">
+                لا توجد مقالات مطابقة لبحثك في هذا القسم.
+              </div>
+            ) : filteredArticles.length > 0 ? (
+              <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+                {filteredArticles.map((article) => (
+                  <ArticleCard key={article.slug} article={article} />
+                ))}
+              </div>
+            ) : null}
+          </div>
+
+          <aside className="space-y-6 lg:col-span-4">
+            <BlogSearchWidget
+              key={searchQuery}
+              currentQuery={searchQuery}
+            />
+
+            <div className="rounded-2xl border border-border bg-card p-5 shadow-card">
+              <h3 className="mb-4 flex items-center gap-2 text-sm font-bold text-heading">
+                <LuFolderOpen className="text-primary" />
+                أقسام وتصنيفات المدونة
+              </h3>
+              <div className="space-y-1.5">
+                {categories.slice(1).map((category) => {
+                  const params = new URLSearchParams({
+                    "filter[category]": category.slug,
+                  });
+                  if (searchQuery) params.set("q", searchQuery);
+                  return (
+                    <Link
+                      key={category.slug}
+                      href={`/blog?${params.toString()}`}
+                      className="group flex items-center justify-between rounded-xl p-2.5 text-xs text-muted-foreground transition-colors hover:bg-muted hover:text-heading"
+                    >
+                      <span className="flex items-center gap-2">
+                        <LuChevronLeft className="text-[9px] text-muted-foreground transition-colors group-hover:text-primary rtl:rotate-180" />
+                        <span>{category.name}</span>
+                      </span>
+                      <span className="rounded-full bg-muted px-2 py-0.5 text-[10px] font-bold text-muted-foreground group-hover:bg-primary-soft group-hover:text-primary">
+                        {category.count}
+                      </span>
+                    </Link>
+                  );
+                })}
+              </div>
+            </div>
+
+            <div className="relative overflow-hidden rounded-2xl border border-primary/30 bg-gradient-brand-soft bg-card p-6 text-center shadow-card">
+              <div className="mx-auto mb-3 flex size-12 items-center justify-center rounded-2xl bg-gradient-brand text-xl text-primary-foreground shadow-glow-primary">
+                <LuRocket />
+              </div>
+              <h3 className="mb-2 text-base font-black text-heading">
+                جرب سيلزواي مجاناً
+              </h3>
+              <p className="mb-4 text-xs leading-relaxed text-muted-foreground">
+                ضاعف مبيعات شركتك مع صائد العملاء B2B ومساعد الواتساب الذكي Soli AI.
+              </p>
+              <Button asChild variant="brand" size="lg" className="w-full">
+                <Link href="/register">ابدأ تجربتك المجانية (3 أيام)</Link>
+              </Button>
+            </div>
+
+            <div className="rounded-2xl border border-border bg-card p-5 shadow-card">
+              <h3 className="mb-4 flex items-center gap-2 text-sm font-bold text-heading">
+                <LuClock3 className="text-primary" />
+                أحدث المقالات
+              </h3>
+              <div className="space-y-3">
+                {recentPosts.map((post) => (
+                  <Link
+                    key={post.slug}
+                    href={`/blog/${post.slug}`}
+                    className="group flex items-center gap-3"
+                  >
+                    <div className="relative size-14 shrink-0 overflow-hidden rounded-xl border border-border bg-muted">
+                      <Image
+                        src={post.image}
+                        alt={post.title}
+                        width={56}
+                        height={56}
+                        unoptimized
+                        className="size-full object-cover transition-transform group-hover:scale-110"
+                      />
+                    </div>
+                    <div className="grow">
+                      <h4 className="line-clamp-2 text-xs font-bold leading-relaxed text-heading transition-colors group-hover:text-primary">
+                        {post.title}
+                      </h4>
+                      <div className="mt-1 text-[10px] text-muted-foreground">
+                        {post.date}
+                      </div>
+                    </div>
+                  </Link>
+                ))}
+              </div>
+            </div>
+
+            <div className="rounded-2xl border border-border bg-card p-5 shadow-card">
+              <h3 className="mb-3 flex items-center gap-2 text-sm font-bold text-heading">
+                <LuTags className="text-primary" />
+                الوسوم الأكثر بحثاً
+              </h3>
+              <div className="flex flex-wrap gap-1.5">
+                {postsResponse.tags.map((tag) => (
+                  <Link
+                    key={tag}
+                    href={`/blog?q=${encodeURIComponent(tag)}`}
+                    className="rounded-lg border border-border bg-muted px-2.5 py-1 text-[11px] font-bold text-muted-foreground transition-colors hover:bg-primary-soft hover:text-primary"
+                  >
+                    {tag}
+                  </Link>
+                ))}
+              </div>
+            </div>
+          </aside>
+        </div>
       </div>
 
-      {/* Conversion Banner Section */}
-      <section className="relative z-10 border-t border-border bg-gradient-brand-soft py-16 px-4 sm:px-6 lg:px-8 mt-24">
-        <div className="max-w-5xl mx-auto bg-card rounded-3xl p-8 md:p-12 text-center relative overflow-hidden border border-primary/20 shadow-float">
-          <div className="absolute -right-20 -bottom-20 w-64 h-64 bg-primary-soft rounded-full blur-3xl pointer-events-none" />
-          <div className="absolute -left-20 -top-20 w-64 h-64 bg-teal-soft rounded-full blur-3xl pointer-events-none" />
-
-          <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-bold bg-primary-soft text-primary border border-primary/20 mb-4">
+      <section className="relative z-10 mt-24 border-t border-border bg-gradient-brand-soft px-4 py-16 sm:px-6 lg:px-8">
+        <div className="relative mx-auto max-w-5xl overflow-hidden rounded-3xl border border-primary/20 bg-card p-8 text-center shadow-float md:p-12">
+          <div className="pointer-events-none absolute -right-20 -bottom-20 size-64 rounded-full bg-primary-soft blur-3xl" />
+          <div className="pointer-events-none absolute -top-20 -left-20 size-64 rounded-full bg-teal-soft blur-3xl" />
+          <span className="mb-4 inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary-soft px-3.5 py-1.5 text-xs font-bold text-primary">
             <LuSparkles className="text-teal" />
             نظام تشغيل المبيعات المتكامل
           </span>
-          <h2 className="text-2xl sm:text-3xl md:text-4xl font-black text-heading mb-4">
+          <h2 className="mb-4 text-2xl font-black text-heading sm:text-3xl md:text-4xl">
             هل أنت مستعد لمضاعفة مبيعات شركتك وأتمتة محادثات الواتساب؟
           </h2>
-          <p className="text-muted-foreground max-w-2xl mx-auto text-sm sm:text-base leading-relaxed mb-8">
-            انضم لمئات الشركات الرائدة التي تستخدم سيلزواي (Saleszawy) لصيد العملاء
-            المستهدفين، إسنادهم لمساعد Soli AI الذكي، وإغلاق الصفقات بأعلى معدل تحويل.
+          <p className="mx-auto mb-8 max-w-2xl text-sm leading-relaxed text-muted-foreground sm:text-base">
+            انضم للشركات التي تستخدم سيلزواي لصيد العملاء المستهدفين، إسنادهم
+            لمساعد Soli AI الذكي، وإغلاق الصفقات بأعلى معدل تحويل.
           </p>
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+          <div className="flex flex-col items-center justify-center gap-4 sm:flex-row">
             <Button
               asChild
               variant="brand"

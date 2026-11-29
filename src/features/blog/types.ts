@@ -9,6 +9,8 @@ export interface BlogPost {
   image: string;
   author: string;
   authorTitle?: string;
+  tags?: string[];
+  content?: string;
   views?: number;
   sections?: Array<{
     id: string;

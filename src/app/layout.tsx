@@ -1,10 +1,8 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { Cairo, Outfit } from "next/font/google";
-import { MotionConfig } from "framer-motion";
 import { Toaster } from "sonner";
-import { QueryProvider } from "@/components/providers/QueryProvider.client";
-import { PageTransition } from "@/components/motion/PageTransition.client";
+import { SITE_URL } from "@/config/site";
 import "./globals.css";
 
 const cairo = Cairo({
@@ -20,9 +18,29 @@ const outfit = Outfit({
 });
 
 export const metadata: Metadata = {
-  title: "سيلزواي Saleszawy - نظام إدارة المبيعات والعملاء الذكي",
+  metadataBase: new URL(SITE_URL),
+  title: "سيلزواي Saleszawy - نظام تشغيل المبيعات الأذكى للشركات",
   description:
     "منصة متكاملة لإدارة المحادثات والعملاء والصفقات بالذكاء الاصطناعي للشركات والفرق.",
+  applicationName: "Saleszawy",
+  openGraph: {
+    type: "website",
+    siteName: "Saleszawy",
+    locale: "ar_EG",
+    title: "سيلزواي Saleszawy - نظام تشغيل المبيعات الأذكى للشركات",
+    description:
+      "منصة متكاملة لإدارة المحادثات والعملاء والصفقات بالذكاء الاصطناعي للشركات والفرق.",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "سيلزواي Saleszawy - نظام تشغيل المبيعات الأذكى للشركات",
+    description:
+      "منصة متكاملة لإدارة المحادثات والعملاء والصفقات بالذكاء الاصطناعي للشركات والفرق.",
+  },
+  robots: {
+    index: true,
+    follow: true,
+  },
 };
 
 export default function RootLayout({
@@ -38,14 +56,10 @@ export default function RootLayout({
       data-scroll-behavior="smooth"
     >
       <body className="bg-background text-foreground font-sans antialiased selection:bg-primary-soft selection:text-primary-deep">
-        <MotionConfig reducedMotion="user">
-          <QueryProvider>
-            <Suspense fallback={<div className="page-transition" />}>
-              <PageTransition>{children}</PageTransition>
-            </Suspense>
-            <Toaster position="top-center" richColors />
-          </QueryProvider>
-        </MotionConfig>
+        <Suspense fallback={<div className="page-transition" />}>
+          {children}
+        </Suspense>
+        <Toaster position="top-center" richColors />
       </body>
     </html>
   );

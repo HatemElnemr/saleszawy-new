@@ -4,6 +4,10 @@ import { LoginForm } from "@/features/auth/components/LoginForm.client";
 export const metadata: Metadata = {
   title: "تسجيل الدخول إلى حسابك | منصة سيلزواي",
   description: "أدخل بيانات حسابك لإدارة مسارات المبيعات وعملاء الواتساب وأتمتة الصفقات.",
+  robots: {
+    index: false,
+    follow: true,
+  },
 };
 
 export default function LoginPage() {

@@ -13,6 +13,7 @@ import type { IconType } from "react-icons";
 type LogoItem = {
   id: number | string;
   name: string;
+  url: string | null;
   logo: string | null;
   icon: IconType;
 };
@@ -24,37 +25,32 @@ function LogoPill({
   logo: LogoItem;
   isAccessible: boolean;
 }) {
-  const Icon = logo.icon;
-  const logoSrc = logo.logo
-    ? new URL(logo.logo, axiosInstance.defaults.baseURL).toString()
-    : null;
-
   return (
     <Tooltip.Root>
       <Tooltip.Trigger asChild>
-        <div
-          role="img"
-          tabIndex={isAccessible ? 0 : -1}
-          aria-label={logo.name}
-          aria-hidden={!isAccessible}
-          className="flex shrink-0 cursor-help items-center gap-3 rounded-2xl border bg-card px-6 py-4 text-muted-foreground shadow-card transition-colors hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
-        >
-          {logoSrc ? (
-            <Image
-              src={logoSrc}
-              alt=""
-              width={32}
-              height={32}
-              unoptimized
-              className="size-8 shrink-0 object-contain"
-            />
-          ) : (
-            <Icon className="size-6 shrink-0" strokeWidth={1.8} />
-          )}
-          <span className="whitespace-nowrap text-base font-extrabold tracking-wide text-heading">
-            {logo.name}
-          </span>
-        </div>
+        {logo.url ? (
+          <a
+            href={logo.url}
+            target="_blank"
+            rel="noreferrer"
+            aria-label={logo.name}
+            aria-hidden={!isAccessible}
+            tabIndex={isAccessible ? 0 : -1}
+            className="flex shrink-0 cursor-help items-center gap-3 rounded-2xl border bg-card px-6 py-4 text-muted-foreground shadow-card transition-colors hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+          >
+            <LogoContent logo={logo} />
+          </a>
+        ) : (
+          <div
+            role="img"
+            tabIndex={isAccessible ? 0 : -1}
+            aria-label={logo.name}
+            aria-hidden={!isAccessible}
+            className="flex shrink-0 cursor-help items-center gap-3 rounded-2xl border bg-card px-6 py-4 text-muted-foreground shadow-card transition-colors hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+          >
+            <LogoContent logo={logo} />
+          </div>
+        )}
       </Tooltip.Trigger>
       <Tooltip.Portal>
         <Tooltip.Content
@@ -70,24 +66,45 @@ function LogoPill({
   );
 }
 
+function LogoContent({ logo }: { logo: LogoItem }) {
+  const Icon = logo.icon;
+  const logoSrc = logo.logo
+    ? new URL(logo.logo, axiosInstance.defaults.baseURL).toString()
+    : null;
+
+  return (
+    <>
+      {logoSrc ? (
+        <Image
+          src={logoSrc}
+          alt=""
+          width={32}
+          height={32}
+          unoptimized
+          className="size-8 shrink-0 object-contain"
+        />
+      ) : (
+        <Icon className="size-6 shrink-0" strokeWidth={1.8} />
+      )}
+      <span className="whitespace-nowrap text-base font-extrabold tracking-wide text-heading">
+        {logo.name}
+      </span>
+    </>
+  );
+}
+
 export function Logos() {
   const { data: partnersBlock, isLoading } = usePageBlock<PartnersBlockData>(
     "home",
     "partners",
   );
 
-  const logoItems: LogoItem[] = partnersBlock?.items?.length
-    ? partnersBlock.items.map((item, index) => ({
-        ...item,
-        icon:
-          LANDING_LOGOS[index % LANDING_LOGOS.length]?.icon ?? LuBuilding2,
-      }))
-    : LANDING_LOGOS.map((logo, index) => ({
-        id: `fallback-${index}`,
-        name: logo.name,
-        logo: null,
-        icon: logo.icon,
-      }));
+  const logoItems: LogoItem[] = (partnersBlock?.items ?? []).map(
+    (item, index) => ({
+      ...item,
+      icon: LANDING_LOGOS[index % LANDING_LOGOS.length]?.icon ?? LuBuilding2,
+    }),
+  );
   const repeatedLogos = [...logoItems, ...logoItems];
 
   return (

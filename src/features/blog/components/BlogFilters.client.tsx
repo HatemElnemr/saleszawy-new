@@ -22,9 +22,9 @@ export function BlogFilters({
   function updateCategory(category: string) {
     const params = new URLSearchParams(searchParams.toString());
     if (category === "all") {
-      params.delete("category");
+      params.delete("filter[category]");
     } else {
-      params.set("category", category);
+      params.set("filter[category]", category);
     }
 
     startTransition(() => {

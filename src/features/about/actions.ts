@@ -14,6 +14,8 @@ export async function submitAboutLead(
   const name = formData.get("name");
   const phone = formData.get("phone");
   const notes = formData.get("message");
+  const source = formData.get("source");
+  const website = formData.get("website");
 
   if (
     typeof name !== "string" ||
@@ -28,6 +30,21 @@ export async function submitAboutLead(
   }
 
   try {
+    if (source === "home") {
+      const result = await api.submitContactRequest({
+        name: name.trim(),
+        phone: phone.trim(),
+        message: typeof notes === "string" ? notes.trim() : "",
+        source: "home",
+        website: typeof website === "string" ? website : "",
+      });
+
+      return {
+        success: result.success,
+        message: result.message,
+      };
+    }
+
     const result = await api.submitLead({
       name: name.trim(),
       phone: phone.trim(),
@@ -41,7 +58,12 @@ export async function submitAboutLead(
       message: result.message,
     };
   } catch (error) {
-    console.error("Failed to submit the about-page lead.", error);
+    console.error(
+      source === "home"
+        ? "Failed to submit the home-page contact request."
+        : "Failed to submit the about-page lead.",
+      error,
+    );
     return {
       success: false,
       message: "تعذر إرسال الاستفسار. حاول مرة أخرى أو تواصل معنا عبر واتساب.",

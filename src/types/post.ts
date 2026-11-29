@@ -30,18 +30,37 @@ export interface BlogCategory {
 
 export interface PostApiDto {
   id: string | number;
+  category: {
+    id: string | number;
+    name: string;
+    slug: string;
+  };
+  author: {
+    name: string;
+    title: string | null;
+  };
   title: string;
   slug: string;
-  category: string;
-  category_slug?: string;
-  read_time: string;
-  published_at: string;
   excerpt: string;
-  image_url: string;
-  author_name: string;
-  author_title?: string;
-  views?: number;
-  content: string;
+  cover: string | null;
+  reading_time: number;
+  is_featured: boolean;
   tags: string[];
-  sections?: PostSection[];
+  published_at: string;
+  content?: string;
+  seo?: {
+    title: string | null;
+    description: string | null;
+  };
+}
+
+export interface PostsListResponse {
+  categories: Array<{
+    id: string | number;
+    name: string;
+    slug: string;
+    posts_count: number;
+  }>;
+  tags: string[];
+  posts: PostApiDto[];
 }

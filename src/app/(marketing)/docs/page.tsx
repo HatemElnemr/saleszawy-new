@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import React from "react";
 import Link from "next/link";
 import { 
@@ -12,6 +13,15 @@ import {
   LuCircleHelp,
 } from "react-icons/lu";
 import { Button } from "@/components/ui/button";
+
+export const metadata: Metadata = {
+  title: "توثيق منصة سيلزواي",
+  description:
+    "دليل سيلزواي لاستخدام CRM، إدارة العملاء، أتمتة واتساب، ومزايا منصة المبيعات.",
+  alternates: {
+    canonical: "/docs",
+  },
+};
 
 export default function DocsHubPage() {
   return (

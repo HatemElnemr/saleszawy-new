@@ -1,6 +1,7 @@
 "use client";
 
-import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import { useEffect, useRef } from "react";
+import { usePathname, useRouter } from "next/navigation";
 import { useTransition } from "react";
 import { LuArrowLeft, LuSearch } from "react-icons/lu";
 import { Input } from "@/components/ui/input";
@@ -12,20 +13,29 @@ interface BlogSearchWidgetProps {
 export function BlogSearchWidget({ currentQuery = "" }: BlogSearchWidgetProps) {
   const router = useRouter();
   const pathname = usePathname();
-  const searchParams = useSearchParams();
   const [, startTransition] = useTransition();
+  const searchTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  useEffect(
+    () => () => {
+      if (searchTimer.current) clearTimeout(searchTimer.current);
+    },
+    [],
+  );
 
   function handleSearch(query: string) {
-    const params = new URLSearchParams(searchParams.toString());
-    if (!query.trim()) {
-      params.delete("q");
-    } else {
-      params.set("q", query.trim());
-    }
-    startTransition(() => {
-      const queryString = params.toString();
-      router.push(`${pathname}${queryString ? `?${queryString}` : ""}`);
-    });
+    if (searchTimer.current) clearTimeout(searchTimer.current);
+
+    searchTimer.current = setTimeout(() => {
+      const params = new URLSearchParams(window.location.search);
+      if (!query.trim()) params.delete("q");
+      else params.set("q", query.trim());
+
+      startTransition(() => {
+        const queryString = params.toString();
+        router.replace(`${pathname}${queryString ? `?${queryString}` : ""}`);
+      });
+    }, 300);
   }
 
   return (

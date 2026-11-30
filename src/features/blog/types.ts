@@ -1,3 +1,5 @@
+import type { CommentDto } from "@/lib/api";
+
 export interface BlogPost {
   title: string;
   slug: string;
@@ -24,4 +26,10 @@ export interface BlogCategory {
   slug: string;
   count: number;
   active?: boolean;
+}
+
+export interface CommentState {
+  success?: boolean;
+  message?: string;
+  comment?: CommentDto;
 }

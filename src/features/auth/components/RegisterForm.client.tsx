@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import {
   LuArrowLeft,
   LuCircleCheck,
@@ -15,33 +16,73 @@ import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { registerAction } from "../actions";
+import { FieldError } from "./FieldError";
+import {
+  getAuthFieldErrors,
+  getFirstAuthError,
+  normalizeAuthErrors,
+  registerSchema,
+  type AuthFieldErrors,
+} from "../validation";
 
 export function RegisterForm() {
+  const router = useRouter();
   const [username, setUsername] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
+  const [errors, setErrors] = useState<AuthFieldErrors>({});
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
 
+  function clearError(field: string) {
+    setErrors((current) =>
+      current[field] ? { ...current, [field]: undefined } : current,
+    );
+  }
+
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+
+    const parsed = registerSchema.safeParse({
+      name: username,
+      email,
+      password,
+      confirmPassword,
+    });
+
+    if (!parsed.success) {
+      const fieldErrors = getAuthFieldErrors(parsed.error);
+      setErrors(fieldErrors);
+      toast.error(getFirstAuthError(parsed.error));
+      return;
+    }
+
+    setErrors({});
     setIsSubmitting(true);
 
     try {
       const formData = new FormData();
-      formData.set("username", username);
-      formData.set("email", email);
-      formData.set("password", password);
-      formData.set("confirmPassword", confirmPassword);
+      formData.set("name", parsed.data.name);
+      formData.set("email", parsed.data.email);
+      formData.set("password", parsed.data.password);
+      formData.set("password_confirmation", parsed.data.confirmPassword);
+      formData.set("device_name", "web");
 
       const res = await registerAction(undefined, formData);
       if (res.success) {
-        toast.success(res.message || "تم إنشاء حسابك بنجاح!");
-      } else {
-        toast.error(res.message || "فشل تسجيل البيانات. يُرجى مراجعة الحقول.");
+        toast.success(res.message || "تم إنشاء حسابك بنجاح!", {
+          position: "bottom-right",
+        });
+        router.replace("/");
+        return;
       }
+
+      if (res.errors) {
+        setErrors(normalizeAuthErrors(res.errors));
+      }
+      toast.error(res.message || "فشل تسجيل البيانات. يُرجى مراجعة الحقول.");
     } catch {
       toast.error("حدث خطأ أثناء إنشاء الحساب. يُرجى المحاولة لاحقاً.");
     } finally {
@@ -67,7 +108,7 @@ export function RegisterForm() {
         </p>
       </div>
 
-      <form onSubmit={handleSubmit} className="relative space-y-5">
+      <form onSubmit={handleSubmit} className="relative space-y-5" noValidate>
         {/* Username */}
         <div className="space-y-1.5">
           <label
@@ -80,15 +121,21 @@ export function RegisterForm() {
             <Input
               id="register-username"
               type="text"
-              name="username"
+              name="name"
               value={username}
-              onChange={(e) => setUsername(e.target.value)}
-              placeholder="مثال: ahmed_mahmoud"
+              onChange={(e) => {
+                setUsername(e.target.value);
+                clearError("name");
+              }}
+              placeholder="مثال: Ahmed Mahmoud"
               required
+              aria-invalid={Boolean(errors.name)}
+              aria-describedby={errors.name ? "register-name-error" : undefined}
               className="h-12 rounded-xl border-border bg-background pr-10 text-sm text-heading focus:border-primary"
             />
             <LuUser className="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 text-muted-foreground" />
           </div>
+          <FieldError id="register-name-error" message={errors.name} />
         </div>
 
         {/* Email */}
@@ -105,14 +152,20 @@ export function RegisterForm() {
               type="email"
               name="email"
               value={email}
-              onChange={(e) => setEmail(e.target.value)}
+              onChange={(e) => {
+                setEmail(e.target.value);
+                clearError("email");
+              }}
               dir="ltr"
               placeholder="name@company.com"
               required
+              aria-invalid={Boolean(errors.email)}
+              aria-describedby={errors.email ? "register-email-error" : undefined}
               className="h-12 rounded-xl border-border bg-background pr-10 text-sm font-en text-heading focus:border-primary"
             />
             <LuMail className="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 text-muted-foreground" />
           </div>
+          <FieldError id="register-email-error" message={errors.email} />
         </div>
 
         {/* Password */}
@@ -129,10 +182,18 @@ export function RegisterForm() {
               type={showPassword ? "text" : "password"}
               name="password"
               value={password}
-              onChange={(e) => setPassword(e.target.value)}
+              onChange={(e) => {
+                setPassword(e.target.value);
+                clearError("password");
+                clearError("confirmPassword");
+              }}
               placeholder="8 أحرف أو أرقام على الأقل"
               minLength={8}
               required
+              aria-invalid={Boolean(errors.password)}
+              aria-describedby={
+                errors.password ? "register-password-error" : undefined
+              }
               className="h-12 rounded-xl border-border bg-background pr-10 text-sm text-heading focus:border-primary"
             />
             <button
@@ -144,6 +205,7 @@ export function RegisterForm() {
               {showPassword ? <LuEyeOff size={16} /> : <LuEye size={16} />}
             </button>
           </div>
+          <FieldError id="register-password-error" message={errors.password} />
         </div>
 
         {/* Confirm password */}
@@ -158,12 +220,19 @@ export function RegisterForm() {
             <Input
               id="register-confirm-password"
               type={showConfirmPassword ? "text" : "password"}
-              name="confirmPassword"
+              name="password_confirmation"
               value={confirmPassword}
-              onChange={(e) => setConfirmPassword(e.target.value)}
+              onChange={(e) => {
+                setConfirmPassword(e.target.value);
+                clearError("confirmPassword");
+              }}
               placeholder="أعد كتابة كلمة المرور"
               minLength={8}
               required
+              aria-invalid={Boolean(errors.confirmPassword)}
+              aria-describedby={
+                errors.confirmPassword ? "register-confirm-error" : undefined
+              }
               className="h-12 rounded-xl border-border bg-background pr-10 text-sm text-heading focus:border-primary"
             />
             <button
@@ -177,6 +246,10 @@ export function RegisterForm() {
               {showConfirmPassword ? <LuEyeOff size={16} /> : <LuEye size={16} />}
             </button>
           </div>
+          <FieldError
+            id="register-confirm-error"
+            message={errors.confirmPassword}
+          />
         </div>
 
         <div className="pt-1">

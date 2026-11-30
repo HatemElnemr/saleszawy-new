@@ -1,13 +1,22 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import type { LayoutNavItem } from "@/types/layout";
+import type { AuthUser } from "@/types/auth";
+import {
+  getAvatarInitial,
+  getAvatarUrl,
+  getDisplayName,
+} from "@/features/auth/utils/avatar";
 
 export interface HeaderActionsProps {
   /** Comes from `header.actions` in the layout API response. */
   actions?: LayoutNavItem[];
+  /** When present, the avatar replaces the login/register actions. */
+  user?: AuthUser | null;
   stacked?: boolean;
   className?: string;
   onNavigate?: () => void;
@@ -15,10 +24,43 @@ export interface HeaderActionsProps {
 
 export function HeaderActions({
   actions = [],
+  user,
   stacked = false,
   className,
   onNavigate,
 }: HeaderActionsProps) {
+  if (user) {
+    const avatarUrl = getAvatarUrl(user);
+    const displayName = getDisplayName(user);
+
+    return (
+      <Link
+        href="/profile"
+        onClick={onNavigate}
+        aria-label={`الملف الشخصي: ${displayName}`}
+        title={displayName}
+        className={cn(
+          "inline-flex size-10 shrink-0 items-center justify-center overflow-hidden rounded-full border border-primary/30 bg-primary-soft text-sm font-black text-primary shadow-glow-primary transition-transform hover:scale-105",
+          stacked && "size-11",
+          className,
+        )}
+      >
+        {avatarUrl ? (
+          <Image
+            src={avatarUrl}
+            alt={displayName}
+            width={44}
+            height={44}
+            unoptimized
+            className="size-full object-cover"
+          />
+        ) : (
+          getAvatarInitial(user)
+        )}
+      </Link>
+    );
+  }
+
   const visibleActions = actions.filter(
     (action): action is LayoutNavItem & { url: string } => Boolean(action.url),
   );

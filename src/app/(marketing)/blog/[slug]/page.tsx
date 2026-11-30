@@ -13,6 +13,7 @@ import {
 import { ApiClientError, getPostBySlug } from "@/lib/api";
 import { CopyLinkButton } from "@/features/blog/components/CopyLinkButton.client";
 import { CommentsSection } from "@/features/blog/components/CommentsSection";
+import { getCurrentUser } from "@/features/auth/session";
 import { toBlogPost, resolvePostCover } from "@/features/blog/utils/post-mappers";
 
 export interface ArticlePageProps {
@@ -113,6 +114,7 @@ async function ArticlePageContent({ params }: ArticlePageProps) {
   }
 
   const post = toBlogPost(postData);
+  const user = await getCurrentUser();
   const tags = postData.tags ?? [];
   const categoryParams = new URLSearchParams({
     "filter[category]": postData.category.slug,
@@ -268,7 +270,11 @@ async function ArticlePageContent({ params }: ArticlePageProps) {
               </p>
             )}
 
-            <CommentsSection postSlug={slug} />
+            <CommentsSection
+              postId={postData.id}
+              postSlug={slug}
+              canComment={Boolean(user)}
+            />
           </article>
 
           <aside className="space-y-6 lg:col-span-4">

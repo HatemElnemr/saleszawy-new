@@ -17,6 +17,8 @@ vi.mock("next/link", () => ({
     target,
     rel,
     onClick,
+    "aria-label": ariaLabel,
+    title,
   }: {
     href: string;
     children: ReactNode;
@@ -24,12 +26,16 @@ vi.mock("next/link", () => ({
     target?: string;
     rel?: string;
     onClick?: () => void;
+    "aria-label"?: string;
+    title?: string;
   }) => (
     <a
       href={href}
       className={className}
       target={target}
       rel={rel}
+      aria-label={ariaLabel}
+      title={title}
       onClick={(event: MouseEvent<HTMLAnchorElement>) => {
         event.preventDefault();
         onClick?.();
@@ -121,5 +127,21 @@ describe("HeaderActions", () => {
       <HeaderActions actions={[{ ...actions[0], url: null }]} />,
     );
     expect(container).toBeEmptyDOMElement();
+  });
+
+  it("replaces the auth actions with a profile avatar when logged in", () => {
+    render(
+      <HeaderActions
+        actions={actions}
+        user={{ id: 1, name: "Osama", email: "osama@example.com" }}
+      />,
+    );
+
+    const avatar = screen.getByRole("link", {
+      name: "الملف الشخصي: Osama",
+    });
+    expect(avatar).toHaveAttribute("href", "/profile");
+    expect(avatar).toHaveTextContent("O");
+    expect(screen.queryByRole("link", { name: "تسجيل الدخول" })).toBeNull();
   });
 });

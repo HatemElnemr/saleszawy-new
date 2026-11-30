@@ -2,15 +2,18 @@ import { MarketingProviders } from "@/features/landing/components/MarketingProvi
 import { Nav } from "@/features/landing/components/Nav.client";
 import { LandingFooter } from "@/features/landing/components/LandingFooter";
 import { WhatsAppFab } from "@/features/landing/components/WhatsAppFab.client";
+import { getCurrentUser } from "@/features/auth/session";
 
-export default function MarketingLayout({
+export default async function MarketingLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const user = await getCurrentUser();
+
   return (
     <MarketingProviders>
-      <Nav />
+      <Nav user={user} />
       {children}
       <LandingFooter />
       <WhatsAppFab />

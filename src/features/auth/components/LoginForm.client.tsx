@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import {
   LuMail,
   LuLock,
@@ -16,6 +17,7 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { loginAction } from "../actions";
 
 export function LoginForm() {
+  const router = useRouter();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [rememberMe, setRememberMe] = useState(false);
@@ -29,14 +31,17 @@ export function LoginForm() {
       const formData = new FormData();
       formData.set("email", email);
       formData.set("password", password);
+      formData.set("device_name", "web");
       formData.set("rememberMe", String(rememberMe));
 
       const res = await loginAction(undefined, formData);
       if (res.success) {
         toast.success(res.message || "تم تسجيل الدخول بنجاح!");
-      } else {
-        toast.error(res.message || "فشل تسجيل الدخول. تحقق من بياناتك.");
+        router.replace("/");
+        return;
       }
+
+      toast.error(res.message || "فشل تسجيل الدخول. تحقق من بياناتك.");
     } catch {
       toast.error(
         "حدث خطأ أثناء محاولة تسجيل الدخول. يُرجى المحاولة مرة أخرى.",

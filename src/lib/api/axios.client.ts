@@ -258,6 +258,28 @@ export async function postApi<TResponse, TBody = unknown>(
   }
 }
 
+export async function getApiRaw<TResponse>(
+  endpoint: string,
+  options: AxiosRequestOptions = {}
+): Promise<TResponse> {
+  try {
+    const response = await runLimitedGet(
+      () =>
+        axiosInstance.get<unknown>(endpoint, {
+          params: options.params,
+          signal: options.signal,
+          timeout: options.timeoutMs,
+          headers: options.headers,
+        }),
+      options.signal
+    );
+
+    return response.data as TResponse;
+  } catch (error) {
+    throw normalizeError(error);
+  }
+}
+
 export async function postApiRaw<TResponse, TBody = unknown>(
   endpoint: string,
   body?: TBody,

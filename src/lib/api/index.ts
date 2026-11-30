@@ -9,6 +9,8 @@ export * from "./layout";
 export * from "./pages";
 export * from "./docs";
 export * from "./features";
+export * from "./auth";
+export * from "./comments";
 
 import { getPlans } from "./plans";
 import { getPostBySlug } from "./posts";
@@ -17,6 +19,17 @@ import { submitContactRequest } from "./contact-requests";
 import { submitLead } from "./leads";
 import { testSoliDemo } from "./soli";
 import { getFeatures } from "./features";
+import {
+  changePasswordRequest,
+  forgotPasswordRequest,
+  getAuthProfile,
+  loginRequest,
+  logoutRequest,
+  refreshRequest,
+  registerRequest,
+  resetPasswordRequest,
+} from "./auth";
+import { createPostComment, getPostComments } from "./comments";
 
 export const api = {
   getPlans,
@@ -26,4 +39,14 @@ export const api = {
   submitLead,
   testSoliDemo,
   getFeatures,
+  loginRequest,
+  registerRequest,
+  getAuthProfile,
+  logoutRequest,
+  refreshRequest,
+  forgotPasswordRequest,
+  resetPasswordRequest,
+  changePasswordRequest,
+  getPostComments,
+  createPostComment,
 };

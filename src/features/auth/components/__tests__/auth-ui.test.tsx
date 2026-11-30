@@ -6,8 +6,12 @@ import userEvent from "@testing-library/user-event";
 const mocks = vi.hoisted(() => ({
   registerAction: vi.fn(),
   loginAction: vi.fn(),
+  forgotPasswordAction: vi.fn(),
+  resetPasswordAction: vi.fn(),
   toastSuccess: vi.fn(),
   toastError: vi.fn(),
+  toastInfo: vi.fn(),
+  replace: vi.fn(),
 }));
 
 vi.mock("next/link", () => ({
@@ -30,13 +34,19 @@ vi.mock("sonner", () => ({
   toast: {
     success: mocks.toastSuccess,
     error: mocks.toastError,
-    info: vi.fn(),
+    info: mocks.toastInfo,
   },
+}));
+
+vi.mock("next/navigation", () => ({
+  useRouter: () => ({ replace: mocks.replace }),
 }));
 
 vi.mock("@/features/auth/actions", () => ({
   registerAction: mocks.registerAction,
   loginAction: mocks.loginAction,
+  forgotPasswordAction: mocks.forgotPasswordAction,
+  resetPasswordAction: mocks.resetPasswordAction,
 }));
 
 import { AuthFormCard } from "../AuthFormCard";
@@ -51,8 +61,14 @@ beforeEach(() => {
   mocks.registerAction.mockResolvedValue({ success: true, message: "تم" });
   mocks.loginAction.mockReset();
   mocks.loginAction.mockResolvedValue({ success: true, message: "تم" });
+  mocks.forgotPasswordAction.mockReset();
+  mocks.forgotPasswordAction.mockResolvedValue({ success: true, message: "تم" });
+  mocks.resetPasswordAction.mockReset();
+  mocks.resetPasswordAction.mockResolvedValue({ success: true, message: "تم" });
   mocks.toastSuccess.mockReset();
   mocks.toastError.mockReset();
+  mocks.toastInfo.mockReset();
+  mocks.replace.mockReset();
 });
 
 describe("AuthFormCard", () => {
@@ -86,7 +102,7 @@ describe("AuthFormCard", () => {
 });
 
 describe("ForgotPasswordForm", () => {
-  it("renders the email step and survives a simulated submit", async () => {
+  it("submits the email to the forgot-password endpoint", async () => {
     const user = userEvent.setup();
     render(<ForgotPasswordForm />);
 
@@ -98,15 +114,33 @@ describe("ForgotPasswordForm", () => {
       "/login",
     );
 
-    const email = screen.getByLabelText("البريد الإلكتروني المسجل");
-    expect(email).toHaveAttribute("type", "email");
-    await user.type(email, "user@example.com");
+    await user.type(
+      screen.getByLabelText("البريد الإلكتروني المسجل"),
+      "user@example.com",
+    );
     await user.click(screen.getByRole("button", { name: /إرسال رمز التحقق/ }));
 
-    // UI-only: no navigation or crash when submitted.
+    await waitFor(() =>
+      expect(mocks.forgotPasswordAction).toHaveBeenCalledTimes(1),
+    );
+    const formData = mocks.forgotPasswordAction.mock.calls[0][1] as FormData;
+    expect(formData.get("email")).toBe("user@example.com");
+    expect(mocks.toastSuccess).toHaveBeenCalledWith("تم");
+  });
+
+  it("shows a Zod validation error for an empty email", async () => {
+    const user = userEvent.setup();
+    render(<ForgotPasswordForm />);
+
+    await user.click(screen.getByRole("button", { name: /إرسال رمز التحقق/ }));
+
     expect(
-      screen.getByRole("heading", { level: 1, name: /نسيت كلمة المرور/ }),
+      await screen.findByText("يرجى إدخال البريد الإلكتروني المسجل."),
     ).toBeInTheDocument();
+    expect(mocks.toastError).toHaveBeenCalledWith(
+      "يرجى إدخال البريد الإلكتروني المسجل.",
+    );
+    expect(mocks.forgotPasswordAction).not.toHaveBeenCalled();
   });
 });
 
@@ -151,13 +185,40 @@ describe("ResetPasswordForm", () => {
     await user.click(screen.getAllByRole("button", { name: "إظهار كلمة المرور" })[0]);
     expect(confirm).toHaveAttribute("type", "text");
 
+    await user.type(screen.getByLabelText("البريد الإلكتروني المسجل"), "user@example.com");
+    await user.type(screen.getByLabelText("رمز التحقق"), "reset-token");
     await user.type(password, "NewPassword123");
     await user.type(confirm, "NewPassword123");
     await user.click(screen.getByRole("button", { name: /تحديث كلمة المرور/ }));
 
+    await waitFor(() =>
+      expect(mocks.resetPasswordAction).toHaveBeenCalledTimes(1),
+    );
+    const formData = mocks.resetPasswordAction.mock.calls[0][1] as FormData;
+    expect(formData.get("token")).toBe("reset-token");
+    expect(formData.get("email")).toBe("user@example.com");
+    expect(formData.get("password")).toBe("NewPassword123");
+    expect(formData.get("password_confirmation")).toBe("NewPassword123");
+    expect(mocks.toastSuccess).toHaveBeenCalledWith("تم");
+  });
+
+  it("shows a Zod error when the new passwords do not match", async () => {
+    const user = userEvent.setup();
+    render(<ResetPasswordForm />);
+
+    await user.type(screen.getByLabelText("البريد الإلكتروني المسجل"), "user@example.com");
+    await user.type(screen.getByLabelText("رمز التحقق"), "reset-token");
+    await user.type(screen.getByLabelText("كلمة المرور الجديدة"), "Password123");
+    await user.type(screen.getByLabelText("تأكيد كلمة المرور الجديدة"), "Different123");
+    await user.click(screen.getByRole("button", { name: /تحديث كلمة المرور/ }));
+
     expect(
-      screen.getByRole("heading", { level: 1, name: /إعادة تعيين كلمة المرور/ }),
+      await screen.findByText("كلمة المرور وتأكيدها غير متطابقين."),
     ).toBeInTheDocument();
+    expect(mocks.toastError).toHaveBeenCalledWith(
+      "كلمة المرور وتأكيدها غير متطابقين.",
+    );
+    expect(mocks.resetPasswordAction).not.toHaveBeenCalled();
   });
 });
 
@@ -170,6 +231,31 @@ describe("LoginForm", () => {
       "href",
       "/register",
     );
+  });
+
+  it("submits the API-aligned login payload with device_name", async () => {
+    const user = userEvent.setup();
+    render(<LoginForm />);
+
+    await user.type(
+      screen.getByPlaceholderText("name@company.com"),
+      "osama@example.com",
+    );
+    await user.type(
+      screen.getByPlaceholderText("••••••••••••"),
+      "Str0ng-Passw0rd!",
+    );
+    await user.click(
+      screen.getByRole("button", { name: /تسجيل الدخول للنظام/ }),
+    );
+
+    await waitFor(() => expect(mocks.loginAction).toHaveBeenCalledTimes(1));
+    const formData = mocks.loginAction.mock.calls[0][1] as FormData;
+    expect(formData.get("email")).toBe("osama@example.com");
+    expect(formData.get("password")).toBe("Str0ng-Passw0rd!");
+    expect(formData.get("device_name")).toBe("web");
+    expect(mocks.toastSuccess).toHaveBeenCalledWith("تم");
+    expect(mocks.replace).toHaveBeenCalledWith("/");
   });
 });
 
@@ -198,13 +284,35 @@ describe("RegisterForm", () => {
 
     await waitFor(() => expect(mocks.registerAction).toHaveBeenCalledTimes(1));
     const formData = mocks.registerAction.mock.calls[0][1] as FormData;
-    expect(formData.get("username")).toBe("ahmed");
+    expect(formData.get("name")).toBe("ahmed");
     expect(formData.get("email")).toBe("ahmed@example.com");
     expect(formData.get("password")).toBe("Password123");
-    expect(formData.get("confirmPassword")).toBe("Password123");
+    expect(formData.get("password_confirmation")).toBe("Password123");
+    expect(formData.get("device_name")).toBe("web");
+    expect(formData.has("username")).toBe(false);
+    expect(formData.has("confirmPassword")).toBe(false);
     expect(formData.has("phone")).toBe(false);
     expect(formData.has("tenant")).toBe(false);
-    expect(mocks.toastSuccess).toHaveBeenCalledWith("تم");
+    expect(mocks.toastSuccess).toHaveBeenCalledWith("تم", {
+      position: "bottom-right",
+    });
+    expect(mocks.replace).toHaveBeenCalledWith("/");
+  });
+
+  it("blocks submission and shows Zod errors for invalid fields", async () => {
+    const user = userEvent.setup();
+    render(<RegisterForm />);
+
+    await user.click(screen.getByRole("button", { name: /إنشاء الحساب/ }));
+
+    expect(
+      await screen.findByText("يجب أن يتكون اسم المستخدم من 3 أحرف على الأقل."),
+    ).toBeInTheDocument();
+    expect(mocks.registerAction).not.toHaveBeenCalled();
+    expect(mocks.toastError).toHaveBeenCalledWith(
+      "يجب أن يتكون اسم المستخدم من 3 أحرف على الأقل.",
+    );
+    expect(mocks.replace).not.toHaveBeenCalled();
   });
 
   it("toggles both password fields", async () => {

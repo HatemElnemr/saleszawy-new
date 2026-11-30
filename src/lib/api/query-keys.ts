@@ -12,6 +12,7 @@ export const queryKeys = {
     }) =>
       ["posts", "list", params ?? {}] as const,
     detail: (slug: string) => ["posts", "detail", slug] as const,
+    comments: (post: string | number) => ["posts", "comments", post] as const,
   },
   faqs: {
     all: ["faqs"] as const,
@@ -39,5 +40,8 @@ export const queryKeys = {
   features: {
     all: ["features"] as const,
     byGroup: (group: string) => ["features", { group }] as const,
+  },
+  auth: {
+    profile: ["auth", "profile"] as const,
   },
 } as const;

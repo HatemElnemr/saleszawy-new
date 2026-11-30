@@ -21,8 +21,13 @@ import { HeaderActions } from "@/features/landing/components/HeaderActions.clien
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { normalizeNavItems } from "../utils/nav";
+import type { AuthUser } from "@/types/auth";
 
-export function Nav() {
+export interface NavProps {
+  user?: AuthUser | null;
+}
+
+export function Nav({ user }: NavProps) {
   const { scrollY, scrollYProgress } = useScroll();
   const progress = useSpring(scrollYProgress, { stiffness: 120, damping: 30 });
   const [scrolled, setScrolled] = useState(false);
@@ -81,7 +86,7 @@ export function Nav() {
           </ul>
 
           <div className="flex shrink-0 items-center gap-2">
-            <HeaderActions actions={headerActions} />
+            <HeaderActions actions={headerActions} user={user} />
             <Sheet open={open} onOpenChange={setOpen}>
               <SheetTrigger asChild>
                 <Button
@@ -117,6 +122,7 @@ export function Nav() {
                 </ul>
                 <HeaderActions
                   actions={headerActions}
+                  user={user}
                   stacked
                   onNavigate={() => setOpen(false)}
                   className="mt-6 border-t border-border pt-5"

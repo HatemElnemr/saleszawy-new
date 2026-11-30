@@ -22,19 +22,27 @@ async function readAuthToken(): Promise<string | undefined> {
 }
 
 async function saveAuthToken(token: string): Promise<void> {
-  const cookieStore = await cookies();
+  try {
+    const cookieStore = await cookies();
 
-  cookieStore.set(AUTH_TOKEN_COOKIE, token, {
-    httpOnly: true,
-    secure: process.env.NODE_ENV === "production",
-    sameSite: "lax",
-    path: "/",
-  });
+    cookieStore.set(AUTH_TOKEN_COOKIE, token, {
+      httpOnly: true,
+      secure: process.env.NODE_ENV === "production",
+      sameSite: "lax",
+      path: "/",
+    });
+  } catch {
+    // Cookie writes are ignored when invoked from a Server Component render.
+  }
 }
 
 async function clearAuthToken(): Promise<void> {
-  const cookieStore = await cookies();
-  cookieStore.delete(AUTH_TOKEN_COOKIE);
+  try {
+    const cookieStore = await cookies();
+    cookieStore.delete(AUTH_TOKEN_COOKIE);
+  } catch {
+    // Cookie deletes are ignored when invoked from a Server Component render.
+  }
 }
 
 async function tryRefreshToken(token: string): Promise<string | undefined> {

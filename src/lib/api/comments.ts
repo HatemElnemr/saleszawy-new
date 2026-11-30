@@ -95,6 +95,46 @@ export async function getPostComments(
   return normalizeComments(response);
 }
 
+function extractCreatedComment(
+  response: unknown,
+  fallbackBody: string
+): CommentDto | null {
+  const direct = normalizeComment(response);
+  if (direct) {
+    return direct;
+  }
+
+  if (!isRecord(response)) {
+    return null;
+  }
+
+  const fromTop =
+    normalizeComment(response.comment) ?? normalizeComment(response.data);
+  if (fromTop) {
+    return fromTop;
+  }
+
+  if (isRecord(response.data)) {
+    const nested =
+      normalizeComment(response.data.comment) ??
+      normalizeComment(response.data.data);
+    if (nested) {
+      return nested;
+    }
+  }
+
+  if (response.success === true) {
+    return {
+      id: Date.now(),
+      name: "أنت",
+      body: fallbackBody,
+      created_at: new Date().toISOString(),
+    };
+  }
+
+  return null;
+}
+
 export async function createPostComment(
   post: string | number,
   payload: CreateCommentPayload,
@@ -102,15 +142,11 @@ export async function createPostComment(
 ): Promise<CommentDto> {
   const response = await postApiRaw<unknown, CreateCommentPayload>(
     postPath(post),
-    payload,
+    { body: payload.body },
     options
   );
 
-  const comment =
-    normalizeComment(response) ??
-    (isRecord(response)
-      ? normalizeComment(response.comment) ?? normalizeComment(response.data)
-      : null);
+  const comment = extractCreatedComment(response, payload.body);
 
   if (!comment) {
     throw new Error("The comments endpoint returned an invalid response.");

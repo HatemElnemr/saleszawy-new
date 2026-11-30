@@ -53,6 +53,7 @@ export function CommentsSection({
   const [submitting, setSubmitting] = useState(false);
   const [loadError, setLoadError] = useState<string | null>(null);
   const [formMessage, setFormMessage] = useState<string | null>(null);
+  const [formError, setFormError] = useState(false);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -81,8 +82,10 @@ export function CommentsSection({
   async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setFormMessage(null);
+    setFormError(false);
 
     if (!body.trim()) {
+      setFormError(true);
       setFormMessage("يرجى كتابة التعليق قبل الإرسال.");
       return;
     }
@@ -94,15 +97,25 @@ export function CommentsSection({
       formData.set("body", body);
       const result = await createCommentAction(postId, formData);
 
-      if (result.success && result.comment) {
-        setComments((current) => [result.comment as CommentDto, ...current]);
+      if (result.success) {
+        if (result.comment) {
+          setComments((current) => [result.comment as CommentDto, ...current]);
+        } else {
+          const refreshed = await getPostComments(postId).catch(() => null);
+          if (refreshed) {
+            setComments(refreshed);
+          }
+        }
         setBody("");
+        setFormError(false);
         setFormMessage(result.message ?? "تم نشر تعليقك بنجاح.");
         return;
       }
 
+      setFormError(true);
       setFormMessage(result.message ?? "تعذر نشر التعليق. يُرجى المحاولة لاحقاً.");
     } catch {
+      setFormError(true);
       setFormMessage("تعذر نشر التعليق. يُرجى المحاولة لاحقاً.");
     } finally {
       setSubmitting(false);
@@ -171,20 +184,7 @@ export function CommentsSection({
                   <p className="mt-1.5 text-sm leading-7 text-muted-foreground">
                     {comment.body}
                   </p>
-                  <div className="mt-3 flex items-center gap-4 text-[11px] font-bold text-muted-foreground">
-                    <button
-                      type="button"
-                      className="inline-flex items-center gap-1.5 transition-colors hover:text-primary"
-                    >
-                      <LuThumbsUp className="text-xs" /> إعجاب
-                    </button>
-                    <button
-                      type="button"
-                      className="inline-flex items-center gap-1.5 transition-colors hover:text-primary"
-                    >
-                      <LuReply className="text-xs" /> رد
-                    </button>
-                  </div>
+                  
                 </div>
               </div>
             </li>
@@ -241,7 +241,11 @@ export function CommentsSection({
               {formMessage && (
                 <p
                   role="status"
-                  className="text-xs font-bold text-muted-foreground"
+                  className={
+                    formError
+                      ? "text-xs font-bold text-destructive"
+                      : "text-xs font-bold text-teal"
+                  }
                 >
                   {formMessage}
                 </p>

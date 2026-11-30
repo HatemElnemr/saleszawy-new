@@ -2,10 +2,52 @@
 
 import { cookies } from "next/headers";
 
-import { createPostComment } from "@/lib/api";
+import {
+  createPostComment,
+  extractAuthErrors,
+  extractAuthToken,
+  isAuthSuccess,
+  refreshRequest,
+} from "@/lib/api";
 import { ApiClientError } from "@/lib/api/axios.client";
 import { AUTH_TOKEN_COOKIE } from "@/types/auth";
 import type { CommentState } from "./types";
+
+function bearerHeaders(token: string) {
+  return { headers: { Authorization: `Bearer ${token}` } };
+}
+
+async function tryRefreshAuthToken(token: string): Promise<string | undefined> {
+  try {
+    const response = await refreshRequest(bearerHeaders(token));
+    if (!isAuthSuccess(response)) {
+      return undefined;
+    }
+    return extractAuthToken(response);
+  } catch {
+    return undefined;
+  }
+}
+
+function extractCommentErrorMessage(error: unknown): string {
+  if (error instanceof ApiClientError) {
+    const fieldErrors = extractAuthErrors(error.details);
+    const bodyError = fieldErrors.body?.[0];
+    if (bodyError) {
+      return bodyError;
+    }
+
+    if (error.message && !error.message.startsWith("API error")) {
+      return error.message;
+    }
+  }
+
+  if (error instanceof Error && error.message) {
+    return error.message;
+  }
+
+  return "تعذر نشر التعليق. يُرجى المحاولة لاحقاً.";
+}
 
 export async function createCommentAction(
   post: string | number,
@@ -22,7 +64,7 @@ export async function createCommentAction(
   }
 
   const cookieStore = await cookies();
-  const token = cookieStore.get(AUTH_TOKEN_COOKIE)?.value;
+  let token = cookieStore.get(AUTH_TOKEN_COOKIE)?.value;
 
   if (!token) {
     return {
@@ -32,11 +74,7 @@ export async function createCommentAction(
   }
 
   try {
-    const comment = await createPostComment(
-      post,
-      { body },
-      { headers: { Authorization: `Bearer ${token}` } }
-    );
+    const comment = await createPostComment(post, { body }, bearerHeaders(token));
 
     return {
       success: true,
@@ -45,6 +83,36 @@ export async function createCommentAction(
     };
   } catch (error) {
     if (error instanceof ApiClientError && error.status === 401) {
+      const refreshedToken = await tryRefreshAuthToken(token);
+      if (refreshedToken) {
+        token = refreshedToken;
+        cookieStore.set(AUTH_TOKEN_COOKIE, refreshedToken, {
+          httpOnly: true,
+          secure: process.env.NODE_ENV === "production",
+          sameSite: "lax",
+          path: "/",
+        });
+
+        try {
+          const comment = await createPostComment(
+            post,
+            { body },
+            bearerHeaders(refreshedToken)
+          );
+          return {
+            success: true,
+            message: "تم نشر تعليقك بنجاح.",
+            comment,
+          };
+        } catch (retryError) {
+          return {
+            success: false,
+            message: extractCommentErrorMessage(retryError),
+          };
+        }
+      }
+
+      cookieStore.delete(AUTH_TOKEN_COOKIE);
       return {
         success: false,
         message: "انتهت جلستك. يُرجى تسجيل الدخول مجدداً.",
@@ -53,10 +121,7 @@ export async function createCommentAction(
 
     return {
       success: false,
-      message:
-        error instanceof Error && error.message
-          ? error.message
-          : "تعذر نشر التعليق. يُرجى المحاولة لاحقاً.",
+      message: extractCommentErrorMessage(error),
     };
   }
 }

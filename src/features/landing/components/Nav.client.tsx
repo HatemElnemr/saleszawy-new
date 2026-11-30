@@ -14,8 +14,10 @@ import { cn } from "@/lib/utils";
 import { Logo } from "@/components/shared/Logo";
 import { NAV_LINKS } from "@/config/site";
 import {
+  resolveHeaderActions,
   useLayoutConfig,
 } from "@/features/landing/hooks/useLayoutConfig";
+import { HeaderActions } from "@/features/landing/components/HeaderActions.client";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { normalizeNavItems } from "../utils/nav";
@@ -34,6 +36,7 @@ export function Nav() {
   const { data: layout } = useLayoutConfig();
 
   const navLinks = normalizeNavItems(layout?.header.links, NAV_LINKS);
+  const headerActions = resolveHeaderActions(layout?.header.actions);
 
   return (
     <>
@@ -78,6 +81,7 @@ export function Nav() {
           </ul>
 
           <div className="flex shrink-0 items-center gap-2">
+            <HeaderActions actions={headerActions} />
             <Sheet open={open} onOpenChange={setOpen}>
               <SheetTrigger asChild>
                 <Button
@@ -111,6 +115,12 @@ export function Nav() {
                     </li>
                   ))}
                 </ul>
+                <HeaderActions
+                  actions={headerActions}
+                  stacked
+                  onNavigate={() => setOpen(false)}
+                  className="mt-6 border-t border-border pt-5"
+                />
               </SheetContent>
             </Sheet>
           </div>

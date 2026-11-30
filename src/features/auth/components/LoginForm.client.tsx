@@ -38,7 +38,9 @@ export function LoginForm() {
         toast.error(res.message || "فشل تسجيل الدخول. تحقق من بياناتك.");
       }
     } catch {
-      toast.error("حدث خطأ أثناء محاولة تسجيل الدخول. يُرجى المحاولة مرة أخرى.");
+      toast.error(
+        "حدث خطأ أثناء محاولة تسجيل الدخول. يُرجى المحاولة مرة أخرى.",
+      );
     } finally {
       setIsLoading(false);
     }
@@ -88,12 +90,6 @@ export function LoginForm() {
         <div className="space-y-1.5">
           <div className="flex items-center justify-between text-xs">
             <label className="font-bold text-heading">كلمة المرور</label>
-            <Link
-              href="/forgot-password"
-              className="text-primary hover:underline text-[11px]"
-            >
-              هل نسيت كلمة المرور؟
-            </Link>
           </div>
           <div className="relative">
             <Input
@@ -118,6 +114,12 @@ export function LoginForm() {
             />
             <span>تذكرني على هذا الجهاز</span>
           </label>
+          <Link
+            href="/forgot-password"
+            className="text-primary hover:underline text-[11px]"
+          >
+            هل نسيت كلمة المرور؟
+          </Link>
         </div>
 
         {/* Submit Button */}
@@ -142,22 +144,20 @@ export function LoginForm() {
         </Button>
       </form>
 
-      {/* Security Notice Footer */}
+      {/* Footer: account prompt + security notice */}
       <div className="mt-8 pt-6 border-t border-border text-center space-y-3">
         <div className="flex items-center justify-center gap-2 text-[11px] text-muted-foreground">
           <LuCircleCheck className="text-teal text-xs" />
           <span>اتصال مشفر وآمن بالكامل عبر بروتوكول SSL</span>
         </div>
-        <div className="text-[11px] text-muted-foreground">
-          تحتاج إلى مساعدة أو واجهت مشكلة في الدخول؟{" "}
-          <a
-            href="https://wa.me/201212020075"
-            target="_blank"
-            rel="noreferrer"
-            className="text-primary font-bold hover:underline"
+        <div className="flex flex-wrap items-center justify-center gap-1.5 text-xs text-muted-foreground">
+          ليس لديك حساب شركة؟{" "}
+          <Link
+            href="/register"
+            className="font-black text-primary hover:underline"
           >
-            تواصل معنا عبر واتساب
-          </a>
+            إنشاء حساب جديد
+          </Link>
         </div>
       </div>
     </div>

@@ -2,12 +2,7 @@
 
 import { useQuery } from "@tanstack/react-query";
 import { getLayoutConfig, queryKeys } from "@/lib/api";
-import {
-  LOGIN_URL,
-  NAV_LINKS,
-  REGISTER_URL,
-  WHATSAPP_URL,
-} from "@/config/site";
+import { NAV_LINKS, WHATSAPP_URL } from "@/config/site";
 import type { LayoutConfigResponse, LayoutNavItem } from "@/types/layout";
 
 const FALLBACK_NAV_LINKS: LayoutNavItem[] = NAV_LINKS.map((link, index) => ({
@@ -20,26 +15,40 @@ const FALLBACK_NAV_LINKS: LayoutNavItem[] = NAV_LINKS.map((link, index) => ({
   children: [],
 }));
 
-const FALLBACK_HEADER_ACTIONS: LayoutNavItem[] = [
+/**
+ * Static header actions. They use the exact same LayoutNavItem shape as the
+ * backend response so both paths render through the same HeaderActions UI.
+ */
+export const FALLBACK_HEADER_ACTIONS: LayoutNavItem[] = [
   {
     id: 101,
-    label: "تسجيل الدخول",
-    url: LOGIN_URL,
-    kind: "button",
-    variant: "ghost",
-    new_tab: false,
-    children: [],
-  },
-  {
-    id: 102,
-    label: "ابدأ مجاناً",
-    url: REGISTER_URL,
+    label: "إنشاء حساب",
+    url: "/register",
     kind: "button",
     variant: "primary",
     new_tab: false,
     children: [],
   },
+  {
+    id: 102,
+    label: "تسجيل الدخول",
+    url: "/login",
+    kind: "button",
+    variant: "ghost",
+    new_tab: false,
+    children: [],
+  },
 ];
+
+/** Prefer backend actions; fall back to the static ones when unusable. */
+export function resolveHeaderActions(
+  apiActions: LayoutNavItem[] | undefined,
+): LayoutNavItem[] {
+  if (!apiActions || apiActions.length === 0) return FALLBACK_HEADER_ACTIONS;
+
+  const usableActions = apiActions.filter((action) => Boolean(action.url));
+  return usableActions.length > 0 ? usableActions : FALLBACK_HEADER_ACTIONS;
+}
 
 const FALLBACK_LAYOUT: LayoutConfigResponse = {
   header: {

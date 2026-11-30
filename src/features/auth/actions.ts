@@ -29,16 +29,25 @@ export async function registerAction(
   _prevState: RegisterState | undefined,
   formData: FormData,
 ): Promise<RegisterState> {
-  const tenant = formData.get("tenant");
-  const adminName = formData.get("adminName");
-  const phone = formData.get("phone");
+  const username = formData.get("username");
   const email = formData.get("email");
   const password = formData.get("password");
+  const confirmPassword = formData.get("confirmPassword");
 
-  if (!tenant || !adminName || !phone || !email || !password) {
+  if (!username || !email || !password || !confirmPassword) {
     return {
       success: false,
-      message: "يرجى استكمال جميع بيانات مساحة العمل الإلزامية.",
+      message: "يرجى ملء جميع الحقول المطلوبة.",
+    };
+  }
+
+  if (password !== confirmPassword) {
+    return {
+      success: false,
+      message: "كلمة المرور وتأكيدها غير متطابقين.",
+      errors: {
+        confirmPassword: ["تأكيد كلمة المرور غير مطابق."],
+      },
     };
   }
 
@@ -47,6 +56,6 @@ export async function registerAction(
 
   return {
     success: true,
-    message: "تم إنشاء وتجهيز مساحة العمل بنجاح! جاري إعداد الرابط المخصص...",
+    message: "تم إنشاء حسابك بنجاح! جاري تجهيز تجربتك المجانية...",
   };
 }

@@ -12,6 +12,7 @@ import {
 } from "react-icons/lu";
 import { ApiClientError, getPostBySlug } from "@/lib/api";
 import { CopyLinkButton } from "@/features/blog/components/CopyLinkButton.client";
+import { CommentsSection } from "@/features/blog/components/CommentsSection";
 import { toBlogPost, resolvePostCover } from "@/features/blog/utils/post-mappers";
 
 export interface ArticlePageProps {
@@ -266,6 +267,8 @@ async function ArticlePageContent({ params }: ArticlePageProps) {
                 محتوى هذا المقال غير متاح حالياً.
               </p>
             )}
+
+            <CommentsSection postSlug={slug} />
           </article>
 
           <aside className="space-y-6 lg:col-span-4">

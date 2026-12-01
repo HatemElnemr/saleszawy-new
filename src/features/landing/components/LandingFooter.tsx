@@ -6,7 +6,14 @@ import { useLayoutConfig } from "@/features/landing/hooks/useLayoutConfig";
 import { DEFAULT_ACCOUNT_LINKS, DEFAULT_PLATFORM_LINKS } from "@/features/landing/data/mock";
 
 export function LandingFooter() {
-  const { data: layout } = useLayoutConfig();
+  const {
+    data: layout,
+    isLoading: layoutLoading,
+    isPlaceholderData: layoutIsPlaceholder,
+    isFetching: layoutFetching,
+  } = useLayoutConfig();
+  const isLayoutPending =
+    layoutLoading || (layoutIsPlaceholder && layoutFetching);
   const footer = layout?.footer;
 
   const description =
@@ -34,7 +41,18 @@ export function LandingFooter() {
           </div>
         </div>
 
-        {hasApiColumns ? (
+        {isLayoutPending ? (
+          [0, 1, 2].map((col) => (
+            <div key={col} className="space-y-3" aria-hidden="true">
+              <div className="h-5 w-24 animate-pulse rounded-lg bg-muted/80" />
+              <div className="space-y-2.5 pt-1">
+                <div className="h-4 w-28 animate-pulse rounded-full bg-muted/70" />
+                <div className="h-4 w-32 animate-pulse rounded-full bg-muted/70" />
+                <div className="h-4 w-24 animate-pulse rounded-full bg-muted/70" />
+              </div>
+            </div>
+          ))
+        ) : hasApiColumns ? (
           footer!.columns.map((col, colIndex) => (
             <div key={col.key}>
               <h4 className="flex items-center gap-2 text-sm font-black text-heading">

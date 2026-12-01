@@ -3,6 +3,7 @@ import { Suspense } from "react";
 import { Cairo, Outfit } from "next/font/google";
 import { Toaster } from "sonner";
 import { SITE_URL } from "@/config/site";
+import { LayoutSkeleton } from "@/components/shared/LayoutSkeleton";
 import "./globals.css";
 
 const cairo = Cairo({
@@ -56,7 +57,7 @@ export default function RootLayout({
       data-scroll-behavior="smooth"
     >
       <body className="bg-background text-foreground font-sans antialiased selection:bg-primary-soft selection:text-primary-deep">
-        <Suspense fallback={<div className="page-transition" />}>
+        <Suspense fallback={<LayoutSkeleton />}>
           {children}
         </Suspense>
         <Toaster position="top-center" richColors />

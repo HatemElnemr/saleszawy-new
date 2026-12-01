@@ -38,7 +38,14 @@ export function Nav({ user }: NavProps) {
   });
 
   const pathname = usePathname();
-  const { data: layout } = useLayoutConfig();
+  const {
+    data: layout,
+    isLoading: layoutLoading,
+    isPlaceholderData: layoutIsPlaceholder,
+    isFetching: layoutFetching,
+  } = useLayoutConfig();
+  const isLayoutPending =
+    layoutLoading || (layoutIsPlaceholder && layoutFetching);
 
   const navLinks = normalizeNavItems(layout?.header.links, NAV_LINKS);
   const headerActions = resolveHeaderActions(layout?.header.actions);
@@ -66,27 +73,40 @@ export function Nav({ user }: NavProps) {
           </div>
 
           <ul className="hidden items-center gap-1 xl:flex">
-            {navLinks.map((item) => (
-              <li key={item.key}>
-                <Link
-                  href={item.href}
-                  target={item.newTab ? "_blank" : undefined}
-                  rel={item.newTab ? "noopener noreferrer" : undefined}
-                  className={cn(
-                    "relative whitespace-nowrap rounded-full px-3 py-2 text-sm font-semibold transition-colors hover:bg-primary-tint hover:text-primary",
-                    pathname === item.href
-                      ? "bg-primary/15 text-primary"
-                      : "text-muted-foreground"
-                  )}
-                >
-                  {item.label}
-                </Link>
-              </li>
-            ))}
+            {isLayoutPending
+              ? [0, 1, 2, 3, 4].map((index) => (
+                  <li key={index} aria-hidden="true">
+                    <span className="block h-8 w-20 animate-pulse rounded-full bg-muted/80" />
+                  </li>
+                ))
+              : navLinks.map((item) => (
+                  <li key={item.key}>
+                    <Link
+                      href={item.href}
+                      target={item.newTab ? "_blank" : undefined}
+                      rel={item.newTab ? "noopener noreferrer" : undefined}
+                      className={cn(
+                        "relative whitespace-nowrap rounded-full px-3 py-2 text-sm font-semibold transition-colors hover:bg-primary-tint hover:text-primary",
+                        pathname === item.href
+                          ? "bg-primary/15 text-primary"
+                          : "text-muted-foreground"
+                      )}
+                    >
+                      {item.label}
+                    </Link>
+                  </li>
+                ))}
           </ul>
 
           <div className="flex shrink-0 items-center gap-2">
-            <HeaderActions actions={headerActions} user={user} />
+            {isLayoutPending ? (
+              <div className="hidden items-center gap-2 md:flex" aria-hidden="true">
+                <span className="h-9 w-24 animate-pulse rounded-full bg-muted/80" />
+                <span className="h-9 w-24 animate-pulse rounded-full bg-muted/60" />
+              </div>
+            ) : (
+              <HeaderActions actions={headerActions} user={user} />
+            )}
             <Sheet open={open} onOpenChange={setOpen}>
               <SheetTrigger asChild>
                 <Button

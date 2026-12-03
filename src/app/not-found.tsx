@@ -4,6 +4,7 @@ import { FiArrowRight, FiHome, FiLayers, FiTag } from "react-icons/fi";
 export default function NotFound() {
   return (
     <main
+      id="main-content"
       dir="rtl"
       className="relative flex min-h-[75vh] items-center justify-center overflow-hidden bg-background px-4 py-16 text-foreground sm:px-6 lg:px-8"
     >

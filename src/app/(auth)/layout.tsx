@@ -36,7 +36,9 @@ export default function AuthLayout({ children }: AuthLayoutProps) {
       </header>
 
       {/* Main Content Center Area */}
-      {children}
+      <div id="main-content" tabIndex={-1}>
+        {children}
+      </div>
 
       {/* Clean shared minimal footer */}
       <AuthFooter />

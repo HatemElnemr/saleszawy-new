@@ -14,7 +14,9 @@ export default async function MarketingLayout({
   return (
     <MarketingProviders>
       <Nav user={user} />
-      {children}
+      <div id="main-content" tabIndex={-1}>
+        {children}
+      </div>
       <LandingFooter />
       <WhatsAppFab />
     </MarketingProviders>

@@ -74,13 +74,19 @@ export function LoginForm() {
       <form onSubmit={handleSubmit} className="space-y-5">
         {/* Email Field */}
         <div className="space-y-1.5">
-          <label className="text-xs font-bold text-heading block">
+          <label
+            htmlFor="login-email"
+            className="text-xs font-bold text-heading block"
+          >
             البريد الإلكتروني للشركة أو المستخدم
           </label>
           <div className="relative">
             <Input
+              id="login-email"
               type="email"
               name="email"
+              dir="ltr"
+              autoComplete="email"
               required
               value={email}
               onChange={(e) => setEmail(e.target.value)}
@@ -94,12 +100,16 @@ export function LoginForm() {
         {/* Password Field */}
         <div className="space-y-1.5">
           <div className="flex items-center justify-between text-xs">
-            <label className="font-bold text-heading">كلمة المرور</label>
+            <label htmlFor="login-password" className="font-bold text-heading">
+              كلمة المرور
+            </label>
           </div>
           <div className="relative">
             <Input
+              id="login-password"
               type="password"
               name="password"
+              autoComplete="current-password"
               required
               value={password}
               onChange={(e) => setPassword(e.target.value)}
@@ -114,6 +124,7 @@ export function LoginForm() {
         <div className="flex items-center justify-between py-1">
           <label className="flex items-center gap-2 cursor-pointer text-xs text-muted-foreground hover:text-heading transition-colors">
             <Checkbox
+              id="remember-me"
               checked={rememberMe}
               onCheckedChange={(checked) => setRememberMe(checked === true)}
             />

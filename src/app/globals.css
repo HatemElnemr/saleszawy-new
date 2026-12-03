@@ -3,6 +3,33 @@
 
 @custom-variant dark (&:is(.dark *));
 
+.skip-link {
+  position: fixed;
+  inset-block-start: 0.75rem;
+  inset-inline-start: 0.75rem;
+  z-index: 100;
+  transform: translateY(-200%);
+  border-radius: 0.75rem;
+  background: var(--primary);
+  padding: 0.75rem 1rem;
+  color: var(--primary-foreground);
+  font-weight: 700;
+  box-shadow: var(--shadow-float);
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+:where(a, button, input, select, textarea, [tabindex]):focus-visible {
+  outline: 3px solid var(--primary);
+  outline-offset: 3px;
+}
+
+#main-content {
+  scroll-margin-block-start: 5rem;
+}
+
 /* Saleszawy design system — brand palette preserved exactly from the original site:
  * purple #7652a8, teal #0d9488, success #128C7E, slate light surfaces. */
 
@@ -403,19 +430,6 @@
   }
   80% {
     transform: rotate(4deg);
-  }
-}
-
-.page-transition {
-  animation: page-transition-in 280ms cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-@keyframes page-transition-in {
-  from {
-    opacity: 0.78;
-  }
-  to {
-    opacity: 1;
   }
 }
 

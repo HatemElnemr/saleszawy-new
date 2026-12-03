@@ -3,7 +3,7 @@ import { LuSparkles, LuZap } from "react-icons/lu";
 import { RegisterForm } from "@/features/auth/components/RegisterForm.client";
 
 export const metadata: Metadata = {
-  title: "إنشاء حساب جديد | تجربة مجانية 3 أيام - سيلزواي",
+  title: "إنشاء حساب جديد | سيلزواي",
   description:
     "أنشئ حسابك في سيلزواي بالاسم والإيميل وكلمة المرور فقط، وابدأ تجربتك المجانية لإدارة مبيعاتك.",
   robots: {

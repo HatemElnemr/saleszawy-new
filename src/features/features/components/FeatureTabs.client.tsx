@@ -99,13 +99,18 @@ export function FeatureTabs() {
           : filteredFeatures.map((feature, index) => {
               const Icon = FEATURE_ICONS[feature.icon] ?? FEATURE_ICON_FALLBACK;
               return (
-                <motion.article
+                <Link
                   key={feature.id}
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.3, delay: index * 0.05 }}
-                  className="group flex flex-col justify-between rounded-2xl border border-border bg-card p-6 shadow-card transition-all hover:border-primary/50"
+                  href={`/features/${encodeURIComponent(feature.slug)}`}
+                  className="group rounded-2xl outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                  aria-label={`عرض تفاصيل ${feature.title}`}
                 >
+                  <motion.article
+                    initial={{ opacity: 0, y: 20 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.3, delay: index * 0.05 }}
+                    className="flex h-full flex-col justify-between rounded-2xl border border-border bg-card p-6 shadow-card transition-all group-hover:border-primary/50 group-hover:shadow-glow-primary"
+                  >
                   <div>
                     <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-primary-soft text-primary transition-transform group-hover:scale-110">
                       <Icon className="h-6 w-6" />
@@ -122,16 +127,12 @@ export function FeatureTabs() {
                       {feature.description}
                     </p>
                   </div>
-                  <Link
-                    href="https://saleszawy.com/register-company"
-                    target="_blank"
-                    rel="noreferrer"
-                    className="flex items-center gap-2 border-t border-border pt-4 text-sm font-bold text-primary"
-                  >
-                    <span>{feature.cta.label || "اكتشف المزيد"}</span>
+                  <span className="flex items-center gap-2 border-t border-border pt-4 text-sm font-bold text-primary">
+                    <span>اكتشف المزيد</span>
                     <LuArrowLeft className="size-4" />
-                  </Link>
-                </motion.article>
+                  </span>
+                  </motion.article>
+                </Link>
               );
             })}
         {!isLoading && filteredFeatures.length === 0 && (

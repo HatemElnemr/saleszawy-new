@@ -10,7 +10,7 @@ export interface FeatureCategoryDto {
 
 export interface FeatureDto {
   id: number;
-  group: FeatureGroup;
+  group: string;
   category: {
     id: number;
     name: string;

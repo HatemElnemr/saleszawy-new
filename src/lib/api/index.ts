@@ -18,7 +18,7 @@ import { getPosts } from "./posts";
 import { submitContactRequest } from "./contact-requests";
 import { submitLead } from "./leads";
 import { testSoliDemo } from "./soli";
-import { getFeatures } from "./features";
+import { getFeatures, getPublishedFeature } from "./features";
 import {
   changePasswordRequest,
   forgotPasswordRequest,
@@ -39,6 +39,7 @@ export const api = {
   submitLead,
   testSoliDemo,
   getFeatures,
+  getPublishedFeature,
   loginRequest,
   registerRequest,
   getAuthProfile,

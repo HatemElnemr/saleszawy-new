@@ -8,14 +8,21 @@ import {
   LuCircleCheck,
   LuSparkles,
 } from "react-icons/lu";
-import { useFeatures } from "@/features/features/hooks/useFeatures";
+import { ApiClientError } from "@/lib/api";
+import { usePublishedFeature } from "@/features/features/hooks/usePublishedFeature";
 import {
   FEATURE_ICONS,
   FEATURE_ICON_FALLBACK,
 } from "@/features/features/data/feature-icons";
 
 export function FeatureDetail({ slug }: { slug: string }) {
-  const { data, isLoading, isError, refetch } = useFeatures("features");
+  const {
+    data: feature,
+    error,
+    isLoading,
+    isError,
+    refetch,
+  } = usePublishedFeature(slug);
 
   if (isLoading) {
     return (
@@ -37,7 +44,30 @@ export function FeatureDetail({ slug }: { slug: string }) {
     );
   }
 
-  if (isError || !data) {
+  if (isError && error instanceof ApiClientError && error.status === 404) {
+    return (
+      <main dir="rtl" className="flex min-h-[70vh] items-center justify-center px-4 py-24">
+        <section className="w-full max-w-lg rounded-3xl border border-border bg-card p-8 text-center shadow-card sm:p-10">
+          <span className="mx-auto flex size-14 items-center justify-center rounded-2xl bg-muted text-muted-foreground">
+            <LuSparkles className="size-7" aria-hidden="true" />
+          </span>
+          <h1 className="mt-5 text-2xl font-extrabold text-heading">الميزة غير موجودة</h1>
+          <p className="mt-3 leading-7 text-muted-foreground">
+            قد يكون الرابط غير صحيح أو تم تحديث هذه الميزة.
+          </p>
+          <Link
+            href="/features"
+            className="mt-7 inline-flex items-center justify-center gap-2 rounded-xl bg-primary px-5 py-3 font-bold text-primary-foreground transition hover:opacity-90"
+          >
+            استعراض كل المميزات
+            <LuArrowLeft className="size-4" aria-hidden="true" />
+          </Link>
+        </section>
+      </main>
+    );
+  }
+
+  if (isError || !feature) {
     return (
       <main dir="rtl" className="flex min-h-[70vh] items-center justify-center px-4 py-24">
         <section className="w-full max-w-lg rounded-3xl border border-border bg-card p-8 text-center shadow-card sm:p-10">
@@ -56,31 +86,6 @@ export function FeatureDetail({ slug }: { slug: string }) {
             إعادة المحاولة
             <LuArrowLeft className="size-4" aria-hidden="true" />
           </button>
-        </section>
-      </main>
-    );
-  }
-
-  const feature = data.features.find((item) => item.slug === slug);
-
-  if (!feature) {
-    return (
-      <main dir="rtl" className="flex min-h-[70vh] items-center justify-center px-4 py-24">
-        <section className="w-full max-w-lg rounded-3xl border border-border bg-card p-8 text-center shadow-card sm:p-10">
-          <span className="mx-auto flex size-14 items-center justify-center rounded-2xl bg-muted text-muted-foreground">
-            <LuSparkles className="size-7" aria-hidden="true" />
-          </span>
-          <h1 className="mt-5 text-2xl font-extrabold text-heading">الميزة غير موجودة</h1>
-          <p className="mt-3 leading-7 text-muted-foreground">
-            قد يكون الرابط غير صحيح أو تم تحديث هذه الميزة.
-          </p>
-          <Link
-            href="/features"
-            className="mt-7 inline-flex items-center justify-center gap-2 rounded-xl bg-primary px-5 py-3 font-bold text-primary-foreground transition hover:opacity-90"
-          >
-            استعراض كل المميزات
-            <LuArrowLeft className="size-4" aria-hidden="true" />
-          </Link>
         </section>
       </main>
     );

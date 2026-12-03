@@ -40,6 +40,7 @@ export const queryKeys = {
   features: {
     all: ["features"] as const,
     byGroup: (group: string) => ["features", { group }] as const,
+    detail: (slug: string) => ["features", "detail", slug] as const,
   },
   auth: {
     profile: ["auth", "profile"] as const,

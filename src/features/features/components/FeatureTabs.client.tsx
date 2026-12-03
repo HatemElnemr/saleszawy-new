@@ -101,7 +101,7 @@ export function FeatureTabs() {
               return (
                 <Link
                   key={feature.id}
-                  href={`/features/${encodeURIComponent(feature.slug)}`}
+                  href={`/features/${feature.slug}`}
                   className="group rounded-2xl outline-none focus-visible:ring-2 focus-visible:ring-primary"
                   aria-label={`عرض تفاصيل ${feature.title}`}
                 >
